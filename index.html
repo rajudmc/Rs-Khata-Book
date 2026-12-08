@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RS KhataBook — Digital Udhar & Auto-Sync Ledger</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #eef2f6;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .fintech-header {
+      background: linear-gradient(135deg, #0b192c 0%, #0f2942 55%, #065f46 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- =================================================================== -->
+    <!-- 1. MOBILE NUMBER LOGIN SCREEN (ONLY NUMBER REQUIRED)                -->
+    <!-- =================================================================== -->
+    <div id="loginScreen" class="flex-1 flex flex-col justify-between p-5 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white">
+      <div class="mt-6 space-y-6">
+        <!-- Brand Header -->
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+            <svg class="w-9 h-9 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold tracking-wider uppercase">
+            100% Free • Auto-Sync Ledger
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white">RS KhataBook</h1>
+          <p class="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
+            Apne mobile number se login karein. Jis number ka udhar aap add karenge, uske phone par bhi automatic pura hisaab dikhega!
+          </p>
+        </div>
+
+        <!-- Login Form Card -->
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-3xl p-5 space-y-4 shadow-xl">
+          <div id="loginErrorBox" class="hidden bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-medium px-3.5 py-2.5 rounded-xl"></div>
+
+          <div>
+            <label for="loginPhoneInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
+              10-Digit Mobile Number <span class="text-rose-400">*</span>
+            </label>
+            <div class="flex items-center bg-slate-950 border border-slate-700 focus-within:border-emerald-400 rounded-xl overflow-hidden">
+              <span class="px-3.5 py-3.5 text-sm font-bold text-emerald-400 bg-slate-900 border-r border-slate-800 select-none">+91</span>
+              <input
+                type="tel"
+                id="loginPhoneInput"
+                maxlength="10"
+                inputmode="numeric"
+                placeholder="9876543210"
+                required
+                class="w-full bg-transparent px-3.5 py-3.5 text-base font-bold tracking-wider text-white placeholder-slate-500 outline-none"
+              />
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">
+              Naam aap login ke baad upar Profile Logo par click karke kabhi bhi set kar sakte hain.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-500/25 transition cursor-pointer"
+          >
+            Login & Open Khata →
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Demo Switcher Buttons for Instant Auto-Sync Verification -->
+      <div class="mt-6 bg-slate-800/60 border border-slate-700/70 rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">⚡ Auto-Sync Live Test</span>
+          <span class="text-[10px] text-slate-400">1-Click Switch</span>
+        </div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          Pehle <b>Merchant</b> se login karke udhar likhein, phir Profile Logo se logout karke <b>Customer</b> se login karein — hisaab automatic dikhega!
+        </p>
+        <div class="grid grid-cols-1 gap-2 pt-1">
+          <button
+            type="button"
+            onclick="quickDemoLogin('9876543210', 'Raju Kirana Store')"
+            class="w-full flex items-center justify-between bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-bold py-2.5 px-3.5 rounded-xl transition cursor-pointer"
+          >
+            <span>🏪 Login as Merchant (9876543210)</span>
+            <span class="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded">Dukaandar</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="quickDemoLogin('9123456789', 'Amit Verma')"
+            class="w-full flex items-center justify-between bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 text-xs font-bold py-2.5 px-3.5 rounded-xl transition cursor-pointer"
+          >
+            <span>👤 Login as Customer (9123456789)</span>
+            <span class="text-[10px] bg-sky-500/20 px-2 py-0.5 rounded">Customer</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. MAIN DASHBOARD SCREEN (AFTER LOGIN)                              -->
+    <!-- =================================================================== -->
+    <div id="dashboardScreen" class="hidden flex-1 flex flex-col">
+
+      <!-- Top Fintech Header -->
+      <header class="fintech-header text-white px-4 pt-4 pb-6 rounded-b-3xl shadow-lg relative">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Clickable Profile Logo / Avatar Trigger -->
+            <button
+              type="button"
+              onclick="toggleProfileMenu()"
+              id="headerProfileTrigger"
+              class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 hover:scale-105 active:scale-95 border-2 border-white/25 flex items-center justify-center text-slate-950 font-extrabold text-lg shrink-0 shadow-md transition cursor-pointer"
+              title="Account, Sync & Logout Menu"
+            >
+              <img id="headerAvatarImg" src="" alt="Profile" class="hidden w-full h-full object-cover rounded-[14px]" />
+              <span id="headerAvatar">R</span>
+              <span id="syncIndicatorDot" class="w-3 h-3 rounded-full bg-amber-400 border-2 border-slate-900 absolute -bottom-0.5 -right-0.5"></span>
+            </button>
+            <div class="min-w-0 cursor-pointer" onclick="toggleProfileMenu()">
+              <div class="flex items-center gap-1.5">
+                <h2 id="headerUserName" class="text-sm sm:text-base font-extrabold text-white truncate">Raju Kirana Store</h2>
+                <span class="text-[10px] text-emerald-300">▼</span>
+              </div>
+              <p id="headerUserPhone" class="text-xs font-mono text-emerald-300">+91 9876543210</p>
+            </div>
+          </div>
+
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-200 shrink-0">
+            RS KhataBook
+          </span>
+        </div>
+
+        <!-- Profile Logo Dropdown Menu (Personal Details, Local/Cloud Sync, Logout) -->
+        <div id="profileDropdownMenu" class="hidden absolute left-4 right-4 top-16 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-3.5 z-40 space-y-2.5 animate-slide-up">
+          <!-- Personal Details Header -->
+          <div class="flex items-center justify-between gap-2.5 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-emerald-200">
+                <img id="menuAvatarImg" src="" alt="Profile" class="hidden w-full h-full object-cover" />
+                <span id="menuAvatarInitial">R</span>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">Personal Details</span>
+                <p id="menuUserName" class="text-sm font-extrabold text-slate-900 truncate">Raju Kirana Store</p>
+                <p id="menuUserPhone" class="text-xs font-mono text-slate-500">+91 9876543210</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="openEditProfileModal()"
+              class="shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+            >
+              ✏️ Edit
+            </button>
+          </div>
+
+          <!-- Cloud / Local Sync Option -->
+          <button
+            type="button"
+            onclick="closeProfileMenu(); openFirebaseModal();"
+            class="w-full flex items-center justify-between bg-slate-50 hover:bg-slate-100 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">☁️</span>
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">Sync Settings</p>
+                <p class="text-[10px] text-slate-500">Local Sync / Firebase Live Cloud</p>
+              </div>
+            </div>
+            <span id="syncIndicatorText" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Local Sync</span>
+          </button>
+
+          <!-- Logout Option -->
+          <button
+            type="button"
+            onclick="closeProfileMenu(); logoutUser();"
+            class="w-full flex items-center justify-between bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">🚪</span>
+              <div>
+                <p class="text-xs font-extrabold text-rose-700">Logout / Switch Number</p>
+                <p class="text-[10px] text-rose-500">Doosre mobile number se login karein</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-rose-600">→</span>
+          </button>
+        </div>
+
+        <!-- Top Summary Card: Dena Hai (Green) / Lena Hai (Red) / Net Balance -->
+        <div class="bg-white rounded-2xl p-4 text-slate-900 shadow-xl">
+          <div class="grid grid-cols-2 divide-x divide-slate-200">
+            <div class="pr-3">
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block">Dena Hai (Give)</span>
+              <span class="text-[10px] text-emerald-600 font-medium">(You Will Give)</span>
+              <p id="summaryDenaHai" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">₹0</p>
+            </div>
+            <div class="pl-3 text-right">
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block">Lena Hai (Get)</span>
+              <span class="text-[10px] text-rose-600 font-medium">(You Will Get)</span>
+              <p id="summaryLenaHai" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">₹0</p>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-600">Net Khata Balance:</span>
+            <span id="summaryNetBalance" class="font-extrabold text-slate-800">₹0 (Settled)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Toast Banner -->
+      <div id="appToast" class="hidden mx-4 mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border shadow-sm"></div>
+
+      <!-- Dual-View Tabs Switcher -->
+      <div class="px-4 pt-4">
+        <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <button
+            type="button"
+            id="tabMyCustomersBtn"
+            onclick="switchHomeTab('myCustomers')"
+            class="py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>Mere Customers</span>
+            <span id="myCustomersCountBadge" class="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="tabAutoSyncedBtn"
+            onclick="switchHomeTab('autoSynced')"
+            class="py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>Mera Udhar (Auto)</span>
+            <span id="autoSyncedCountBadge" class="bg-sky-100 text-sky-800 text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB A: MERE CUSTOMERS (MY LEDGER) -->
+      <section id="viewMyCustomers" class="flex-1 flex flex-col px-4 pt-3 pb-24 space-y-3">
+        <!-- Search & Add Customer Top Row -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input
+              type="text"
+              id="customerSearchInput"
+              oninput="renderDashboard()"
+              placeholder="Customer naam ya number khojein..."
+              class="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none shadow-sm"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <button
+            type="button"
+            onclick="openAddCustomerModal()"
+            class="shrink-0 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer"
+          >
+            + Add Customer
+          </button>
+        </div>
+
+        <!-- Customer List Container -->
+        <div id="myCustomersList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- TAB B: MERA UDHAR / AUTO-SYNCED (WITH OTHERS) -->
+      <section id="viewAutoSynced" class="hidden flex-1 flex-col px-4 pt-3 pb-24 space-y-3">
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 flex items-start gap-2.5">
+          <span class="text-lg leading-none">🔄</span>
+          <div class="text-xs text-sky-900 leading-relaxed">
+            <p class="font-bold">Automatic Mobile Number Sync</p>
+            <p class="text-sky-700 mt-0.5">
+              Jis bhi dukaandar ya dost ne aapka number (<b id="autoSyncPhoneLabel"></b>) apne Khata mein add kiya hai, unka saara hisaab yahan automatic dikhta hai.
+            </p>
+          </div>
+        </div>
+
+        <!-- Auto-Synced Merchants List -->
+        <div id="autoSyncedList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- Floating Add Customer CTA + Export Footer -->
+      <div class="sticky bottom-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-2 z-20">
+        <button
+          type="button"
+          onclick="exportStandaloneHtml()"
+          class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 px-3 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
+        >
+          <span>📥 Download Complete App (index.html)</span>
+        </button>
+        <button
+          type="button"
+          onclick="openAddCustomerModal()"
+          class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+        >
+          + Customer
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. CUSTOMER PASSBOOK / DETAIL & ENTRY SCREEN                        -->
+    <!-- =================================================================== -->
+    <div id="detailScreen" class="hidden flex-1 flex flex-col bg-slate-100 min-h-screen">
+      <!-- Detail Top Header -->
+      <header class="fintech-header text-white px-4 py-4 shadow-md sticky top-0 z-20">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onclick="closeDetailScreen()"
+              class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition cursor-pointer shrink-0"
+            >
+              ←
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h2 id="detailPartyName" class="text-base font-extrabold text-white truncate">Customer Name</h2>
+                <span id="detailSyncBadge" class="hidden text-[10px] bg-sky-400/20 border border-sky-300/40 text-sky-200 px-2 py-0.5 rounded-full font-semibold shrink-0">
+                  Auto-Synced
+                </span>
+              </div>
+              <p id="detailPartyPhone" class="text-xs font-mono text-emerald-300">+91 9123456789</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="copyPartyStatement()"
+              class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-2 rounded-xl border border-white/15 transition cursor-pointer"
+              title="Copy Statement"
+            >
+              📋 Copy
+            </button>
+            <button
+              type="button"
+              onclick="sendWhatsAppReminder()"
+              class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-2 rounded-xl shadow transition cursor-pointer"
+              title="Send WhatsApp Reminder"
+            >
+              💬 Remind
+            </button>
+          </div>
+        </div>
+
+        <!-- Net Balance Strip inside Passbook -->
+        <div class="mt-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+          <span id="detailBalanceLabel" class="text-xs font-medium text-slate-200">Net Balance</span>
+          <span id="detailBalanceAmount" class="text-base font-extrabold text-white">₹0</span>
+        </div>
+      </header>
+
+      <!-- Passbook Chat-Style Transaction Stream -->
+      <div id="passbookStream" class="flex-1 p-4 space-y-3 overflow-y-auto pb-28"></div>
+
+      <!-- Bottom Action Buttons: Maine Diya (Green) / Mujhe Mila (Red) -->
+      <div id="merchantEntryActions" class="sticky bottom-0 bg-white border-t border-slate-200 p-3.5 grid grid-cols-2 gap-3 shadow-lg z-20">
+        <button
+          type="button"
+          onclick="openTransactionModal('GAVE')"
+          class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer flex flex-col items-center"
+        >
+          <span>Maine Diya ₹</span>
+          <span class="text-[10px] font-normal text-emerald-100">(Udhar Diya)</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openTransactionModal('GOT')"
+          class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-rose-600/20 transition cursor-pointer flex flex-col items-center"
+        >
+          <span>Mujhe Mila ₹</span>
+          <span class="text-[10px] font-normal text-rose-100">(Payment Jama)</span>
+        </button>
+      </div>
+
+      <div id="readOnlySyncedFooter" class="hidden sticky bottom-0 bg-sky-950 text-sky-100 border-t border-sky-800 px-4 py-3 text-center text-xs">
+        🔒 Yeh hisaab <b id="readOnlyMerchantName">Merchant</b> ke number se automatic sync hua hai (Verified View).
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: ADD NEW CUSTOMER                                           -->
+    <!-- =================================================================== -->
+    <div id="addCustomerModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-base font-extrabold text-slate-900">+ Naya Customer Add Karein</h3>
+          <button type="button" onclick="closeAddCustomerModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+        </div>
+
+        <!-- Pick Directly from Phone Contacts -->
+        <button
+          type="button"
+          onclick="pickFromPhoneContacts()"
+          class="w-full flex items-center justify-center gap-2 bg-sky-50 hover:bg-sky-100 active:scale-[0.99] border border-sky-200 text-sky-800 font-extrabold text-xs py-3 px-4 rounded-xl transition cursor-pointer"
+        >
+          <span>📒 Phone Contacts Se Chunein (Auto-Fill)</span>
+        </button>
+
+        <div id="contactPickerNote" class="hidden text-[11px] bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-3 py-2 leading-relaxed"></div>
+
+        <form onsubmit="handleAddCustomer(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Customer ka Naam <span class="text-rose-500">*</span></label>
+            <input type="text" id="newCustName" required placeholder="e.g., Rahul Sharma" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">10-Digit Mobile Number <span class="text-rose-500">*</span></label>
+            <input type="tel" id="newCustPhone" maxlength="10" inputmode="numeric" required placeholder="9123456789" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm font-mono text-slate-900 outline-none" />
+            <p class="text-[11px] text-emerald-700 mt-1">
+              💡 Jab customer is number se login karega, usko apna hisaab automatic dikhega!
+            </p>
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
+            Save Customer & Open Khata
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: ADD TRANSACTION (MAINE DIYA / MUJHE MILA)                  -->
+    <!-- =================================================================== -->
+    <div id="transactionModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 id="txModalTitle" class="text-base font-extrabold text-emerald-600">Maine Diya (Udhar)</h3>
+          <button type="button" onclick="closeTransactionModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+        </div>
+
+        <form onsubmit="handleSaveTransaction(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Amount (₹) <span class="text-rose-500">*</span></label>
+            <input
+              type="number"
+              id="txAmountInput"
+              min="1"
+              step="any"
+              required
+              placeholder="0"
+              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-4 py-3.5 text-2xl font-extrabold text-slate-900 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Details / Samaan ka Naam (Optional)</label>
+            <input
+              type="text"
+              id="txNoteInput"
+              placeholder="e.g., Ration saman, Cash diya, Online UPI..."
+              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Date</label>
+            <input
+              type="date"
+              id="txDateInput"
+              required
+              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="txSubmitBtn"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer"
+          >
+            Save Entry
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: FIREBASE CLOUD SYNC SETTINGS                               -->
+    <!-- =================================================================== -->
+    <div id="firebaseModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-base font-extrabold text-slate-900">☁️ Multi-Device Cloud Sync Setup</h3>
+          <button type="button" onclick="closeFirebaseModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Ek hi phone mein test karne ke liye kisi setup ki zaroorat nahi hai. Lekin <b>do alag-alag phones</b> ke beech real-time sync ke liye apna free <b>Firebase Realtime Database URL</b> yahan dalein:
+        </p>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Realtime Database URL</label>
+            <input
+              type="url"
+              id="firebaseUrlInput"
+              placeholder="https://your-project-default-rtdb.firebaseio.com"
+              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-900 outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="saveFirebaseConfig()"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 px-3 rounded-xl transition cursor-pointer"
+            >
+              Connect Cloud Sync
+            </button>
+            <button
+              type="button"
+              onclick="disconnectFirebaseConfig()"
+              class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-3 px-3 rounded-xl transition cursor-pointer"
+            >
+              Use Local Sync
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 4: EDIT PERSONAL DETAILS                                      -->
+    <!-- =================================================================== -->
+    <div id="editProfileModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-base font-extrabold text-slate-900">👤 Personal Details Edit Karein</h3>
+          <button type="button" onclick="closeEditProfileModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+        </div>
+
+        <form onsubmit="handleUpdateProfile(event)" class="space-y-3.5">
+          <!-- Profile Photo Upload & Preview -->
+          <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 font-extrabold text-2xl flex items-center justify-center shrink-0 overflow-hidden border-2 border-emerald-500/30 shadow-xs">
+              <img id="editProfilePhotoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+              <span id="editProfilePhotoInitial">R</span>
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <p class="text-xs font-bold text-slate-800">Profile Photo</p>
+              <div class="flex flex-wrap gap-2">
+                <label for="editProfilePhotoInput" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer transition">
+                  📷 Photo Chunein
+                </label>
+                <button
+                  type="button"
+                  id="removeProfilePhotoBtn"
+                  onclick="removeSelectedProfilePhoto()"
+                  class="hidden bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition"
+                >
+                  Remove
+                </button>
+              </div>
+              <input type="file" id="editProfilePhotoInput" accept="image/*" class="hidden" onchange="handleProfilePhotoSelect(event)" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Aapka Naam / Dukaan ka Naam <span class="text-rose-500">*</span></label>
+            <input type="text" id="editProfileNameInput" required placeholder="Apna naam dalein" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Registered Mobile Number</label>
+            <input type="text" id="editProfilePhoneInput" disabled class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-mono text-slate-500 cursor-not-allowed" />
+            <p class="text-[11px] text-slate-400 mt-1">Number badalne ke liye Profile Logo se Logout karke naye number se login karein.</p>
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
+            Save Personal Details
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // STORAGE KEYS & GLOBAL STATE
+    // =========================================================================
+    const LEDGER_STORAGE_KEY = 'rs_khatabook_global_ledger_v1';
+    const SESSION_STORAGE_KEY = 'rs_khatabook_active_session_v1';
+    const PROFILES_STORAGE_KEY = 'rs_khatabook_user_profiles_v1';
+    const FIREBASE_URL_KEY = 'rs_khatabook_firebase_url_v1';
+
+    let currentUser = null; // { phone: '9876543210', name: 'User 3210', photo: '' }
+    let pendingProfilePhotoData = '';
+    let activeHomeTab = 'myCustomers'; // 'myCustomers' | 'autoSynced'
+    let activeDetailContext = null; // { mode: 'MERCHANT' | 'AUTO_SYNCED', partyPhone, partyName }
+    let activeTxType = 'GAVE'; // 'GAVE' (Green - Maine Diya) | 'GOT' (Red - Mujhe Mila)
+
+    // =========================================================================
+    // LEDGER STORAGE & AUTO-SYNC ENGINE (LOCAL + OPTIONAL FIREBASE REALTIME DB)
+    // =========================================================================
+    function getFirebaseUrl() {
+      const raw = localStorage.getItem(FIREBASE_URL_KEY) || '';
+      return raw.trim().replace(/\/+$/, '');
+    }
+
+    function getLocalLedger() {
+      try {
+        const data = JSON.parse(localStorage.getItem(LEDGER_STORAGE_KEY));
+        if (data && Array.isArray(data.parties) && Array.isArray(data.transactions)) {
+          return data;
+        }
+      } catch (e) {}
+      return { parties: [], transactions: [] };
+    }
+
+    function saveLocalLedger(ledgerObj) {
+      localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(ledgerObj));
+    }
+
+    async function loadSyncedLedger() {
+      const fbUrl = getFirebaseUrl();
+      if (!fbUrl) {
+        return getLocalLedger();
+      }
+      try {
+        const res = await fetch(`${fbUrl}/rs_khatabook_ledger.json`);
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote) {
+            const normalized = {
+              parties: Array.isArray(remote.parties) ? remote.parties : Object.values(remote.parties || {}),
+              transactions: Array.isArray(remote.transactions) ? remote.transactions : Object.values(remote.transactions || {})
+            };
+            saveLocalLedger(normalized);
+            return normalized;
+          }
+        }
+      } catch (err) {
+        // Fallback smoothly to local ledger if offline
+      }
+      return getLocalLedger();
+    }
+
+    async function persistSyncedLedger(ledgerObj) {
+      saveLocalLedger(ledgerObj);
+      const fbUrl = getFirebaseUrl();
+      if (!fbUrl) return;
+      try {
+        await fetch(`${fbUrl}/rs_khatabook_ledger.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(ledgerObj)
+        });
+      } catch (err) {
+        showToast('Offline saved: Cloud sync baad mein update hoga.', 'info');
+      }
+    }
+
+    // Seed initial realistic demo ledger so user can test Merchant <-> Customer auto-sync immediately
+    function seedDemoDataIfEmpty() {
+      const existing = getLocalLedger();
+      if (existing.parties.length > 0 || existing.transactions.length > 0) return;
+
+      const today = new Date().toISOString().split('T')[0];
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+
+      const demoLedger = {
+        parties: [
+          {
+            id: 'P-1001',
+            merchantPhone: '9876543210',
+            merchantName: 'Raju Kirana Store',
+            customerPhone: '9123456789',
+            customerName: 'Amit Verma',
+            createdAt: Date.now() - 172800000
+          }
+        ],
+        transactions: [
+          {
+            id: 'TX-101',
+            merchantPhone: '9876543210',
+            merchantName: 'Raju Kirana Store',
+            customerPhone: '9123456789',
+            customerName: 'Amit Verma',
+            type: 'GAVE',
+            amount: 1500,
+            note: 'Monthly Ration & Samaan Udhar',
+            date: yesterday,
+            timestamp: Date.now() - 90000000
+          },
+          {
+            id: 'TX-102',
+            merchantPhone: '9876543210',
+            merchantName: 'Raju Kirana Store',
+            customerPhone: '9123456789',
+            customerName: 'Amit Verma',
+            type: 'GOT',
+            amount: 500,
+            note: 'Cash Jama Kiya',
+            date: today,
+            timestamp: Date.now() - 3600000
+          }
+        ]
+      };
+      saveLocalLedger(demoLedger);
+    }
+
+    // =========================================================================
+    // LOGIN & SESSION MANAGEMENT (ONLY MOBILE NUMBER REQUIRED)
+    // =========================================================================
+    function sanitizePhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      return digits.length >= 10 ? digits.slice(-10) : digits;
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const phone = sanitizePhone(document.getElementById('loginPhoneInput').value);
+      const errBox = document.getElementById('loginErrorBox');
+
+      if (phone.length !== 10) {
+        errBox.innerText = 'Kripya sahi 10-digit mobile number dalein.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      // Check if user already has a saved profile or display name in ledger
+      const savedProfiles = getSavedUserProfiles();
+      const savedProfile = savedProfiles[phone];
+      const ledger = getLocalLedger();
+      const existingMerchant = ledger.parties.find(p => p.merchantPhone === phone && p.merchantName);
+      const existingCustomer = ledger.parties.find(p => p.customerPhone === phone && p.customerName);
+      const resolvedName = savedProfile?.name || existingMerchant?.merchantName || existingCustomer?.customerName || `User ${phone.slice(-4)}`;
+      const resolvedPhoto = savedProfile?.photo || '';
+
+      completeLogin(phone, resolvedName, resolvedPhoto);
+    }
+
+    function getSavedUserProfiles() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILES_STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUserProfileRecord(phone, name, photo) {
+      const profiles = getSavedUserProfiles();
+      profiles[phone] = { name, photo: photo || '' };
+      localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profiles));
+    }
+
+    function applyUserAvatarUI(name, photo) {
+      const initial = (name || 'U').charAt(0).toUpperCase();
+
+      const headerImg = document.getElementById('headerAvatarImg');
+      const headerTxt = document.getElementById('headerAvatar');
+      if (photo) {
+        headerImg.src = photo;
+        headerImg.classList.remove('hidden');
+        headerTxt.classList.add('hidden');
+      } else {
+        headerImg.src = '';
+        headerImg.classList.add('hidden');
+        headerTxt.innerText = initial;
+        headerTxt.classList.remove('hidden');
+      }
+
+      const menuImg = document.getElementById('menuAvatarImg');
+      const menuTxt = document.getElementById('menuAvatarInitial');
+      if (menuImg && menuTxt) {
+        if (photo) {
+          menuImg.src = photo;
+          menuImg.classList.remove('hidden');
+          menuTxt.classList.add('hidden');
+        } else {
+          menuImg.src = '';
+          menuImg.classList.add('hidden');
+          menuTxt.innerText = initial;
+          menuTxt.classList.remove('hidden');
+        }
+      }
+    }
+
+    function quickDemoLogin(phone, name) {
+      const savedProfile = getSavedUserProfiles()[phone];
+      completeLogin(phone, savedProfile?.name || name, savedProfile?.photo || '');
+    }
+
+    async function completeLogin(phone, name, photo = '') {
+      currentUser = { phone, name, photo };
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
+
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('detailScreen').classList.add('hidden');
+      document.getElementById('dashboardScreen').classList.remove('hidden');
+
+      document.getElementById('headerUserName').innerText = name;
+      document.getElementById('headerUserPhone').innerText = `+91 ${phone}`;
+      applyUserAvatarUI(name, photo);
+      document.getElementById('autoSyncPhoneLabel').innerText = `+91 ${phone}`;
+
+      updateSyncBadgeUI();
+      await loadSyncedLedger();
+      renderDashboard();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      activeDetailContext = null;
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      document.getElementById('dashboardScreen').classList.add('hidden');
+      document.getElementById('detailScreen').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPhoneInput').value = '';
+    }
+
+    function updateSyncBadgeUI() {
+      const fbUrl = getFirebaseUrl();
+      const dot = document.getElementById('syncIndicatorDot');
+      const text = document.getElementById('syncIndicatorText');
+      if (!dot || !text) return;
+
+      if (fbUrl) {
+        dot.className = 'w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-900 absolute -bottom-0.5 -right-0.5 animate-pulse';
+        text.innerText = 'Cloud Live';
+        text.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800';
+      } else {
+        dot.className = 'w-3 h-3 rounded-full bg-amber-400 border-2 border-slate-900 absolute -bottom-0.5 -right-0.5';
+        text.innerText = 'Local Sync';
+        text.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
+      }
+    }
+
+    // =========================================================================
+    // PROFILE LOGO MENU & PERSONAL DETAILS HANDLERS
+    // =========================================================================
+    function toggleProfileMenu() {
+      const menu = document.getElementById('profileDropdownMenu');
+      if (!menu) return;
+      if (menu.classList.contains('hidden')) {
+        if (currentUser) {
+          document.getElementById('menuUserName').innerText = currentUser.name;
+          document.getElementById('menuUserPhone').innerText = `+91 ${currentUser.phone}`;
+        }
+        menu.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+      }
+    }
+
+    function closeProfileMenu() {
+      const menu = document.getElementById('profileDropdownMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function openEditProfileModal() {
+      closeProfileMenu();
+      if (!currentUser) return;
+      pendingProfilePhotoData = currentUser.photo || '';
+      document.getElementById('editProfileNameInput').value = currentUser.name;
+      document.getElementById('editProfilePhoneInput').value = `+91 ${currentUser.phone}`;
+      document.getElementById('editProfilePhotoInput').value = '';
+      updateEditPhotoPreviewUI(currentUser.name, pendingProfilePhotoData);
+      document.getElementById('editProfileModal').classList.remove('hidden');
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById('editProfileModal').classList.add('hidden');
+    }
+
+    function updateEditPhotoPreviewUI(name, photoData) {
+      const previewImg = document.getElementById('editProfilePhotoPreview');
+      const initialSpan = document.getElementById('editProfilePhotoInitial');
+      const removeBtn = document.getElementById('removeProfilePhotoBtn');
+      const initial = (name || 'U').charAt(0).toUpperCase();
+
+      if (photoData) {
+        previewImg.src = photoData;
+        previewImg.classList.remove('hidden');
+        initialSpan.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
+      } else {
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+        initialSpan.innerText = initial;
+        initialSpan.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
+      }
+    }
+
+    function handleProfilePhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Compress & crop to 240x240 square so localStorage stays fast & lightweight
+          const canvas = document.createElement('canvas');
+          const size = 240;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+          pendingProfilePhotoData = canvas.toDataURL('image/jpeg', 0.82);
+          const currentInputName = document.getElementById('editProfileNameInput').value.trim() || currentUser?.name || 'U';
+          updateEditPhotoPreviewUI(currentInputName, pendingProfilePhotoData);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSelectedProfilePhoto() {
+      pendingProfilePhotoData = '';
+      document.getElementById('editProfilePhotoInput').value = '';
+      const currentInputName = document.getElementById('editProfileNameInput').value.trim() || currentUser?.name || 'U';
+      updateEditPhotoPreviewUI(currentInputName, '');
+    }
+
+    async function handleUpdateProfile(event) {
+      event.preventDefault();
+      if (!currentUser) return;
+      const newName = document.getElementById('editProfileNameInput').value.trim();
+      if (!newName) return;
+
+      currentUser.name = newName;
+      currentUser.photo = pendingProfilePhotoData;
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
+      saveUserProfileRecord(currentUser.phone, newName, pendingProfilePhotoData);
+
+      // Also update merchantName in synced ledger so auto-synced customers see updated name
+      const ledger = getLocalLedger();
+      let updated = false;
+      ledger.parties.forEach((p) => {
+        if (p.merchantPhone === currentUser.phone) {
+          p.merchantName = newName;
+          updated = true;
+        }
+      });
+      ledger.transactions.forEach((tx) => {
+        if (tx.merchantPhone === currentUser.phone) {
+          tx.merchantName = newName;
+          updated = true;
+        }
+      });
+      if (updated) {
+        await persistSyncedLedger(ledger);
+      }
+
+      document.getElementById('headerUserName').innerText = newName;
+      applyUserAvatarUI(newName, pendingProfilePhotoData);
+      document.getElementById('menuUserName').innerText = newName;
+
+      closeEditProfileModal();
+      showToast('Profile photo aur details save ho gayi hain!', 'success');
+    }
+
+    // Close profile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('profileDropdownMenu');
+      const trigger = document.getElementById('headerProfileTrigger');
+      const nameArea = document.getElementById('headerUserName')?.parentElement?.parentElement;
+      if (menu && !menu.classList.contains('hidden')) {
+        if (!menu.contains(e.target) && !trigger?.contains(e.target) && !nameArea?.contains(e.target)) {
+          closeProfileMenu();
+        }
+      }
+    });
+
+    // =========================================================================
+    // DASHBOARD RENDERING (SUMMARY + MERE CUSTOMERS + AUTO-SYNCED)
+    // =========================================================================
+    function switchHomeTab(tab) {
+      activeHomeTab = tab;
+      const btnA = document.getElementById('tabMyCustomersBtn');
+      const btnB = document.getElementById('tabAutoSyncedBtn');
+      const viewA = document.getElementById('viewMyCustomers');
+      const viewB = document.getElementById('viewAutoSynced');
+
+      if (tab === 'myCustomers') {
+        btnA.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
+        btnB.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
+        viewA.classList.remove('hidden');
+        viewB.classList.add('hidden');
+      } else {
+        btnB.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
+        btnA.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
+        viewB.classList.remove('hidden');
+        viewA.classList.add('hidden');
+      }
+    }
+
+    function renderDashboard() {
+      if (!currentUser) return;
+      const ledger = getLocalLedger();
+      const myPhone = currentUser.phone;
+      const searchQ = (document.getElementById('customerSearchInput')?.value || '').trim().toLowerCase();
+
+      // 1. Build "Mere Customers" list (where currentUser is Merchant)
+      const myCustomerMap = new Map();
+      ledger.parties
+        .filter(p => p.merchantPhone === myPhone)
+        .forEach(p => {
+          myCustomerMap.set(p.customerPhone, {
+            phone: p.customerPhone,
+            name: p.customerName,
+            gave: 0,
+            got: 0,
+            lastTxDate: ''
+          });
+        });
+
+      ledger.transactions
+        .filter(tx => tx.merchantPhone === myPhone)
+        .forEach(tx => {
+          if (!myCustomerMap.has(tx.customerPhone)) {
+            myCustomerMap.set(tx.customerPhone, {
+              phone: tx.customerPhone,
+              name: tx.customerName || `Customer ${tx.customerPhone.slice(-4)}`,
+              gave: 0,
+              got: 0,
+              lastTxDate: tx.date
+            });
+          }
+          const rec = myCustomerMap.get(tx.customerPhone);
+          if (tx.type === 'GAVE') rec.gave += Number(tx.amount) || 0;
+          if (tx.type === 'GOT') rec.got += Number(tx.amount) || 0;
+          rec.lastTxDate = tx.date;
+        });
+
+      const myCustomersArr = Array.from(myCustomerMap.values());
+
+      // 2. Build "Mera Udhar (Auto-Synced)" list (where currentUser is Customer)
+      const autoMerchantMap = new Map();
+      ledger.parties
+        .filter(p => p.customerPhone === myPhone && p.merchantPhone !== myPhone)
+        .forEach(p => {
+          autoMerchantMap.set(p.merchantPhone, {
+            phone: p.merchantPhone,
+            name: p.merchantName || `Merchant ${p.merchantPhone.slice(-4)}`,
+            merchantGave: 0,
+            merchantGot: 0,
+            lastTxDate: ''
+          });
+        });
+
+      ledger.transactions
+        .filter(tx => tx.customerPhone === myPhone && tx.merchantPhone !== myPhone)
+        .forEach(tx => {
+          if (!autoMerchantMap.has(tx.merchantPhone)) {
+            autoMerchantMap.set(tx.merchantPhone, {
+              phone: tx.merchantPhone,
+              name: tx.merchantName || `Merchant ${tx.merchantPhone.slice(-4)}`,
+              merchantGave: 0,
+              merchantGot: 0,
+              lastTxDate: tx.date
+            });
+          }
+          const rec = autoMerchantMap.get(tx.merchantPhone);
+          if (tx.type === 'GAVE') rec.merchantGave += Number(tx.amount) || 0;
+          if (tx.type === 'GOT') rec.merchantGot += Number(tx.amount) || 0;
+          rec.lastTxDate = tx.date;
+        });
+
+      const autoSyncedArr = Array.from(autoMerchantMap.values());
+
+      // 3. Calculate Overall Summary Totals (Dena Hai = Green, Lena Hai = Red)
+      let totalDenaHai = 0; // Green
+      let totalLenaHai = 0; // Red
+
+      myCustomersArr.forEach(c => {
+        const net = c.gave - c.got;
+        if (net > 0) totalDenaHai += net;
+        else if (net < 0) totalLenaHai += Math.abs(net);
+      });
+
+      autoSyncedArr.forEach(m => {
+        const dueToMerchant = m.merchantGave - m.merchantGot;
+        if (dueToMerchant > 0) totalDenaHai += dueToMerchant;
+        else if (dueToMerchant < 0) totalLenaHai += Math.abs(dueToMerchant);
+      });
+
+      document.getElementById('summaryDenaHai').innerText = `₹${totalDenaHai.toLocaleString('en-IN')}`;
+      document.getElementById('summaryLenaHai').innerText = `₹${totalLenaHai.toLocaleString('en-IN')}`;
+
+      const netOverall = totalDenaHai - totalLenaHai;
+      const netEl = document.getElementById('summaryNetBalance');
+      if (netOverall > 0) {
+        netEl.innerText = `₹${netOverall.toLocaleString('en-IN')} (Dena Hai)`;
+        netEl.className = 'font-extrabold text-emerald-600';
+      } else if (netOverall < 0) {
+        netEl.innerText = `₹${Math.abs(netOverall).toLocaleString('en-IN')} (Lena Hai)`;
+        netEl.className = 'font-extrabold text-rose-600';
+      } else {
+        netEl.innerText = '₹0 (All Settled)';
+        netEl.className = 'font-extrabold text-slate-600';
+      }
+
+      document.getElementById('myCustomersCountBadge').innerText = myCustomersArr.length;
+      document.getElementById('autoSyncedCountBadge').innerText = autoSyncedArr.length;
+
+      // 4. Render Tab A: Mere Customers
+      const filteredCustomers = myCustomersArr.filter(c =>
+        !searchQ || c.name.toLowerCase().includes(searchQ) || c.phone.includes(searchQ)
+      );
+
+      const myListEl = document.getElementById('myCustomersList');
+      if (!filteredCustomers.length) {
+        myListEl.innerHTML = `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-700">Koi customer nahi mila</p>
+            <p class="text-xs text-slate-400">Naya customer add karne ke liye <b>+ Add Customer</b> button dabayein.</p>
+          </div>
+        `;
+      } else {
+        myListEl.innerHTML = filteredCustomers.map(c => {
+          const net = c.gave - c.got;
+          const amountColor = net > 0 ? 'text-emerald-600' : net < 0 ? 'text-rose-600' : 'text-slate-400';
+          const statusSub = net > 0 ? 'Dena Hai' : net < 0 ? 'Lena Hai' : 'Settled';
+          const displayAmt = Math.abs(net).toLocaleString('en-IN');
+
+          return `
+            <div
+              onclick="openDetailScreen('MERCHANT', '${c.phone}', '${escapeAttr(c.name)}')"
+              class="bg-white hover:bg-slate-50 active:scale-[0.99] border border-slate-200/90 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition cursor-pointer"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-base flex items-center justify-center shrink-0">
+                  ${escapeHtml(c.name.charAt(0).toUpperCase())}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(c.name)}</h3>
+                  <p class="text-xs font-mono text-slate-500">+91 ${c.phone}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-base font-extrabold ${amountColor}">₹${displayAmt}</p>
+                <span class="text-[10px] font-bold uppercase tracking-wide ${amountColor}">${statusSub}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 5. Render Tab B: Auto-Synced (Mera Udhar)
+      const autoListEl = document.getElementById('autoSyncedList');
+      if (!autoSyncedArr.length) {
+        autoListEl.innerHTML = `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-700">Abhi koi Auto-Synced khata nahi hai</p>
+            <p class="text-xs text-slate-400">Jab koi dukaandar aapka number (${myPhone}) add karega, toh uska hisaab yahan apne aap aa jayega.</p>
+          </div>
+        `;
+      } else {
+        autoListEl.innerHTML = autoSyncedArr.map(m => {
+          const due = m.merchantGave - m.merchantGot;
+          const amountColor = due > 0 ? 'text-emerald-600' : due < 0 ? 'text-rose-600' : 'text-slate-400';
+          const statusSub = due > 0 ? 'Dena Hai' : due < 0 ? 'Advance / Lena Hai' : 'Settled';
+          const displayAmt = Math.abs(due).toLocaleString('en-IN');
+
+          return `
+            <div
+              onclick="openDetailScreen('AUTO_SYNCED', '${m.phone}', '${escapeAttr(m.name)}')"
+              class="bg-white hover:bg-sky-50/40 active:scale-[0.99] border border-sky-200 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition cursor-pointer"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-full bg-sky-100 text-sky-800 font-extrabold text-base flex items-center justify-center shrink-0">
+                  ${escapeHtml(m.name.charAt(0).toUpperCase())}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(m.name)}</h3>
+                    <span class="text-[9px] font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded">SYNCED</span>
+                  </div>
+                  <p class="text-xs font-mono text-slate-500">+91 ${m.phone}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-base font-extrabold ${amountColor}">₹${displayAmt}</p>
+                <span class="text-[10px] font-bold uppercase tracking-wide ${amountColor}">${statusSub}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // ADD CUSTOMER MODAL HANDLERS
+    // =========================================================================
+    function openAddCustomerModal() {
+      document.getElementById('newCustName').value = '';
+      document.getElementById('newCustPhone').value = '';
+      const noteEl = document.getElementById('contactPickerNote');
+      if (noteEl) noteEl.classList.add('hidden');
+      document.getElementById('addCustomerModal').classList.remove('hidden');
+    }
+
+    function closeAddCustomerModal() {
+      document.getElementById('addCustomerModal').classList.add('hidden');
+    }
+
+    async function pickFromPhoneContacts() {
+      const noteEl = document.getElementById('contactPickerNote');
+      noteEl.classList.add('hidden');
+
+      // Check Web Contact Picker API support (Supported in Android Chrome / Mobile Browsers)
+      if ('contacts' in navigator && 'ContactsManager' in window) {
+        try {
+          const contacts = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+          if (contacts && contacts.length > 0) {
+            const picked = contacts[0];
+            const pickedName = (picked.name && picked.name[0]) ? picked.name[0].trim() : '';
+            const rawTel = (picked.tel && picked.tel[0]) ? picked.tel[0] : '';
+            const cleanPhone = sanitizePhone(rawTel);
+
+            if (pickedName) {
+              document.getElementById('newCustName').value = pickedName;
+            }
+            if (cleanPhone) {
+              document.getElementById('newCustPhone').value = cleanPhone;
+            }
+
+            if (pickedName || cleanPhone) {
+              showToast('Contact se details auto-fill ho gayi hain!', 'success');
+            }
+          }
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            noteEl.innerText = 'Contact access nahi mil paya. Kripya naam aur number neeche manually dalein.';
+            noteEl.classList.remove('hidden');
+          }
+        }
+      } else {
+        noteEl.innerText = 'Is browser/preview mein direct Contact Book access available nahi hai (Android Chrome ya GitHub web link par chalane par Contact Book seedha khulegi). Abhi neeche naam aur number type karein.';
+        noteEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleAddCustomer(event) {
+      event.preventDefault();
+      if (!currentUser) return;
+
+      const name = document.getElementById('newCustName').value.trim();
+      const phone = sanitizePhone(document.getElementById('newCustPhone').value);
+
+      if (!name || phone.length !== 10) {
+        showToast('Sahi naam aur 10-digit mobile number dalein.', 'error');
+        return;
+      }
+
+      const ledger = getLocalLedger();
+      const existing = ledger.parties.find(
+        p => p.merchantPhone === currentUser.phone && p.customerPhone === phone
+      );
+
+      if (existing) {
+        existing.customerName = name;
+      } else {
+        ledger.parties.push({
+          id: 'P-' + Date.now(),
+          merchantPhone: currentUser.phone,
+          merchantName: currentUser.name,
+          customerPhone: phone,
+          customerName: name,
+          createdAt: Date.now()
+        });
+      }
+
+      await persistSyncedLedger(ledger);
+      closeAddCustomerModal();
+      renderDashboard();
+      openDetailScreen('MERCHANT', phone, name);
+      showToast(`${name} (+91 ${phone}) khata mein add ho gaye!`, 'success');
+    }
+
+    // =========================================================================
+    // CUSTOMER PASSBOOK / DETAIL SCREEN & TRANSACTIONS
+    // =========================================================================
+    function openDetailScreen(mode, partyPhone, partyName) {
+      activeDetailContext = { mode, partyPhone, partyName };
+
+      document.getElementById('dashboardScreen').classList.add('hidden');
+      document.getElementById('detailScreen').classList.remove('hidden');
+
+      document.getElementById('detailPartyName').innerText = partyName;
+      document.getElementById('detailPartyPhone').innerText = `+91 ${partyPhone}`;
+
+      const syncBadge = document.getElementById('detailSyncBadge');
+      const merchantActions = document.getElementById('merchantEntryActions');
+      const readOnlyFooter = document.getElementById('readOnlySyncedFooter');
+
+      if (mode === 'AUTO_SYNCED') {
+        syncBadge.classList.remove('hidden');
+        merchantActions.classList.add('hidden');
+        readOnlyFooter.classList.remove('hidden');
+        document.getElementById('readOnlyMerchantName').innerText = partyName;
+      } else {
+        syncBadge.classList.add('hidden');
+        merchantActions.classList.remove('hidden');
+        readOnlyFooter.classList.add('hidden');
+      }
+
+      renderPassbookStream();
+    }
+
+    function closeDetailScreen() {
+      activeDetailContext = null;
+      document.getElementById('detailScreen').classList.add('hidden');
+      document.getElementById('dashboardScreen').classList.remove('hidden');
+      renderDashboard();
+    }
+
+    function renderPassbookStream() {
+      if (!currentUser || !activeDetailContext) return;
+      const { mode, partyPhone } = activeDetailContext;
+      const ledger = getLocalLedger();
+
+      const txs = ledger.transactions
+        .filter(tx => {
+          if (mode === 'MERCHANT') {
+            return tx.merchantPhone === currentUser.phone && tx.customerPhone === partyPhone;
+          } else {
+            return tx.merchantPhone === partyPhone && tx.customerPhone === currentUser.phone;
+          }
+        })
+        .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+      let runningBalance = 0;
+      const streamEl = document.getElementById('passbookStream');
+
+      if (!txs.length) {
+        streamEl.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500 mt-6">
+            Abhi tak koi entry nahi hai. Neeche <b>Maine Diya ₹</b> ya <b>Mujhe Mila ₹</b> button se pehli entry karein.
+          </div>
+        `;
+      } else {
+        streamEl.innerHTML = txs.map(tx => {
+          const amt = Number(tx.amount) || 0;
+          if (tx.type === 'GAVE') runningBalance += amt;
+          else runningBalance -= amt;
+
+          const isRightBubble = tx.type === 'GAVE';
+          const badgeText = tx.type === 'GAVE'
+            ? (mode === 'MERCHANT' ? 'Maine Diya (Udhar)' : `${activeDetailContext.partyName} ne Diya`)
+            : (mode === 'MERCHANT' ? 'Mujhe Mila (Jama)' : 'Maine Jama Kiya');
+
+          // Green for GAVE (Maine Diya), Red for GOT (Mujhe Mila)
+          const amountColor = tx.type === 'GAVE' ? 'text-emerald-600' : 'text-rose-600';
+          const bubbleBorder = tx.type === 'GAVE' ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40';
+
+          return `
+            <div class="flex ${isRightBubble ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[82%] bg-white border ${bubbleBorder} rounded-2xl p-3.5 shadow-xs space-y-1">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(badgeText)}</span>
+                  <span class="text-[10px] font-mono text-slate-400">${escapeHtml(tx.date)}</span>
+                </div>
+                <p class="text-lg font-extrabold ${amountColor}">₹${amt.toLocaleString('en-IN')}</p>
+                ${tx.note ? `<p class="text-xs text-slate-700">${escapeHtml(tx.note)}</p>` : ''}
+                <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-3 text-[10px] text-slate-400">
+                  <span>Bal: ₹${Math.abs(runningBalance).toLocaleString('en-IN')}</span>
+                  ${mode === 'MERCHANT' ? `<button type="button" onclick="deleteTransaction('${tx.id}')" class="text-rose-400 hover:text-rose-600 font-semibold cursor-pointer">Delete</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Update Header Net Balance Strip
+      const balLabelEl = document.getElementById('detailBalanceLabel');
+      const balAmtEl = document.getElementById('detailBalanceAmount');
+
+      if (runningBalance > 0) {
+        balLabelEl.innerText = 'Dena Hai (Give)';
+        balAmtEl.innerText = `₹${runningBalance.toLocaleString('en-IN')}`;
+        balAmtEl.className = 'text-base font-extrabold text-emerald-300';
+      } else if (runningBalance < 0) {
+        balLabelEl.innerText = 'Lena Hai (Get)';
+        balAmtEl.innerText = `₹${Math.abs(runningBalance).toLocaleString('en-IN')}`;
+        balAmtEl.className = 'text-base font-extrabold text-rose-300';
+      } else {
+        balLabelEl.innerText = 'Hisab Barabar (Settled)';
+        balAmtEl.innerText = '₹0';
+        balAmtEl.className = 'text-base font-extrabold text-white';
+      }
+    }
+
+    function openTransactionModal(type) {
+      activeTxType = type;
+      const titleEl = document.getElementById('txModalTitle');
+      const submitBtn = document.getElementById('txSubmitBtn');
+
+      if (type === 'GAVE') {
+        titleEl.innerText = 'Maine Diya ₹ (Udhar Diya)';
+        titleEl.className = 'text-base font-extrabold text-emerald-600';
+        submitBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
+      } else {
+        titleEl.innerText = 'Mujhe Mila ₹ (Payment Jama)';
+        titleEl.className = 'text-base font-extrabold text-rose-600';
+        submitBtn.className = 'w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
+      }
+
+      document.getElementById('txAmountInput').value = '';
+      document.getElementById('txNoteInput').value = '';
+      document.getElementById('txDateInput').value = new Date().toISOString().split('T')[0];
+      document.getElementById('transactionModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('txAmountInput').focus(), 100);
+    }
+
+    function closeTransactionModal() {
+      document.getElementById('transactionModal').classList.add('hidden');
+    }
+
+    async function handleSaveTransaction(event) {
+      event.preventDefault();
+      if (!currentUser || !activeDetailContext) return;
+
+      const amount = parseFloat(document.getElementById('txAmountInput').value);
+      const note = document.getElementById('txNoteInput').value.trim();
+      const date = document.getElementById('txDateInput').value;
+
+      if (!amount || amount <= 0) return;
+
+      const ledger = getLocalLedger();
+      ledger.transactions.push({
+        id: 'TX-' + Date.now(),
+        merchantPhone: currentUser.phone,
+        merchantName: currentUser.name,
+        customerPhone: activeDetailContext.partyPhone,
+        customerName: activeDetailContext.partyName,
+        type: activeTxType,
+        amount: amount,
+        note: note,
+        date: date,
+        timestamp: Date.now()
+      });
+
+      await persistSyncedLedger(ledger);
+      closeTransactionModal();
+      renderPassbookStream();
+      showToast(`₹${amount.toLocaleString('en-IN')} entry save & auto-sync ho gayi!`, 'success');
+    }
+
+    async function deleteTransaction(txId) {
+      const ledger = getLocalLedger();
+      ledger.transactions = ledger.transactions.filter(t => t.id !== txId);
+      await persistSyncedLedger(ledger);
+      renderPassbookStream();
+      showToast('Entry delete kar di gayi.', 'info');
+    }
+
+    // =========================================================================
+    // WHATSAPP REMINDER & STATEMENT COPY
+    // =========================================================================
+    function getActivePartySummaryText() {
+      if (!currentUser || !activeDetailContext) return '';
+      const { mode, partyPhone, partyName } = activeDetailContext;
+      const ledger = getLocalLedger();
+
+      const txs = ledger.transactions.filter(tx =>
+        mode === 'MERCHANT'
+          ? (tx.merchantPhone === currentUser.phone && tx.customerPhone === partyPhone)
+          : (tx.merchantPhone === partyPhone && tx.customerPhone === currentUser.phone)
+      );
+
+      let bal = 0;
+      txs.forEach(t => {
+        if (t.type === 'GAVE') bal += Number(t.amount) || 0;
+        else bal -= Number(t.amount) || 0;
+      });
+
+      const statusLine = bal > 0
+        ? `Net Balance: ₹${bal.toLocaleString('en-IN')} (Dena Hai)`
+        : bal < 0
+          ? `Net Balance: ₹${Math.abs(bal).toLocaleString('en-IN')} (Lena Hai)`
+          : `Net Balance: ₹0 (Settled)`;
+
+      return [
+        `*RS KhataBook Statement*`,
+        `Party: ${partyName} (+91 ${partyPhone})`,
+        `Account: ${currentUser.name} (+91 ${currentUser.phone})`,
+        statusLine,
+        `Total Entries: ${txs.length}`
+      ].join('\n');
+    }
+
+    function copyPartyStatement() {
+      const text = getActivePartySummaryText();
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Statement clipboard par copy ho gaya!', 'success');
+      } catch (e) {}
+    }
+
+    function sendWhatsAppReminder() {
+      if (!activeDetailContext) return;
+      const msg = encodeURIComponent(getActivePartySummaryText());
+      window.open(`https://wa.me/91${activeDetailContext.partyPhone}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // FIREBASE CLOUD SYNC SETTINGS MODAL
+    // =========================================================================
+    function openFirebaseModal() {
+      document.getElementById('firebaseUrlInput').value = getFirebaseUrl();
+      document.getElementById('firebaseModal').classList.remove('hidden');
+    }
+
+    function closeFirebaseModal() {
+      document.getElementById('firebaseModal').classList.add('hidden');
+    }
+
+    async function saveFirebaseConfig() {
+      const url = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
+      if (!url.startsWith('https://')) {
+        showToast('Valid https:// Firebase Realtime Database URL dalein.', 'error');
+        return;
+      }
+      localStorage.setItem(FIREBASE_URL_KEY, url);
+      updateSyncBadgeUI();
+      closeFirebaseModal();
+      await loadSyncedLedger();
+      renderDashboard();
+      showToast('Firebase Live Cloud Sync connect ho gaya!', 'success');
+    }
+
+    function disconnectFirebaseConfig() {
+      localStorage.removeItem(FIREBASE_URL_KEY);
+      updateSyncBadgeUI();
+      closeFirebaseModal();
+      showToast('Local Sync mode active hai.', 'info');
+    }
+
+    // =========================================================================
+    // TOAST & STANDALONE HTML EXPORT (GITHUB PAGES / WEBINTOAPP APK)
+    // =========================================================================
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('appToast');
+      if (!toast) return;
+      toast.classList.remove(
+        'hidden',
+        'bg-emerald-50', 'border-emerald-300', 'text-emerald-800',
+        'bg-rose-50', 'border-rose-300', 'text-rose-800',
+        'bg-sky-50', 'border-sky-300', 'text-sky-800'
+      );
+
+      if (type === 'error') {
+        toast.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+      } else if (type === 'info') {
+        toast.classList.add('bg-sky-50', 'border-sky-300', 'text-sky-800');
+      } else {
+        toast.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+      }
+
+      toast.innerText = msg;
+      clearTimeout(window._khataToastTimer);
+      window._khataToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3800);
+    }
+
+    function exportStandaloneHtml() {
+      try {
+        closeProfileMenu();
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('Complete index.html download ho gayi! Ab GitHub ya WebIntoApp par upload karein.', 'success');
+      } catch (e) {
+        showToast('Download error: ' + e.message, 'error');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // APP INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      seedDemoDataIfEmpty();
+      try {
+        const savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY));
+        if (savedSession && savedSession.phone) {
+          const savedProfile = getSavedUserProfiles()[savedSession.phone];
+          await completeLogin(
+            savedSession.phone,
+            savedSession.name || savedProfile?.name || `User ${savedSession.phone.slice(-4)}`,
+            savedSession.photo || savedProfile?.photo || ''
+          );
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
