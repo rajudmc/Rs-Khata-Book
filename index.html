@@ -59,6 +59,85 @@
     .animate-slide-up {
       animation: slideUp 0.2s ease-out forwards;
     }
+
+    /* Smooth ViewPager Carousel & Gliding Tab Pill */
+    .pager-viewport {
+      flex: 1 1 0%;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      touch-action: pan-y;
+    }
+    .pager-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      will-change: transform;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pager-track.dragging {
+      transition: none !important;
+    }
+    .pager-pane {
+      width: 50%;
+      height: 100%;
+      flex-shrink: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+    .tab-pill-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 0.75rem;
+      will-change: transform;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .tab-pill-indicator.dragging {
+      transition: none !important;
+    }
+
+    /* Extended Floating Action Button (FAB) Scroll Animation */
+    .extended-fab {
+      height: 52px;
+      border-radius: 9999px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      will-change: padding, gap, transform;
+      transition:
+        padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        gap 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        transform 0.16s ease,
+        box-shadow 0.32s ease;
+    }
+    .extended-fab .fab-label {
+      display: inline-block;
+      max-width: 150px;
+      opacity: 1;
+      overflow: hidden;
+      transition:
+        max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+    .extended-fab.collapsed {
+      padding: 0 14px;
+      gap: 0px;
+    }
+    .extended-fab.collapsed .fab-label {
+      max-width: 0px;
+      opacity: 0;
+    }
   </style>
 </head>
 <body>
@@ -115,7 +194,7 @@
             type="submit"
             class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-500/25 transition cursor-pointer"
           >
-            Login & Open Ledger →
+            Login & Open Khata →
           </button>
         </form>
       </div>
@@ -124,10 +203,10 @@
     <!-- =================================================================== -->
     <!-- 2. MAIN DASHBOARD SCREEN                                            -->
     <!-- =================================================================== -->
-    <div id="dashboardScreen" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+    <div id="dashboardScreen" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden relative">
 
       <!-- Top Header -->
-      <header class="fintech-header text-white px-4 pt-3.5 pb-5 rounded-b-3xl shadow-lg relative shrink-0">
+      <header class="fintech-header text-white px-4 pt-3.5 pb-5 rounded-b-3xl shadow-lg relative shrink-0 z-20">
         <div class="flex items-center justify-between gap-2 mb-3.5">
           <div class="flex items-center gap-2.5 min-w-0">
             <!-- Clickable Profile Avatar -->
@@ -236,14 +315,16 @@
       <!-- Global Toast Notification -->
       <div id="appToast" class="hidden mx-4 mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border shadow-sm"></div>
 
-      <!-- Dual-View Tabs Switcher -->
+      <!-- Dual-View Tabs Switcher with Gliding Active Pill -->
       <div class="px-4 pt-3 shrink-0">
-        <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
+        <div class="relative bg-slate-200/85 p-1 rounded-2xl grid grid-cols-2">
+          <div id="homeTabPill" class="tab-pill-indicator bg-white shadow-sm"></div>
+
           <button
             type="button"
             id="tabMyCustomersBtn"
             onclick="switchHomeTab('myCustomers')"
-            class="py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+            class="relative z-10 py-2.5 px-2 rounded-xl text-xs font-extrabold text-slate-900 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
           >
             <span>My Customers</span>
             <span id="myCustomersCountBadge" class="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full">0</span>
@@ -253,7 +334,7 @@
             type="button"
             id="tabAutoSyncedBtn"
             onclick="switchHomeTab('autoSynced')"
-            class="py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5"
+            class="relative z-10 py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
           >
             <span>My Credit (Auto)</span>
             <span id="autoSyncedCountBadge" class="bg-sky-100 text-sky-800 text-[10px] px-1.5 py-0.5 rounded-full">0</span>
@@ -261,50 +342,62 @@
         </div>
       </div>
 
-      <!-- Swipeable Main Tab Content Container -->
-      <div id="homeSwipeContainer" class="scroll-region flex flex-col">
+      <!-- Smooth Finger-Following ViewPager Carousel -->
+      <div id="homeSwipeContainer" class="pager-viewport">
+        <div id="homePagerTrack" class="pager-track">
 
-        <!-- TAB 1: MY CUSTOMERS -->
-        <section id="viewMyCustomers" class="flex-1 flex flex-col px-4 pt-3 pb-6 space-y-3">
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="relative flex-1">
-              <input
-                type="text"
-                id="customerSearchInput"
-                oninput="renderDashboard()"
-                placeholder="Search customer name..."
-                class="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none shadow-sm"
-              />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-              </svg>
+          <!-- PANE 1: MY CUSTOMERS -->
+          <section id="viewMyCustomers" class="pager-pane px-4 pt-3 pb-24 space-y-3">
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="relative flex-1">
+                <input
+                  type="text"
+                  id="customerSearchInput"
+                  oninput="renderDashboard()"
+                  placeholder="Search customer name..."
+                  class="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none shadow-sm"
+                />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+                </svg>
+              </div>
+              <button
+                type="button"
+                onclick="openAddCustomerModal()"
+                class="shrink-0 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer"
+              >
+                + Add Customer
+              </button>
             </div>
-            <button
-              type="button"
-              onclick="openAddCustomerModal()"
-              class="shrink-0 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer"
-            >
-              + Add Customer
-            </button>
-          </div>
 
-          <div id="myCustomersList" class="space-y-2.5"></div>
-        </section>
+            <div id="myCustomersList" class="space-y-2.5"></div>
+          </section>
 
-        <!-- TAB 2: MY CREDIT (AUTO) — Clean/Blank when empty -->
-        <section id="viewAutoSynced" class="hidden flex-1 flex flex-col px-4 pt-3 pb-6 space-y-3">
-          <div id="autoSyncedList" class="space-y-2.5"></div>
-        </section>
+          <!-- PANE 2: MY CREDIT (AUTO) — Clean/Blank when empty -->
+          <section id="viewAutoSynced" class="pager-pane px-4 pt-3 pb-24 space-y-3">
+            <div id="autoSyncedList" class="space-y-2.5"></div>
+          </section>
+
+        </div>
       </div>
 
-      <!-- Locked Bottom Action Bar (+ Add Customer ONLY) -->
-      <div id="dashboardBottomBar" class="safe-bottom-bar bg-slate-50/95 backdrop-blur-xs border-t border-slate-200/80 px-4 pt-2.5 flex justify-end z-20">
+      <!-- Extended Floating Action Button (+ Customer) — Shrinks on Scroll Down, Expands on Scroll Up -->
+      <div
+        id="dashboardFabContainer"
+        class="pointer-events-none absolute right-4 z-30"
+        style="bottom: calc(16px + env(safe-area-inset-bottom, 0px));"
+      >
         <button
           type="button"
+          id="customerExtendedFab"
           onclick="openAddCustomerModal()"
-          class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3 px-5 rounded-full shadow-lg shadow-emerald-700/25 transition cursor-pointer flex items-center gap-2"
+          aria-label="Add Customer"
+          class="extended-fab pointer-events-auto bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-emerald-900/30 border border-emerald-400/30 cursor-pointer"
         >
-          <span>+ Add Customer</span>
+          <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+          <span class="fab-label tracking-wide uppercase">+ Customer</span>
         </button>
       </div>
     </div>
@@ -437,13 +530,15 @@
           />
         </div>
 
-        <!-- Filter Toggle: This Week / This Month -->
-        <div class="bg-white/10 p-1 rounded-xl grid grid-cols-2 gap-1">
+        <!-- Filter Toggle with Gliding Pill: This Week / This Month -->
+        <div class="relative bg-white/10 p-1 rounded-xl grid grid-cols-2">
+          <div id="expensePeriodPill" class="tab-pill-indicator bg-white shadow-xs"></div>
+
           <button
             type="button"
             id="expenseFilterWeekBtn"
             onclick="setExpensePeriod('WEEK')"
-            class="py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer"
+            class="relative z-10 py-1.5 rounded-lg text-xs font-extrabold text-slate-900 transition-colors cursor-pointer"
           >
             This Week
           </button>
@@ -451,7 +546,7 @@
             type="button"
             id="expenseFilterMonthBtn"
             onclick="setExpensePeriod('MONTH')"
-            class="py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer"
+            class="relative z-10 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition-colors cursor-pointer"
           >
             This Month
           </button>
@@ -474,8 +569,13 @@
         </div>
       </header>
 
-      <!-- Expense / Income Entries List -->
-      <div id="expenseEntriesList" class="scroll-region p-4 space-y-2.5"></div>
+      <!-- Smooth Finger-Following ViewPager Carousel for Weekly / Monthly Entries -->
+      <div id="expenseSwipeContainer" class="pager-viewport">
+        <div id="expensePagerTrack" class="pager-track">
+          <div id="expenseWeekEntriesList" class="pager-pane p-4 space-y-2.5"></div>
+          <div id="expenseMonthEntriesList" class="pager-pane p-4 space-y-2.5"></div>
+        </div>
+      </div>
 
       <!-- Fixed Bottom Buttons (Always Visible Above Android Nav Bar) -->
       <div class="safe-bottom-bar bg-white border-t border-slate-200 px-3.5 pt-3 grid grid-cols-2 gap-3 shadow-lg z-20">
@@ -736,186 +836,47 @@
 
   <script>
     // =========================================================================
-    // STORAGE KEYS, HARDCODED FIREBASE REALTIME DATABASE & APP STATE
+    // 1. PERMANENT FIREBASE REALTIME DATABASE CONFIG & STORAGE KEYS
     // =========================================================================
-    const SESSION_STORAGE_KEY = 'rs_khatabook_session_v2';
-    const PROFILES_STORAGE_KEY = 'rs_khatabook_profiles_v2';
-    const LEDGER_STORAGE_KEY = 'rs_khatabook_ledger_v2';
-    const EXPENSES_STORAGE_KEY = 'rs_khatabook_expenses_v2';
-    const FIREBASE_DB_URL = 'https://rs-khata-book-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const PERMANENT_FIREBASE_DB_URL = 'https://rs-khatabook-default-rtdb.firebaseio.com';
+    const LEDGER_STORAGE_KEY = 'rs_khatabook_cloud_ledger_v4';
+    const SESSION_STORAGE_KEY = 'rs_khatabook_active_session_v4';
+    const PROFILES_STORAGE_KEY = 'rs_khatabook_user_profiles_v4';
+    const EXPENSES_STORAGE_PREFIX = 'rs_khatabook_private_expenses_v4_';
 
+    // Global State
     let currentUser = null; // { phone, name, photo }
-    let activeHomeTab = 'myCustomers';
+    let activeHomeTab = 'myCustomers'; // 'myCustomers' | 'autoSynced'
     let activeDetailContext = null; // { mode: 'MERCHANT' | 'AUTO_SYNCED', partyPhone, partyName, partyCity, partyPhoto }
-    let activeTxType = 'GOT'; // 'GOT' (You Got) | 'GAVE' (You Gave)
-    let editingCustomerPhone = null; // null = adding new customer, string = editing existing customer
-    let pendingCustomerPhotoDataUrl = '';
-    let pendingProfilePhotoDataUrl = '';
-
-    // Expense Tracker State
+    let activeTxType = 'GOT'; // 'GOT' | 'GAVE'
     let activeExpensePeriod = 'WEEK'; // 'WEEK' | 'MONTH'
     let activeExpenseType = 'EXPENSE'; // 'EXPENSE' | 'INCOME'
-    let cloudPollTimer = null;
+    let pendingProfilePhotoDataUrl = '';
+    let pendingCustomerPhotoDataUrl = '';
+    let editingCustomerPhone = null;
+    let cloudPollInterval = null;
 
     // =========================================================================
-    // IMAGE COMPRESSION HELPER (BASE64 AVATARS)
+    // 2. DATA STORAGE & PERMANENT FIREBASE LIVE SYNC HELPERS
     // =========================================================================
-    function compressImageFile(file, callback) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const size = 180;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          callback(canvas.toDataURL('image/jpeg', 0.82));
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+    function sanitizePhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length > 10 && digits.startsWith('91')) return digits.slice(-10);
+      return digits.slice(0, 10);
     }
 
-    // =========================================================================
-    // LEDGER PERSISTENCE & LIVE FIREBASE CLOUD SYNC
-    // =========================================================================
     function getLocalLedger() {
       try {
         const parsed = JSON.parse(localStorage.getItem(LEDGER_STORAGE_KEY));
-        return {
-          parties: Array.isArray(parsed?.parties) ? parsed.parties : [],
-          transactions: Array.isArray(parsed?.transactions) ? parsed.transactions : []
-        };
-      } catch (e) {
-        return { parties: [], transactions: [] };
-      }
+        if (parsed && Array.isArray(parsed.parties) && Array.isArray(parsed.transactions)) {
+          return parsed;
+        }
+      } catch (e) {}
+      return { parties: [], transactions: [] };
     }
 
     function saveLocalLedger(ledger) {
       localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(ledger));
-    }
-
-    function getLocalExpenses(phone) {
-      try {
-        const all = JSON.parse(localStorage.getItem(EXPENSES_STORAGE_KEY)) || {};
-        return Array.isArray(all[phone]) ? all[phone] : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveLocalExpenses(phone, list) {
-      try {
-        const all = JSON.parse(localStorage.getItem(EXPENSES_STORAGE_KEY)) || {};
-        all[phone] = list;
-        localStorage.setItem(EXPENSES_STORAGE_KEY, JSON.stringify(all));
-      } catch (e) {}
-    }
-
-    async function syncFromCloud() {
-      if (!FIREBASE_DB_URL) return;
-      try {
-        // 1. Sync shared ledger
-        const res = await fetch(`${FIREBASE_DB_URL}/rs_khatabook_ledger.json`);
-        if (res.ok) {
-          const cloudData = await res.json();
-          if (cloudData && typeof cloudData === 'object') {
-            const local = getLocalLedger();
-            const mergedPartiesMap = new Map();
-            local.parties.forEach(p => mergedPartiesMap.set(`${p.merchantPhone}_${p.customerPhone}`, p));
-            (cloudData.parties || []).forEach(p => {
-              if (p && p.merchantPhone && p.customerPhone) {
-                const key = `${p.merchantPhone}_${p.customerPhone}`;
-                const existing = mergedPartiesMap.get(key);
-                mergedPartiesMap.set(key, {
-                  ...existing,
-                  ...p,
-                  customerPhoto: p.customerPhoto || existing?.customerPhoto || ''
-                });
-              }
-            });
-
-            const mergedTxMap = new Map();
-            local.transactions.forEach(t => mergedTxMap.set(t.id, t));
-            (cloudData.transactions || []).forEach(t => {
-              if (t && t.id) mergedTxMap.set(t.id, t);
-            });
-
-            const mergedLedger = {
-              parties: Array.from(mergedPartiesMap.values()),
-              transactions: Array.from(mergedTxMap.values())
-            };
-            saveLocalLedger(mergedLedger);
-          }
-        }
-
-        // 2. Sync private daily expenses for logged-in user
-        if (currentUser && currentUser.phone) {
-          const expRes = await fetch(`${FIREBASE_DB_URL}/rs_khatabook_private_expenses/${currentUser.phone}.json`);
-          if (expRes.ok) {
-            const cloudExp = await expRes.json();
-            if (Array.isArray(cloudExp)) {
-              const localExp = getLocalExpenses(currentUser.phone);
-              const expMap = new Map();
-              localExp.forEach(item => expMap.set(item.id, item));
-              cloudExp.forEach(item => {
-                if (item && item.id) expMap.set(item.id, item);
-              });
-              saveLocalExpenses(currentUser.phone, Array.from(expMap.values()));
-            }
-          }
-        }
-
-        if (currentUser) {
-          if (!document.getElementById('expenseScreen').classList.contains('hidden')) {
-            renderExpenseTracker();
-          } else if (activeDetailContext) {
-            renderPassbookStream();
-          } else {
-            renderDashboard();
-          }
-        }
-      } catch (err) {
-        // Offline fallback handled automatically via localStorage
-      }
-    }
-
-    async function persistSyncedLedger(ledger) {
-      saveLocalLedger(ledger);
-      if (!FIREBASE_DB_URL) return;
-      try {
-        await fetch(`${FIREBASE_DB_URL}/rs_khatabook_ledger.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(ledger)
-        });
-      } catch (e) {}
-    }
-
-    async function persistPrivateExpenses(phone, list) {
-      saveLocalExpenses(phone, list);
-      if (!FIREBASE_DB_URL || !phone) return;
-      try {
-        await fetch(`${FIREBASE_DB_URL}/rs_khatabook_private_expenses/${phone}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(list)
-        });
-      } catch (e) {}
-    }
-
-    // =========================================================================
-    // PROFILE STORAGE & NUMBER-ONLY LOGIN
-    // =========================================================================
-    function sanitizePhone(raw) {
-      const digits = String(raw || '').replace(/\D/g, '');
-      return digits.length > 10 ? digits.slice(-10) : digits;
     }
 
     function getSavedUserProfiles() {
@@ -926,15 +887,150 @@
       }
     }
 
-    function saveUserProfile(phone, name, photo = '') {
+    function saveUserProfileRecord(phone, name, photo) {
       const profiles = getSavedUserProfiles();
-      const existing = profiles[phone] || {};
-      profiles[phone] = {
-        name: name || existing.name || 'Raju',
-        photo: photo !== undefined ? photo : (existing.photo || '')
-      };
+      profiles[phone] = { name, photo: photo || '' };
       localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profiles));
-      return profiles[phone];
+    }
+
+    function getLocalExpenses(phone) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(EXPENSES_STORAGE_PREFIX + phone));
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalExpenses(phone, list) {
+      localStorage.setItem(EXPENSES_STORAGE_PREFIX + phone, JSON.stringify(list));
+    }
+
+    async function pullFromCloudLedger() {
+      try {
+        const res = await fetch(`${PERMANENT_FIREBASE_DB_URL}/rs_khatabook_ledger.json`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const cloudData = await res.json();
+        if (!cloudData) return null;
+
+        const cloudLedger = {
+          parties: Array.isArray(cloudData.parties) ? cloudData.parties : [],
+          transactions: Array.isArray(cloudData.transactions) ? cloudData.transactions : []
+        };
+
+        const localLedger = getLocalLedger();
+        const partyMap = new Map();
+        [...localLedger.parties, ...cloudLedger.parties].forEach(p => {
+          if (p && p.merchantPhone && p.customerPhone) {
+            partyMap.set(`${p.merchantPhone}_${p.customerPhone}`, p);
+          }
+        });
+
+        const txMap = new Map();
+        [...localLedger.transactions, ...cloudLedger.transactions].forEach(tx => {
+          if (tx && tx.id) {
+            txMap.set(tx.id, tx);
+          }
+        });
+
+        const merged = {
+          parties: Array.from(partyMap.values()),
+          transactions: Array.from(txMap.values())
+        };
+        saveLocalLedger(merged);
+        return merged;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function persistSyncedLedger(ledger) {
+      saveLocalLedger(ledger);
+      try {
+        await fetch(`${PERMANENT_FIREBASE_DB_URL}/rs_khatabook_ledger.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(ledger)
+        });
+      } catch (e) {}
+    }
+
+    async function pullPrivateExpensesFromCloud(phone) {
+      try {
+        const res = await fetch(`${PERMANENT_FIREBASE_DB_URL}/rs_khatabook_private_expenses/${phone}.json`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const cloudList = await res.json();
+        if (Array.isArray(cloudList)) {
+          const localList = getLocalExpenses(phone);
+          const map = new Map();
+          [...localList, ...cloudList].forEach(item => {
+            if (item && item.id) map.set(item.id, item);
+          });
+          saveLocalExpenses(phone, Array.from(map.values()));
+        }
+      } catch (e) {}
+    }
+
+    async function persistPrivateExpenses(phone, list) {
+      saveLocalExpenses(phone, list);
+      try {
+        await fetch(`${PERMANENT_FIREBASE_DB_URL}/rs_khatabook_private_expenses/${phone}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(list)
+        });
+      } catch (e) {}
+    }
+
+    function startCloudAutoSync() {
+      stopCloudAutoSync();
+      cloudPollInterval = setInterval(async () => {
+        if (!currentUser) return;
+        const beforeStr = localStorage.getItem(LEDGER_STORAGE_KEY) || '';
+        const updated = await pullFromCloudLedger();
+        const afterStr = localStorage.getItem(LEDGER_STORAGE_KEY) || '';
+        if (updated && beforeStr !== afterStr) {
+          renderDashboard();
+          if (activeDetailContext) renderPassbookStream();
+        }
+      }, 6500);
+    }
+
+    function stopCloudAutoSync() {
+      if (cloudPollInterval) {
+        clearInterval(cloudPollInterval);
+        cloudPollInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 3. LOGIN, PROFILE MENU & IMAGE COMPRESSION
+    // =========================================================================
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 220;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h >= w && h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     async function handleLoginSubmit(event) {
@@ -949,68 +1045,34 @@
         return;
       }
 
-      const savedProfile = getSavedUserProfiles()[phone];
-      const displayName = savedProfile?.name || 'Raju';
-      const displayPhoto = savedProfile?.photo || '';
-      await completeLogin(phone, displayName, displayPhoto);
+      const profiles = getSavedUserProfiles();
+      const existingProfile = profiles[phone];
+      const displayName = existingProfile?.name || 'Raju';
+      const photoUrl = existingProfile?.photo || '';
+
+      await completeLogin(phone, displayName, photoUrl);
     }
 
     async function completeLogin(phone, name, photo = '') {
-      const saved = saveUserProfile(phone, name, photo);
-      currentUser = { phone, name: saved.name, photo: saved.photo };
+      currentUser = { phone, name, photo };
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
-
-      updateUserHeaderUI();
+      saveUserProfileRecord(phone, name, photo);
 
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('detailScreen').classList.add('hidden');
       document.getElementById('expenseScreen').classList.add('hidden');
       document.getElementById('dashboardScreen').classList.remove('hidden');
 
-      await syncFromCloud();
+      refreshHeaderProfileUI();
+      await pullFromCloudLedger();
+      await pullPrivateExpensesFromCloud(phone);
+      switchHomeTab('myCustomers');
       renderDashboard();
-
-      clearInterval(cloudPollTimer);
-      cloudPollTimer = setInterval(() => syncFromCloud(), 8000);
-    }
-
-    function updateUserHeaderUI() {
-      if (!currentUser) return;
-      const initial = (currentUser.name || 'R').charAt(0).toUpperCase();
-
-      document.getElementById('headerUserName').innerText = currentUser.name;
-      document.getElementById('headerUserPhone').innerText = `+91 ${currentUser.phone}`;
-
-      document.getElementById('menuUserName').innerText = currentUser.name;
-      document.getElementById('menuUserPhone').innerText = `+91 ${currentUser.phone}`;
-
-      const hImg = document.getElementById('headerAvatarImg');
-      const hInit = document.getElementById('headerAvatar');
-      const mImg = document.getElementById('menuAvatarImg');
-      const mInit = document.getElementById('menuAvatarInitial');
-
-      hInit.innerText = initial;
-      mInit.innerText = initial;
-
-      if (currentUser.photo) {
-        hImg.src = currentUser.photo;
-        hImg.classList.remove('hidden');
-        hInit.classList.add('hidden');
-
-        mImg.src = currentUser.photo;
-        mImg.classList.remove('hidden');
-        mInit.classList.add('hidden');
-      } else {
-        hImg.classList.add('hidden');
-        hInit.classList.remove('hidden');
-
-        mImg.classList.add('hidden');
-        mInit.classList.remove('hidden');
-      }
+      startCloudAutoSync();
     }
 
     function logoutUser() {
-      clearInterval(cloudPollTimer);
+      stopCloudAutoSync();
       currentUser = null;
       activeDetailContext = null;
       localStorage.removeItem(SESSION_STORAGE_KEY);
@@ -1018,13 +1080,43 @@
       document.getElementById('detailScreen').classList.add('hidden');
       document.getElementById('expenseScreen').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPhoneInput').value = '';
     }
 
-    // =========================================================================
-    // PROFILE MENU & PERSONAL DETAILS EDITOR
-    // =========================================================================
+    function refreshHeaderProfileUI() {
+      if (!currentUser) return;
+      const initial = (currentUser.name || 'R').charAt(0).toUpperCase();
+      document.getElementById('headerUserName').innerText = currentUser.name;
+      document.getElementById('headerUserPhone').innerText = `+91 ${currentUser.phone}`;
+      document.getElementById('menuUserName').innerText = currentUser.name;
+      document.getElementById('menuUserPhone').innerText = `+91 ${currentUser.phone}`;
+
+      const headerImg = document.getElementById('headerAvatarImg');
+      const headerInit = document.getElementById('headerAvatar');
+      const menuImg = document.getElementById('menuAvatarImg');
+      const menuInit = document.getElementById('menuAvatarInitial');
+
+      headerInit.innerText = initial;
+      menuInit.innerText = initial;
+
+      if (currentUser.photo) {
+        headerImg.src = currentUser.photo;
+        headerImg.classList.remove('hidden');
+        headerInit.classList.add('hidden');
+        menuImg.src = currentUser.photo;
+        menuImg.classList.remove('hidden');
+        menuInit.classList.add('hidden');
+      } else {
+        headerImg.classList.add('hidden');
+        headerInit.classList.remove('hidden');
+        menuImg.classList.add('hidden');
+        menuInit.classList.remove('hidden');
+      }
+    }
+
     function toggleProfileMenu() {
-      document.getElementById('profileDropdownMenu').classList.toggle('hidden');
+      const menu = document.getElementById('profileDropdownMenu');
+      if (menu) menu.classList.toggle('hidden');
     }
 
     function closeProfileMenu() {
@@ -1037,7 +1129,7 @@
       const trigger = document.getElementById('headerProfileTrigger');
       if (!menu || menu.classList.contains('hidden')) return;
       if (!menu.contains(e.target) && (!trigger || !trigger.contains(e.target))) {
-        closeProfileMenu();
+        menu.classList.add('hidden');
       }
     });
 
@@ -1047,6 +1139,7 @@
       pendingProfilePhotoDataUrl = currentUser.photo || '';
       document.getElementById('editProfileNameInput').value = currentUser.name;
       document.getElementById('editProfilePhoneInput').value = `+91 ${currentUser.phone}`;
+      document.getElementById('editProfilePhotoInput').value = '';
       updateEditPhotoPreviewUI();
       document.getElementById('editProfileModal').classList.remove('hidden');
     }
@@ -1056,21 +1149,21 @@
     }
 
     function updateEditPhotoPreviewUI() {
-      const imgEl = document.getElementById('editProfilePhotoPreview');
-      const initEl = document.getElementById('editProfilePhotoInitial');
-      const remBtn = document.getElementById('removeProfilePhotoBtn');
-      const initial = (document.getElementById('editProfileNameInput').value || currentUser?.name || 'R').charAt(0).toUpperCase();
-      initEl.innerText = initial;
+      const previewImg = document.getElementById('editProfilePhotoPreview');
+      const previewInit = document.getElementById('editProfilePhotoInitial');
+      const removeBtn = document.getElementById('removeProfilePhotoBtn');
+      const nameVal = document.getElementById('editProfileNameInput').value.trim();
+      previewInit.innerText = (nameVal || 'R').charAt(0).toUpperCase();
 
       if (pendingProfilePhotoDataUrl) {
-        imgEl.src = pendingProfilePhotoDataUrl;
-        imgEl.classList.remove('hidden');
-        initEl.classList.add('hidden');
-        remBtn.classList.remove('hidden');
+        previewImg.src = pendingProfilePhotoDataUrl;
+        previewImg.classList.remove('hidden');
+        previewInit.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
       } else {
-        imgEl.classList.add('hidden');
-        initEl.classList.remove('hidden');
-        remBtn.classList.add('hidden');
+        previewImg.classList.add('hidden');
+        previewInit.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
       }
     }
 
@@ -1095,11 +1188,12 @@
       const newName = document.getElementById('editProfileNameInput').value.trim();
       if (!newName) return;
 
-      const updated = saveUserProfile(currentUser.phone, newName, pendingProfilePhotoDataUrl);
-      currentUser.name = updated.name;
-      currentUser.photo = updated.photo;
+      currentUser.name = newName;
+      currentUser.photo = pendingProfilePhotoDataUrl;
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
+      saveUserProfileRecord(currentUser.phone, newName, pendingProfilePhotoDataUrl);
 
+      // Update merchantName across ledger entries so customers see updated name
       const ledger = getLocalLedger();
       let changed = false;
       ledger.parties.forEach(p => {
@@ -1108,78 +1202,174 @@
           changed = true;
         }
       });
-      ledger.transactions.forEach(t => {
-        if (t.merchantPhone === currentUser.phone && t.merchantName !== newName) {
-          t.merchantName = newName;
+      ledger.transactions.forEach(tx => {
+        if (tx.merchantPhone === currentUser.phone && tx.merchantName !== newName) {
+          tx.merchantName = newName;
           changed = true;
         }
       });
-      if (changed) await persistSyncedLedger(ledger);
+      if (changed) {
+        await persistSyncedLedger(ledger);
+      }
 
-      updateUserHeaderUI();
+      refreshHeaderProfileUI();
       closeEditProfileModal();
-      renderDashboard();
       showToast('Personal details updated!', 'success');
     }
 
     // =========================================================================
-    // TABS & TOUCH SWIPE NAVIGATION
+    // 4. TABS, VIEWPAGER FINGER-FOLLOWING SWIPE & EXTENDED FAB SCROLL ANIMATION
     // =========================================================================
+    function setExtendedFabExpanded(expanded) {
+      const fab = document.getElementById('customerExtendedFab');
+      if (!fab) return;
+      if (expanded) {
+        fab.classList.remove('collapsed');
+      } else {
+        fab.classList.add('collapsed');
+      }
+    }
+
     function switchHomeTab(tab) {
       activeHomeTab = tab;
       const btnMy = document.getElementById('tabMyCustomersBtn');
       const btnAuto = document.getElementById('tabAutoSyncedBtn');
-      const viewMy = document.getElementById('viewMyCustomers');
-      const viewAuto = document.getElementById('viewAutoSynced');
+      const track = document.getElementById('homePagerTrack');
+      const pill = document.getElementById('homeTabPill');
+
+      if (track) track.classList.remove('dragging');
+      if (pill) pill.classList.remove('dragging');
 
       if (tab === 'myCustomers') {
-        btnMy.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
-        btnAuto.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
-        viewMy.classList.remove('hidden');
-        viewAuto.classList.add('hidden');
+        btnMy.className = 'relative z-10 py-2.5 px-2 rounded-xl text-xs font-extrabold text-slate-900 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
+        btnAuto.className = 'relative z-10 py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
+        if (track) track.style.transform = 'translate3d(0%, 0, 0)';
+        if (pill) pill.style.transform = 'translate3d(0%, 0, 0)';
+        setExtendedFabExpanded(true);
       } else {
-        btnAuto.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
-        btnMy.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
-        viewAuto.classList.remove('hidden');
-        viewMy.classList.add('hidden');
+        btnAuto.className = 'relative z-10 py-2.5 px-2 rounded-xl text-xs font-extrabold text-slate-900 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
+        btnMy.className = 'relative z-10 py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer flex items-center justify-center gap-1.5';
+        if (track) track.style.transform = 'translate3d(-50%, 0, 0)';
+        if (pill) pill.style.transform = 'translate3d(100%, 0, 0)';
+        setExtendedFabExpanded(true);
       }
     }
 
-    // Smooth touch swipe left/right on the main tab content area
-    (function initSwipeNavigation() {
-      let touchStartX = 0;
-      let touchStartY = 0;
+    // Reusable 2-Pane Finger-Tracking Horizontal Swipe Controller
+    function attachSmoothViewPager({ containerId, trackId, pillId, getActiveIndex, onSwitchIndex }) {
+      const container = document.getElementById(containerId);
+      const track = document.getElementById(trackId);
+      const pill = document.getElementById(pillId);
+      if (!container || !track) return;
 
-      window.addEventListener('DOMContentLoaded', () => {
-        const swipeArea = document.getElementById('homeSwipeContainer');
-        if (!swipeArea) return;
+      let startX = 0;
+      let startY = 0;
+      let currentDx = 0;
+      let isDragging = false;
+      let isHorizontalLock = null;
+      let startTime = 0;
 
-        swipeArea.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches.length === 1) {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
+      container.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        currentDx = 0;
+        isDragging = true;
+        isHorizontalLock = null;
+        startTime = Date.now();
+      }, { passive: true });
+
+      container.addEventListener('touchmove', (e) => {
+        if (!isDragging || !e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+
+        if (isHorizontalLock === null) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          isHorizontalLock = Math.abs(dx) > Math.abs(dy) * 1.15;
+          if (isHorizontalLock) {
+            track.classList.add('dragging');
+            if (pill) pill.classList.add('dragging');
           }
-        }, { passive: true });
+        }
 
-        swipeArea.addEventListener('touchend', (e) => {
-          if (!e.changedTouches || e.changedTouches.length !== 1) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
+        if (!isHorizontalLock) return;
 
-          // Horizontal swipe threshold (55px) and mostly horizontal
-          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-            if (dx < 0 && activeHomeTab === 'myCustomers') {
-              switchHomeTab('autoSynced');
-            } else if (dx > 0 && activeHomeTab === 'autoSynced') {
-              switchHomeTab('myCustomers');
-            }
+        currentDx = dx;
+        const width = container.offsetWidth || 1;
+        const baseIndex = getActiveIndex();
+
+        // Apply gentle rubber-band resistance at outer edges
+        let adjustedDx = dx;
+        if ((baseIndex === 0 && dx > 0) || (baseIndex === 1 && dx < 0)) {
+          adjustedDx = dx * 0.28;
+        }
+
+        const progress = Math.max(0, Math.min(1, baseIndex - adjustedDx / width));
+        const trackPercent = -(baseIndex * 50) + (adjustedDx / width) * 50;
+
+        track.style.transform = `translate3d(${trackPercent}%, 0, 0)`;
+        if (pill) {
+          pill.style.transform = `translate3d(${progress * 100}%, 0, 0)`;
+        }
+      }, { passive: true });
+
+      const finishSwipe = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+        if (pill) pill.classList.remove('dragging');
+
+        if (!isHorizontalLock) return;
+
+        const width = container.offsetWidth || 1;
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const velocity = Math.abs(currentDx) / elapsed;
+        const baseIndex = getActiveIndex();
+
+        let targetIndex = baseIndex;
+        if (Math.abs(currentDx) > width * 0.24 || (velocity > 0.35 && Math.abs(currentDx) > 28)) {
+          if (currentDx < 0 && baseIndex === 0) targetIndex = 1;
+          else if (currentDx > 0 && baseIndex === 1) targetIndex = 0;
+        }
+
+        onSwitchIndex(targetIndex);
+      };
+
+      container.addEventListener('touchend', finishSwipe, { passive: true });
+      container.addEventListener('touchcancel', finishSwipe, { passive: true });
+    }
+
+    // Scroll-Responsive Extended FAB Controller (Khatabook style)
+    function initExtendedFabScrollBehavior() {
+      const panes = [
+        document.getElementById('viewMyCustomers'),
+        document.getElementById('viewAutoSynced')
+      ];
+
+      panes.forEach((pane) => {
+        if (!pane) return;
+        let lastScrollTop = 0;
+
+        pane.addEventListener('scroll', () => {
+          const st = pane.scrollTop;
+          const delta = st - lastScrollTop;
+
+          if (st <= 14) {
+            setExtendedFabExpanded(true);
+          } else if (delta > 6 && st > 36) {
+            setExtendedFabExpanded(false);
+          } else if (delta < -6) {
+            setExtendedFabExpanded(true);
           }
+
+          lastScrollTop = Math.max(0, st);
         }, { passive: true });
       });
-    })();
+    }
 
     // =========================================================================
-    // DASHBOARD RENDERING
+    // 5. DASHBOARD RENDERING
     // Color Logic:
     // - "YOU WILL GIVE" / "TO GIVE" = Red (#DC2626)
     // - "YOU WILL GET" / "TO GET" = Green (#16A34A)
@@ -1297,7 +1487,7 @@
         myListEl.innerHTML = `
           <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-1.5">
             <p class="text-sm font-bold text-slate-700">No customers found</p>
-            <p class="text-xs text-slate-400">Tap <b>+ Add Customer</b> to start tracking your ledger.</p>
+            <p class="text-xs text-slate-400">Tap <b>+ Customer</b> below to start tracking your ledger.</p>
           </div>
         `;
       } else {
@@ -1370,7 +1560,7 @@
     }
 
     // =========================================================================
-    // ADD / EDIT CUSTOMER MODAL (WITH PHOTO UPLOAD & PHONE CONTACT PICKER)
+    // 6. ADD / EDIT CUSTOMER MODAL (WITH PHOTO UPLOAD & PHONE CONTACT PICKER)
     // =========================================================================
     function openAddCustomerModal() {
       editingCustomerPhone = null;
@@ -1514,7 +1704,6 @@
         });
       }
 
-      // Sync updated customer name across transactions
       ledger.transactions.forEach(tx => {
         if (tx.merchantPhone === currentUser.phone && tx.customerPhone === phone) {
           tx.customerName = name;
@@ -1535,7 +1724,7 @@
     }
 
     // =========================================================================
-    // CUSTOMER PASSBOOK SCREEN & TRANSACTIONS
+    // 7. CUSTOMER PASSBOOK SCREEN & TRANSACTIONS
     // =========================================================================
     function openDetailScreen(mode, partyPhone, partyName, partyCity = '') {
       const ledger = getLocalLedger();
@@ -1623,10 +1812,9 @@
         streamEl.innerHTML = txs.map(tx => {
           const amt = Number(tx.amount) || 0;
           if (mode === 'MERCHANT') {
-            if (tx.type === 'GAVE') runningBalance += amt; // You Gave => You Will Get (+)
-            else runningBalance -= amt; // You Got => reduces balance (-)
+            if (tx.type === 'GAVE') runningBalance += amt;
+            else runningBalance -= amt;
           } else {
-            // Auto-Synced view from customer's perspective
             if (tx.type === 'GAVE') runningBalance -= amt;
             else runningBalance += amt;
           }
@@ -1636,7 +1824,6 @@
             ? (mode === 'MERCHANT' ? 'YOU GAVE' : `${activeDetailContext.partyName.toUpperCase()} GAVE`)
             : (mode === 'MERCHANT' ? 'YOU GOT' : 'YOU PAID');
 
-          // YOU GAVE = Red (#DC2626), YOU GOT = Green (#16A34A)
           const amountColor = isGave ? 'text-[#DC2626]' : 'text-[#16A34A]';
           const bubbleBorder = isGave ? 'border-red-200 bg-red-50/40' : 'border-green-200 bg-green-50/40';
 
@@ -1659,8 +1846,6 @@
         }).join('');
       }
 
-      // Status Banner Directly Below Header:
-      // "Lena Hai (Get)" in Red (#DC2626) | "You Will Give" in Green (#16A34A)
       const balLabelEl = document.getElementById('detailBalanceLabel');
       const balAmtEl = document.getElementById('detailBalanceAmount');
 
@@ -1747,7 +1932,7 @@
     }
 
     // =========================================================================
-    // WHATSAPP REMINDER & STATEMENT COPY
+    // 8. WHATSAPP REMINDER & STATEMENT COPY
     // =========================================================================
     function getActivePartySummaryText() {
       if (!currentUser || !activeDetailContext) return '';
@@ -1813,7 +1998,7 @@
     }
 
     // =========================================================================
-    // 5. PRIVATE DAILY EXPENSE TRACKER (100% ENGLISH, PRIVATE TO USER)
+    // 9. PRIVATE DAILY EXPENSE TRACKER (100% ENGLISH, PRIVATE TO USER)
     // =========================================================================
     function openExpenseTrackerScreen() {
       closeProfileMenu();
@@ -1826,7 +2011,7 @@
         const now = new Date();
         monthPicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       }
-      renderExpenseTracker();
+      setExpensePeriod(activeExpensePeriod);
     }
 
     function closeExpenseTrackerScreen() {
@@ -1839,45 +2024,98 @@
       activeExpensePeriod = period;
       const weekBtn = document.getElementById('expenseFilterWeekBtn');
       const monthBtn = document.getElementById('expenseFilterMonthBtn');
+      const track = document.getElementById('expensePagerTrack');
+      const pill = document.getElementById('expensePeriodPill');
+
+      if (track) track.classList.remove('dragging');
+      if (pill) pill.classList.remove('dragging');
 
       if (period === 'WEEK') {
-        weekBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer';
-        monthBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
+        weekBtn.className = 'relative z-10 py-1.5 rounded-lg text-xs font-extrabold text-slate-900 transition-colors cursor-pointer';
+        monthBtn.className = 'relative z-10 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition-colors cursor-pointer';
+        if (track) track.style.transform = 'translate3d(0%, 0, 0)';
+        if (pill) pill.style.transform = 'translate3d(0%, 0, 0)';
       } else {
-        monthBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer';
-        weekBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
+        monthBtn.className = 'relative z-10 py-1.5 rounded-lg text-xs font-extrabold text-slate-900 transition-colors cursor-pointer';
+        weekBtn.className = 'relative z-10 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition-colors cursor-pointer';
+        if (track) track.style.transform = 'translate3d(-50%, 0, 0)';
+        if (pill) pill.style.transform = 'translate3d(100%, 0, 0)';
       }
       renderExpenseTracker();
+    }
+
+    function buildExpenseEntriesHtml(entries) {
+      if (!entries.length) {
+        return `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-1.5">
+            <p class="text-sm font-bold text-slate-700">No entries for this period</p>
+            <p class="text-xs text-slate-400">Tap <b>+ Add Expense</b> or <b>+ Add Income</b> below to record an entry.</p>
+          </div>
+        `;
+      }
+      return entries.map(item => {
+        const isIncome = item.type === 'INCOME';
+        const amtColor = isIncome ? 'text-[#16A34A]' : 'text-[#DC2626]';
+        const badgeBg = isIncome ? 'bg-green-50 text-[#16A34A] border-green-200' : 'bg-red-50 text-[#DC2626] border-red-200';
+        const sign = isIncome ? '+' : '-';
+
+        return `
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border ${badgeBg}">
+                  ${isIncome ? 'INCOME' : 'EXPENSE'}
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">${escapeHtml(item.date)}</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900 truncate pt-0.5">${escapeHtml(item.note)}</p>
+            </div>
+            <div class="text-right shrink-0 space-y-1">
+              <p class="text-base font-extrabold ${amtColor}">${sign}₹${Number(item.amount).toLocaleString('en-IN')}</p>
+              <button
+                type="button"
+                onclick="deleteExpenseEntry('${item.id}')"
+                class="text-[10px] font-bold text-slate-400 hover:text-[#DC2626] cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderExpenseTracker() {
       if (!currentUser) return;
       const allItems = getLocalExpenses(currentUser.phone);
-      const selectedMonth = document.getElementById('expenseMonthPicker').value; // YYYY-MM
+      const selectedMonth = document.getElementById('expenseMonthPicker').value;
 
       const now = new Date();
       const startOfWeek = new Date(now);
-      startOfWeek.setDate(now.getDate() - now.getDay()); // Sunday
+      startOfWeek.setDate(now.getDate() - now.getDay());
       startOfWeek.setHours(0, 0, 0, 0);
 
       const endOfWeek = new Date(startOfWeek);
       endOfWeek.setDate(startOfWeek.getDate() + 6);
       endOfWeek.setHours(23, 59, 59, 999);
 
-      const filtered = allItems.filter(item => {
+      const weekEntries = allItems.filter(item => {
         if (!item.date) return false;
-        if (activeExpensePeriod === 'WEEK') {
-          const d = new Date(item.date + 'T12:00:00');
-          return d >= startOfWeek && d <= endOfWeek;
-        } else {
-          return item.date.startsWith(selectedMonth);
-        }
+        const d = new Date(item.date + 'T12:00:00');
+        return d >= startOfWeek && d <= endOfWeek;
       }).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      const monthEntries = allItems.filter(item => {
+        if (!item.date) return false;
+        return item.date.startsWith(selectedMonth);
+      }).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      const activeEntries = activeExpensePeriod === 'WEEK' ? weekEntries : monthEntries;
 
       let totalIncome = 0;
       let totalExpense = 0;
 
-      filtered.forEach(item => {
+      activeEntries.forEach(item => {
         const amt = Number(item.amount) || 0;
         if (item.type === 'INCOME') totalIncome += amt;
         else totalExpense += amt;
@@ -1896,46 +2134,8 @@
           ? 'text-sm sm:text-base font-extrabold text-[#DC2626] mt-0.5'
           : 'text-sm sm:text-base font-extrabold text-slate-900 mt-0.5';
 
-      const listEl = document.getElementById('expenseEntriesList');
-      if (!filtered.length) {
-        listEl.innerHTML = `
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-1.5">
-            <p class="text-sm font-bold text-slate-700">No entries for this period</p>
-            <p class="text-xs text-slate-400">Tap <b>+ Add Expense</b> or <b>+ Add Income</b> below to record an entry.</p>
-          </div>
-        `;
-      } else {
-        listEl.innerHTML = filtered.map(item => {
-          const isIncome = item.type === 'INCOME';
-          const amtColor = isIncome ? 'text-[#16A34A]' : 'text-[#DC2626]';
-          const badgeBg = isIncome ? 'bg-green-50 text-[#16A34A] border-green-200' : 'bg-red-50 text-[#DC2626] border-red-200';
-          const sign = isIncome ? '+' : '-';
-
-          return `
-            <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
-              <div class="min-w-0 space-y-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border ${badgeBg}">
-                    ${isIncome ? 'INCOME' : 'EXPENSE'}
-                  </span>
-                  <span class="text-[11px] font-mono text-slate-400">${escapeHtml(item.date)}</span>
-                </div>
-                <p class="text-sm font-bold text-slate-900 truncate pt-0.5">${escapeHtml(item.note)}</p>
-              </div>
-              <div class="text-right shrink-0 space-y-1">
-                <p class="text-base font-extrabold ${amtColor}">${sign}₹${Number(item.amount).toLocaleString('en-IN')}</p>
-                <button
-                  type="button"
-                  onclick="deleteExpenseEntry('${item.id}')"
-                  class="text-[10px] font-bold text-slate-400 hover:text-[#DC2626] cursor-pointer"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
+      document.getElementById('expenseWeekEntriesList').innerHTML = buildExpenseEntriesHtml(weekEntries);
+      document.getElementById('expenseMonthEntriesList').innerHTML = buildExpenseEntriesHtml(monthEntries);
     }
 
     function openExpenseEntryModal(type) {
@@ -1999,7 +2199,7 @@
     }
 
     // =========================================================================
-    // TOAST & SANITIZATION UTILITIES
+    // 10. TOAST & SANITIZATION UTILITIES
     // =========================================================================
     function showToast(msg, type = 'success') {
       const toast = document.getElementById('appToast');
@@ -2039,9 +2239,27 @@
     }
 
     // =========================================================================
-    // APP INITIALIZATION
+    // 11. APP INITIALIZATION (GESTURES, SCROLL ANIMATION & AUTO-LOGIN)
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
+      attachSmoothViewPager({
+        containerId: 'homeSwipeContainer',
+        trackId: 'homePagerTrack',
+        pillId: 'homeTabPill',
+        getActiveIndex: () => (activeHomeTab === 'myCustomers' ? 0 : 1),
+        onSwitchIndex: (idx) => switchHomeTab(idx === 0 ? 'myCustomers' : 'autoSynced')
+      });
+
+      attachSmoothViewPager({
+        containerId: 'expenseSwipeContainer',
+        trackId: 'expensePagerTrack',
+        pillId: 'expensePeriodPill',
+        getActiveIndex: () => (activeExpensePeriod === 'WEEK' ? 0 : 1),
+        onSwitchIndex: (idx) => setExpensePeriod(idx === 0 ? 'WEEK' : 'MONTH')
+      });
+
+      initExtendedFabScrollBehavior();
+
       try {
         const savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY));
         if (savedSession && savedSession.phone) {
