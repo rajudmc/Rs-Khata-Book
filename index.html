@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RS KhataBook — Digital Credit & Expense Ledger</title>
+  <title>RS KhataBook — Premium Digital Ledger</title>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="RS KhataBook premium digital ledger for customer credit, payments and private daily expenses." />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -139,6 +141,63 @@
       opacity: 0;
     }
   </style>
+
+  <style id="rs-premium-upgrade">
+    :root{--rs-accent:#059669;--rs-accent-2:#0f766e;--rs-glow:rgba(16,185,129,.22);--rs-surface:#fff;--rs-page:#f3f7fb;--rs-ink:#0f172a;--rs-muted:#64748b}
+    body{background:radial-gradient(circle at 12% 8%,#d1fae5 0,transparent 28%),radial-gradient(circle at 90% 92%,#dbeafe 0,transparent 26%),#eaf0f6; color:var(--rs-ink)}
+    .app-shell{max-width:520px;background:var(--rs-page);box-shadow:0 28px 90px rgba(15,23,42,.20);border-left:1px solid rgba(255,255,255,.75);border-right:1px solid rgba(255,255,255,.75)}
+    .fintech-header{background:linear-gradient(128deg,#071827 0%,#102d43 48%,var(--rs-accent-2) 100%);position:relative;overflow:visible}
+    .fintech-header:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.16),transparent 35%)}
+    .fintech-header>*:not(#profileDropdownMenu){position:relative;z-index:1}
+    .app-shell button{transition:transform .16s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+    .app-shell button:active{transform:scale(.975)}
+    .app-shell button:focus-visible,.app-shell input:focus-visible,.app-shell select:focus-visible{outline:3px solid rgba(16,185,129,.38);outline-offset:2px}
+    .app-shell input,.app-shell select{transition:border-color .18s ease,box-shadow .18s ease}
+    .app-shell input:focus{box-shadow:0 0 0 4px var(--rs-glow)}
+    #myCustomersList>*,#autoSyncedList>*,#passbookStream>*,#expenseWeekEntriesList>*,#expenseMonthEntriesList>*{animation:rsCardIn .28s both}
+    @keyframes rsCardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    .rs-bottom-nav{position:absolute;z-index:35;left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 6px;background:rgba(255,255,255,.91);border:1px solid rgba(226,232,240,.9);border-radius:21px;box-shadow:0 12px 35px rgba(15,23,42,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .rs-nav-btn{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border-radius:14px;color:#64748b;font-size:9px;font-weight:800;letter-spacing:.01em}
+    .rs-nav-btn .rs-nav-icon{font-size:18px;line-height:1.1}
+    .rs-nav-btn.active{background:rgba(16,185,129,.12);color:#047857}
+    #dashboardFabContainer{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+    #viewMyCustomers,#viewAutoSynced{padding-bottom:112px!important}
+    #profileDropdownMenu{box-shadow:0 22px 60px rgba(2,6,23,.25);border-color:rgba(226,232,240,.9)}
+    .rs-settings-card{background:linear-gradient(135deg,#f8fafc,#ecfdf5);border:1px solid #dbeafe;border-radius:15px;padding:11px}
+    .rs-action-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 12px;border:1px solid #e2e8f0;border-radius:13px;background:#f8fafc;text-align:left}
+    .rs-action-row:hover{background:#ecfdf5;border-color:#a7f3d0}
+    .rs-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:999px;font-size:10px;font-weight:800;background:#fff;color:#334155}
+    body[data-accent="violet"]{--rs-accent:#7c3aed;--rs-accent-2:#5b21b6;--rs-glow:rgba(139,92,246,.22)}
+    body[data-accent="blue"]{--rs-accent:#2563eb;--rs-accent-2:#1d4ed8;--rs-glow:rgba(59,130,246,.22)}
+    body[data-accent="emerald"]{--rs-accent:#059669;--rs-accent-2:#0f766e;--rs-glow:rgba(16,185,129,.22)}
+    body[data-accent="violet"] .bg-emerald-600,body[data-accent="blue"] .bg-emerald-600{background-color:var(--rs-accent)!important}
+    body[data-accent="violet"] .text-emerald-600,body[data-accent="blue"] .text-emerald-600{color:var(--rs-accent)!important}
+    body[data-accent="violet"] .border-emerald-500,body[data-accent="blue"] .border-emerald-500{border-color:var(--rs-accent)!important}
+    body[data-accent="violet"] .fintech-header,body[data-accent="blue"] .fintech-header{background:linear-gradient(128deg,#071827 0%,#102d43 48%,var(--rs-accent-2) 100%)}
+    body[data-accent="violet"] .rs-nav-btn.active,body[data-accent="blue"] .rs-nav-btn.active{background:color-mix(in srgb,var(--rs-accent) 13%,white);color:var(--rs-accent-2)}
+    body[data-theme="dark"]{background:#070d18;color:#e2e8f0}
+    body[data-theme="dark"] .app-shell{background:#0b1422;color:#e2e8f0;border-color:#1e293b}
+    body[data-theme="dark"] #dashboardScreen,body[data-theme="dark"] #detailScreen,body[data-theme="dark"] #expenseScreen{background:#0b1422!important}
+    body[data-theme="dark"] .bg-white{background-color:#142033!important;color:#e2e8f0!important}
+    body[data-theme="dark"] .bg-slate-50,body[data-theme="dark"] .bg-slate-100{background-color:#101c2d!important;color:#e2e8f0!important}
+    body[data-theme="dark"] .bg-slate-200,body[data-theme="dark"] .bg-slate-200\/85{background-color:#26364b!important}
+    body[data-theme="dark"] .text-slate-900,body[data-theme="dark"] .text-slate-800,body[data-theme="dark"] .text-slate-700{color:#e2e8f0!important}
+    body[data-theme="dark"] .text-slate-600,body[data-theme="dark"] .text-slate-500{color:#a9b8ca!important}
+    body[data-theme="dark"] .border-slate-100,body[data-theme="dark"] .border-slate-200,body[data-theme="dark"] .border-slate-300{border-color:#29394e!important}
+    body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background-color:#0c1727!important;color:#f1f5f9!important;border-color:#34465e!important}
+    body[data-theme="dark"] .rs-bottom-nav{background:rgba(15,27,44,.94);border-color:#314158}
+    body[data-theme="dark"] .rs-nav-btn{color:#9fb0c4}
+    body[data-theme="dark"] .rs-nav-btn.active{background:rgba(16,185,129,.18);color:#6ee7b7}
+    body[data-theme="dark"] .rs-settings-card{background:linear-gradient(135deg,#17263a,#102d2b);border-color:#31534e}
+    body[data-theme="dark"] .rs-action-row{background:#17263a;border-color:#314158;color:#e2e8f0}
+    body[data-theme="dark"] .rs-action-row:hover{background:#173b36}
+    body[data-theme="dark"] .rs-chip{background:#17263a;color:#e2e8f0;border-color:#40536c}
+    body[data-theme="dark"] #profileDropdownMenu{background:#111e30;color:#e2e8f0;border-color:#314158}
+    body[data-theme="dark"] .divide-slate-200>*+*{border-color:#34465e!important}
+    @media(max-width:380px){.rs-bottom-nav{left:7px;right:7px;padding:6px 3px}.rs-nav-btn{font-size:8px}.rs-nav-btn .rs-nav-icon{font-size:17px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+
 </head>
 <body>
 
@@ -278,6 +337,31 @@
             <span class="text-xs font-bold text-slate-400">→</span>
           </button>
 
+          <div class="rs-settings-card space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div><p class="text-xs font-extrabold text-slate-900">Appearance</p><p class="text-[10px] text-slate-500">Theme & accent colour</p></div>
+              <span class="rs-chip">PERSONAL</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[10px] font-bold text-slate-600">Theme
+                <select id="rsThemeSelect" onchange="applyRsTheme(this.value)" class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-slate-800">
+                  <option value="light">Light</option><option value="dark">Dark</option>
+                </select>
+              </label>
+              <label class="text-[10px] font-bold text-slate-600">Accent
+                <select id="rsAccentSelect" onchange="applyRsAccent(this.value)" class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-slate-800">
+                  <option value="emerald">Emerald</option><option value="blue">Ocean Blue</option><option value="violet">Violet</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportRsBackup()" class="rs-action-row text-xs font-extrabold"><span>⬇️ Backup data</span><span>›</span></button>
+            <button type="button" onclick="document.getElementById('rsBackupInput').click()" class="rs-action-row text-xs font-extrabold"><span>⬆️ Restore</span><span>›</span></button>
+          </div>
+          <input id="rsBackupInput" type="file" accept="application/json,.json" class="hidden" onchange="importRsBackup(event)" />
+
           <!-- Logout Button Only -->
           <button
             type="button"
@@ -400,6 +484,14 @@
           <span class="fab-label tracking-wide uppercase">+ Customer</span>
         </button>
       </div>
+
+      <nav class="rs-bottom-nav" aria-label="Main navigation">
+        <button type="button" class="rs-nav-btn active" id="rsNavHome" onclick="rsNavigate('home')"><span class="rs-nav-icon">⌂</span><span>Home</span></button>
+        <button type="button" class="rs-nav-btn" id="rsNavCredit" onclick="rsNavigate('credit')"><span class="rs-nav-icon">⇄</span><span>My Credit</span></button>
+        <button type="button" class="rs-nav-btn" id="rsNavAdd" onclick="openAddCustomerModal()"><span class="rs-nav-icon">＋</span><span>Add</span></button>
+        <button type="button" class="rs-nav-btn" id="rsNavExpense" onclick="openExpenseTrackerScreen()"><span class="rs-nav-icon">▤</span><span>Expenses</span></button>
+        <button type="button" class="rs-nav-btn" id="rsNavProfile" onclick="toggleProfileMenu()"><span class="rs-nav-icon">◉</span><span>Profile</span></button>
+      </nav>
     </div>
 
     <!-- =================================================================== -->
@@ -1116,6 +1208,11 @@
 
     function toggleProfileMenu() {
       const menu = document.getElementById('profileDropdownMenu');
+      const prefs = getRsPreferences();
+      const themeSelect = document.getElementById('rsThemeSelect');
+      const accentSelect = document.getElementById('rsAccentSelect');
+      if (themeSelect) themeSelect.value = prefs.theme || 'light';
+      if (accentSelect) accentSelect.value = prefs.accent || 'emerald';
       if (menu) menu.classList.toggle('hidden');
     }
 
@@ -1127,8 +1224,9 @@
     document.addEventListener('click', (e) => {
       const menu = document.getElementById('profileDropdownMenu');
       const trigger = document.getElementById('headerProfileTrigger');
+      const navTrigger = document.getElementById('rsNavProfile');
       if (!menu || menu.classList.contains('hidden')) return;
-      if (!menu.contains(e.target) && (!trigger || !trigger.contains(e.target))) {
+      if (!menu.contains(e.target) && (!trigger || !trigger.contains(e.target)) && (!navTrigger || !navTrigger.contains(e.target))) {
         menu.classList.add('hidden');
       }
     });
@@ -2002,6 +2100,8 @@
     // =========================================================================
     function openExpenseTrackerScreen() {
       closeProfileMenu();
+      document.querySelectorAll('.rs-nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('rsNavExpense')?.classList.add('active');
       document.getElementById('dashboardScreen').classList.add('hidden');
       document.getElementById('detailScreen').classList.add('hidden');
       document.getElementById('expenseScreen').classList.remove('hidden');
@@ -2016,6 +2116,8 @@
 
     function closeExpenseTrackerScreen() {
       document.getElementById('expenseScreen').classList.add('hidden');
+      document.querySelectorAll('.rs-nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('rsNavHome')?.classList.add('active');
       document.getElementById('dashboardScreen').classList.remove('hidden');
       renderDashboard();
     }
@@ -2239,9 +2341,127 @@
     }
 
     // =========================================================================
-    // 11. APP INITIALIZATION (GESTURES, SCROLL ANIMATION & AUTO-LOGIN)
+    // 11. PREMIUM EXPERIENCE: THEMES, NAVIGATION & PORTABLE BACKUPS
+    // =========================================================================
+    const RS_PREFERENCES_KEY = 'rs_khatabook_ui_preferences_v1';
+
+    function getRsPreferences() {
+      try { return JSON.parse(localStorage.getItem(RS_PREFERENCES_KEY)) || {}; }
+      catch (e) { return {}; }
+    }
+
+    function saveRsPreferences(prefs) {
+      localStorage.setItem(RS_PREFERENCES_KEY, JSON.stringify(prefs));
+    }
+
+    function applyRsTheme(theme) {
+      const safeTheme = theme === 'dark' ? 'dark' : 'light';
+      document.body.dataset.theme = safeTheme;
+      const prefs = getRsPreferences(); prefs.theme = safeTheme; saveRsPreferences(prefs);
+      const select = document.getElementById('rsThemeSelect');
+      if (select) select.value = safeTheme;
+    }
+
+    function applyRsAccent(accent) {
+      const safeAccent = ['emerald', 'blue', 'violet'].includes(accent) ? accent : 'emerald';
+      document.body.dataset.accent = safeAccent;
+      const prefs = getRsPreferences(); prefs.accent = safeAccent; saveRsPreferences(prefs);
+      const select = document.getElementById('rsAccentSelect');
+      if (select) select.value = safeAccent;
+    }
+
+    function initRsPreferences() {
+      const prefs = getRsPreferences();
+      applyRsTheme(prefs.theme || 'light');
+      applyRsAccent(prefs.accent || 'emerald');
+    }
+
+    function rsNavigate(destination) {
+      if (destination === 'credit') switchHomeTab('autoSynced');
+      else switchHomeTab('myCustomers');
+      document.querySelectorAll('.rs-nav-btn').forEach(btn => btn.classList.remove('active'));
+      const activeId = destination === 'credit' ? 'rsNavCredit' : 'rsNavHome';
+      document.getElementById(activeId)?.classList.add('active');
+      if (destination === 'home' || destination === 'credit') {
+        const pane = document.getElementById(destination === 'credit' ? 'viewAutoSynced' : 'viewMyCustomers');
+        if (pane) pane.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function exportRsBackup() {
+      try {
+        const expenses = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith(EXPENSES_STORAGE_PREFIX)) expenses[key] = localStorage.getItem(key);
+        }
+        const payload = {
+          app: 'RS KhataBook', backupVersion: 1, exportedAt: new Date().toISOString(),
+          ledger: getLocalLedger(), profiles: getSavedUserProfiles(), expenses
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `RS-KhataBook-Backup-${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('Backup file downloaded successfully.', 'success');
+      } catch (e) { showToast('Backup could not be created on this device.', 'error'); }
+    }
+
+    async function importRsBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 15 * 1024 * 1024) throw new Error('Backup file is too large (15 MB maximum).');
+        const payload = JSON.parse(await file.text());
+        if (!payload || payload.app !== 'RS KhataBook' || !payload.ledger || !Array.isArray(payload.ledger.parties) || !Array.isArray(payload.ledger.transactions)) {
+          throw new Error('This is not a valid RS KhataBook backup file.');
+        }
+        if (!confirm('Restore this backup by merging it with the data already on this device? Existing entries will not be intentionally cleared.')) return;
+
+        const existing = getLocalLedger();
+        const parties = new Map();
+        [...existing.parties, ...payload.ledger.parties].forEach(p => {
+          if (p && p.merchantPhone && p.customerPhone) parties.set(`${p.merchantPhone}_${p.customerPhone}`, p);
+        });
+        const transactions = new Map();
+        [...existing.transactions, ...payload.ledger.transactions].forEach(t => { if (t && t.id) transactions.set(t.id, t); });
+        const merged = { parties: Array.from(parties.values()), transactions: Array.from(transactions.values()) };
+        await persistSyncedLedger(merged);
+
+        const profileMap = { ...getSavedUserProfiles(), ...(payload.profiles || {}) };
+        localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profileMap));
+        const importedExpenses = payload.expenses && typeof payload.expenses === 'object' ? payload.expenses : {};
+        Object.entries(importedExpenses).forEach(([key, raw]) => {
+          if (key.startsWith(EXPENSES_STORAGE_PREFIX)) {
+            try {
+              const incoming = JSON.parse(raw);
+              if (Array.isArray(incoming)) {
+                const current = JSON.parse(localStorage.getItem(key) || '[]');
+                const byId = new Map();
+                [...(Array.isArray(current) ? current : []), ...incoming].forEach(item => { if (item && item.id) byId.set(item.id, item); });
+                localStorage.setItem(key, JSON.stringify(Array.from(byId.values())));
+              }
+            } catch (e) {}
+          }
+        });
+        if (currentUser) {
+          const currentExpenses = getLocalExpenses(currentUser.phone);
+          await persistPrivateExpenses(currentUser.phone, currentExpenses);
+        }
+        if (currentUser) { refreshHeaderProfileUI(); renderDashboard(); if (activeDetailContext) renderPassbookStream(); }
+        showToast('Backup merged. Review your records before continuing.', 'success');
+      } catch (e) {
+        showToast(e.message || 'Could not restore this backup file.', 'error');
+      } finally { event.target.value = ''; }
+    }
+
+    // =========================================================================
+    // 12. APP INITIALIZATION (GESTURES, SCROLL ANIMATION & AUTO-LOGIN)
+
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
+      initRsPreferences();
       attachSmoothViewPager({
         containerId: 'homeSwipeContainer',
         trackId: 'homePagerTrack',
