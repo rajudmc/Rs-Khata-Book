@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RS KhataBook — Digital Udhar & Auto-Sync Ledger</title>
+  <title>RS KhataBook — Digital Credit & Expense Ledger</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -18,7 +18,7 @@
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #eef2f6;
+      background-color: #e2e8f0;
       color: #0f172a;
       margin: 0;
       padding: 0;
@@ -29,23 +29,17 @@
       margin: 0 auto;
       min-height: 100vh;
       background-color: #f8fafc;
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
       position: relative;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
     .fintech-header {
-      background: linear-gradient(135deg, #0b192c 0%, #0f2942 55%, #065f46 100%);
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+      background: linear-gradient(135deg, #091526 0%, #0f2942 52%, #065f46 100%);
     }
     @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0; }
+      from { transform: translateY(18px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up {
@@ -58,12 +52,12 @@
   <div class="app-shell">
 
     <!-- =================================================================== -->
-    <!-- 1. MOBILE NUMBER LOGIN SCREEN (ONLY NUMBER REQUIRED)                -->
+    <!-- 1. CLEAN 100% ENGLISH LOGIN SCREEN                                  -->
     <!-- =================================================================== -->
-    <div id="loginScreen" class="flex-1 flex flex-col justify-between p-5 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white">
-      <div class="mt-6 space-y-6">
-        <!-- Brand Header -->
-        <div class="text-center space-y-2">
+    <div id="loginScreen" class="flex-1 flex flex-col justify-center p-5 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white">
+      <div class="space-y-6">
+        <!-- Brand Logo & Title -->
+        <div class="text-center space-y-2.5">
           <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/30">
             <svg class="w-9 h-9 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
@@ -74,12 +68,12 @@
           </div>
           <h1 class="text-3xl font-extrabold tracking-tight text-white">RS KhataBook</h1>
           <p class="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
-            Apne mobile number se login karein. Jis number ka udhar aap add karenge, uske phone par bhi automatic pura hisaab dikhega!
+            Login with your 10-digit mobile number. Any credit/debit added to a customer's number will automatically sync to their phone.
           </p>
         </div>
 
-        <!-- Login Form Card -->
-        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-3xl p-5 space-y-4 shadow-xl">
+        <!-- Number-Only Login Card -->
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="bg-slate-800/85 backdrop-blur-md border border-slate-700/80 rounded-3xl p-5 space-y-4 shadow-xl">
           <div id="loginErrorBox" class="hidden bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-medium px-3.5 py-2.5 rounded-xl"></div>
 
           <div>
@@ -99,7 +93,7 @@
               />
             </div>
             <p class="text-[11px] text-slate-400 mt-1.5">
-              Naam aap login ke baad upar Profile Logo par click karke kabhi bhi set kar sakte hain.
+              You can set your display name and profile photo from the top profile menu after logging in.
             </p>
           </div>
 
@@ -107,80 +101,53 @@
             type="submit"
             class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-500/25 transition cursor-pointer"
           >
-            Login & Open Khata →
+            Login & Open Ledger →
           </button>
         </form>
-      </div>
-
-      <!-- Quick Demo Switcher Buttons for Instant Auto-Sync Verification -->
-      <div class="mt-6 bg-slate-800/60 border border-slate-700/70 rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">⚡ Auto-Sync Live Test</span>
-          <span class="text-[10px] text-slate-400">1-Click Switch</span>
-        </div>
-        <p class="text-[11px] text-slate-300 leading-relaxed">
-          Pehle <b>Merchant</b> se login karke udhar likhein, phir Profile Logo se logout karke <b>Customer</b> se login karein — hisaab automatic dikhega!
-        </p>
-        <div class="grid grid-cols-1 gap-2 pt-1">
-          <button
-            type="button"
-            onclick="quickDemoLogin('9876543210', 'Raju Kirana Store')"
-            class="w-full flex items-center justify-between bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-bold py-2.5 px-3.5 rounded-xl transition cursor-pointer"
-          >
-            <span>🏪 Login as Merchant (9876543210)</span>
-            <span class="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded">Dukaandar</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="quickDemoLogin('9123456789', 'Amit Verma')"
-            class="w-full flex items-center justify-between bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 text-xs font-bold py-2.5 px-3.5 rounded-xl transition cursor-pointer"
-          >
-            <span>👤 Login as Customer (9123456789)</span>
-            <span class="text-[10px] bg-sky-500/20 px-2 py-0.5 rounded">Customer</span>
-          </button>
-        </div>
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- 2. MAIN DASHBOARD SCREEN (AFTER LOGIN)                              -->
+    <!-- 2. MAIN DASHBOARD SCREEN                                            -->
     <!-- =================================================================== -->
     <div id="dashboardScreen" class="hidden flex-1 flex flex-col">
 
-      <!-- Top Fintech Header -->
+      <!-- Top Header -->
       <header class="fintech-header text-white px-4 pt-4 pb-6 rounded-b-3xl shadow-lg relative">
         <div class="flex items-center justify-between gap-2 mb-4">
           <div class="flex items-center gap-2.5 min-w-0">
-            <!-- Clickable Profile Logo / Avatar Trigger -->
+            <!-- Clickable Profile Avatar -->
             <button
               type="button"
               onclick="toggleProfileMenu()"
               id="headerProfileTrigger"
               class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 hover:scale-105 active:scale-95 border-2 border-white/25 flex items-center justify-center text-slate-950 font-extrabold text-lg shrink-0 shadow-md transition cursor-pointer"
-              title="Account, Sync & Logout Menu"
+              title="Profile Menu"
             >
               <img id="headerAvatarImg" src="" alt="Profile" class="hidden w-full h-full object-cover rounded-[14px]" />
               <span id="headerAvatar">R</span>
-              <span id="syncIndicatorDot" class="w-3 h-3 rounded-full bg-amber-400 border-2 border-slate-900 absolute -bottom-0.5 -right-0.5"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-900 absolute -bottom-0.5 -right-0.5" title="Live Cloud Sync Active"></span>
             </button>
+
             <div class="min-w-0 cursor-pointer" onclick="toggleProfileMenu()">
               <div class="flex items-center gap-1.5">
-                <h2 id="headerUserName" class="text-sm sm:text-base font-extrabold text-white truncate">Raju Kirana Store</h2>
+                <h2 id="headerUserName" class="text-sm sm:text-base font-extrabold text-white truncate">Raju</h2>
                 <span class="text-[10px] text-emerald-300">▼</span>
               </div>
               <p id="headerUserPhone" class="text-xs font-mono text-emerald-300">+91 9876543210</p>
             </div>
           </div>
 
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-200 shrink-0">
-            RS KhataBook
-          </span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-200">
+              RS KHATABOOK
+            </span>
+          </div>
         </div>
 
-        <!-- Profile Logo Dropdown Menu (Personal Details, Local/Cloud Sync, Logout) -->
+        <!-- Profile Menu Modal / Dropdown -->
         <div id="profileDropdownMenu" class="hidden absolute left-4 right-4 top-16 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-3.5 z-40 space-y-2.5 animate-slide-up">
-          <!-- Personal Details Header -->
+          <!-- Personal Details Card -->
           <div class="flex items-center justify-between gap-2.5 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-emerald-200">
@@ -189,7 +156,7 @@
               </div>
               <div class="min-w-0">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">Personal Details</span>
-                <p id="menuUserName" class="text-sm font-extrabold text-slate-900 truncate">Raju Kirana Store</p>
+                <p id="menuUserName" class="text-sm font-extrabold text-slate-900 truncate">Raju</p>
                 <p id="menuUserPhone" class="text-xs font-mono text-slate-500">+91 9876543210</p>
               </div>
             </div>
@@ -198,66 +165,61 @@
               onclick="openEditProfileModal()"
               class="shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer"
             >
-              ✏️ Edit
+              Edit
             </button>
           </div>
 
-          <!-- Cloud / Local Sync Option -->
+          <!-- Daily Expense Button -->
           <button
             type="button"
-            onclick="closeProfileMenu(); openFirebaseModal();"
-            class="w-full flex items-center justify-between bg-slate-50 hover:bg-slate-100 border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer"
+            onclick="openExpenseTrackerScreen()"
+            class="w-full flex items-center justify-between bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/90 rounded-xl px-3.5 py-3 text-left transition cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
-              <span class="text-base">☁️</span>
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">📊</span>
               <div>
-                <p class="text-xs font-extrabold text-slate-800">Sync Settings</p>
-                <p class="text-[10px] text-slate-500">Local Sync / Firebase Live Cloud</p>
+                <p class="text-xs font-extrabold text-slate-900">Daily Expense</p>
+                <p class="text-[10px] text-slate-500">Private income & spending tracker</p>
               </div>
             </div>
-            <span id="syncIndicatorText" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Local Sync</span>
+            <span class="text-xs font-bold text-slate-400">→</span>
           </button>
 
-          <!-- Logout Option -->
+          <!-- Logout Button Only -->
           <button
             type="button"
             onclick="closeProfileMenu(); logoutUser();"
-            class="w-full flex items-center justify-between bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer"
+            class="w-full flex items-center justify-between bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl px-3.5 py-3 text-left transition cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
-              <span class="text-base">🚪</span>
-              <div>
-                <p class="text-xs font-extrabold text-rose-700">Logout / Switch Number</p>
-                <p class="text-[10px] text-rose-500">Doosre mobile number se login karein</p>
-              </div>
+              <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-sm">🚪</span>
+              <p class="text-xs font-extrabold text-rose-700">Logout</p>
             </div>
             <span class="text-xs font-bold text-rose-600">→</span>
           </button>
         </div>
 
-        <!-- Top Summary Card: Dena Hai (Green) / Lena Hai (Red) / Net Balance -->
+        <!-- Two Side-by-Side Summary Cards ONLY (NO Net Khata Balance Bar) -->
         <div class="bg-white rounded-2xl p-4 text-slate-900 shadow-xl">
           <div class="grid grid-cols-2 divide-x divide-slate-200">
+            <!-- Left Card: YOU WILL GIVE (Red #DC2626) -->
             <div class="pr-3">
-              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block">Dena Hai (Give)</span>
-              <span class="text-[10px] text-emerald-600 font-medium">(You Will Give)</span>
-              <p id="summaryDenaHai" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">₹0</p>
+              <span class="text-[11px] font-extrabold text-[#DC2626] uppercase tracking-wide block">YOU WILL GIVE</span>
+              <span class="text-[10px] text-[#DC2626] font-semibold">To Give</span>
+              <p id="summaryYouWillGive" class="text-xl sm:text-2xl font-extrabold text-[#DC2626] mt-1">₹0</p>
             </div>
-            <div class="pl-3 text-right">
-              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block">Lena Hai (Get)</span>
-              <span class="text-[10px] text-rose-600 font-medium">(You Will Get)</span>
-              <p id="summaryLenaHai" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">₹0</p>
-            </div>
-          </div>
 
-          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-semibold text-slate-600">Net Khata Balance:</span>
-            <span id="summaryNetBalance" class="font-extrabold text-slate-800">₹0 (Settled)</span>
+            <!-- Right Card: YOU WILL GET (Green #16A34A) -->
+            <div class="pl-3 text-right">
+              <span class="text-[11px] font-extrabold text-[#16A34A] uppercase tracking-wide block">YOU WILL GET</span>
+              <span class="text-[10px] text-[#16A34A] font-semibold">To Get</span>
+              <p id="summaryYouWillGet" class="text-xl sm:text-2xl font-extrabold text-[#16A34A] mt-1">₹0</p>
+            </div>
           </div>
         </div>
       </header>
 
-      <!-- Global Toast Banner -->
+      <!-- Global Toast Notification -->
       <div id="appToast" class="hidden mx-4 mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border shadow-sm"></div>
 
       <!-- Dual-View Tabs Switcher -->
@@ -269,7 +231,7 @@
             onclick="switchHomeTab('myCustomers')"
             class="py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <span>Mere Customers</span>
+            <span>My Customers</span>
             <span id="myCustomersCountBadge" class="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full">0</span>
           </button>
 
@@ -279,81 +241,64 @@
             onclick="switchHomeTab('autoSynced')"
             class="py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <span>Mera Udhar (Auto)</span>
+            <span>My Credit (Auto)</span>
             <span id="autoSyncedCountBadge" class="bg-sky-100 text-sky-800 text-[10px] px-1.5 py-0.5 rounded-full">0</span>
           </button>
         </div>
       </div>
 
-      <!-- TAB A: MERE CUSTOMERS (MY LEDGER) -->
-      <section id="viewMyCustomers" class="flex-1 flex flex-col px-4 pt-3 pb-24 space-y-3">
-        <!-- Search & Add Customer Top Row -->
-        <div class="flex items-center gap-2">
-          <div class="relative flex-1">
-            <input
-              type="text"
-              id="customerSearchInput"
-              oninput="renderDashboard()"
-              placeholder="Customer naam ya number khojein..."
-              class="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none shadow-sm"
-            />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-            </svg>
+      <!-- Swipeable Main Tab Content Container -->
+      <div id="homeSwipeContainer" class="flex-1 flex flex-col">
+
+        <!-- TAB 1: MY CUSTOMERS -->
+        <section id="viewMyCustomers" class="flex-1 flex flex-col px-4 pt-3 pb-24 space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input
+                type="text"
+                id="customerSearchInput"
+                oninput="renderDashboard()"
+                placeholder="Search customer name..."
+                class="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none shadow-sm"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <button
+              type="button"
+              onclick="openAddCustomerModal()"
+              class="shrink-0 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer"
+            >
+              + Add Customer
+            </button>
           </div>
-          <button
-            type="button"
-            onclick="openAddCustomerModal()"
-            class="shrink-0 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer"
-          >
-            + Add Customer
-          </button>
-        </div>
 
-        <!-- Customer List Container -->
-        <div id="myCustomersList" class="space-y-2.5"></div>
-      </section>
+          <div id="myCustomersList" class="space-y-2.5"></div>
+        </section>
 
-      <!-- TAB B: MERA UDHAR / AUTO-SYNCED (WITH OTHERS) -->
-      <section id="viewAutoSynced" class="hidden flex-1 flex-col px-4 pt-3 pb-24 space-y-3">
-        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 flex items-start gap-2.5">
-          <span class="text-lg leading-none">🔄</span>
-          <div class="text-xs text-sky-900 leading-relaxed">
-            <p class="font-bold">Automatic Mobile Number Sync</p>
-            <p class="text-sky-700 mt-0.5">
-              Jis bhi dukaandar ya dost ne aapka number (<b id="autoSyncPhoneLabel"></b>) apne Khata mein add kiya hai, unka saara hisaab yahan automatic dikhta hai.
-            </p>
-          </div>
-        </div>
+        <!-- TAB 2: MY CREDIT (AUTO) — Clean/Blank when empty -->
+        <section id="viewAutoSynced" class="hidden flex-1 flex-col px-4 pt-3 pb-24 space-y-3">
+          <div id="autoSyncedList" class="space-y-2.5"></div>
+        </section>
+      </div>
 
-        <!-- Auto-Synced Merchants List -->
-        <div id="autoSyncedList" class="space-y-2.5"></div>
-      </section>
-
-      <!-- Floating Add Customer CTA + Export Footer -->
-      <div class="sticky bottom-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-2 z-20">
-        <button
-          type="button"
-          onclick="exportStandaloneHtml()"
-          class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 px-3 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
-        >
-          <span>📥 Download Complete App (index.html)</span>
-        </button>
+      <!-- Floating Bottom Action Button (+ Add Customer ONLY) -->
+      <div id="dashboardBottomBar" class="fixed bottom-4 left-0 right-0 max-w-[480px] mx-auto px-4 pointer-events-none z-20 flex justify-end">
         <button
           type="button"
           onclick="openAddCustomerModal()"
-          class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+          class="pointer-events-auto bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-5 rounded-full shadow-xl shadow-emerald-700/30 transition cursor-pointer flex items-center gap-2"
         >
-          + Customer
+          <span>+ Add Customer</span>
         </button>
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- 3. CUSTOMER PASSBOOK / DETAIL & ENTRY SCREEN                        -->
+    <!-- 3. CUSTOMER PASSBOOK SCREEN                                         -->
     <!-- =================================================================== -->
     <div id="detailScreen" class="hidden flex-1 flex flex-col bg-slate-100 min-h-screen">
-      <!-- Detail Top Header -->
       <header class="fintech-header text-white px-4 py-4 shadow-md sticky top-0 z-20">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -361,9 +306,23 @@
               type="button"
               onclick="closeDetailScreen()"
               class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition cursor-pointer shrink-0"
+              title="Back"
             >
               ←
             </button>
+
+            <!-- Clickable Customer Avatar to Add/Update Photo -->
+            <button
+              type="button"
+              onclick="openEditCustomerModal()"
+              id="detailAvatarBtn"
+              class="relative w-10 h-10 rounded-full bg-emerald-500/25 border border-white/25 flex items-center justify-center text-white font-extrabold text-sm shrink-0 overflow-hidden cursor-pointer"
+              title="Update Customer Photo"
+            >
+              <img id="detailPartyAvatarImg" src="" alt="Customer" class="hidden w-full h-full object-cover" />
+              <span id="detailPartyAvatarInitial">C</span>
+            </button>
+
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <h2 id="detailPartyName" class="text-base font-extrabold text-white truncate">Customer Name</h2>
@@ -371,7 +330,7 @@
                   Auto-Synced
                 </span>
               </div>
-              <p id="detailPartyPhone" class="text-xs font-mono text-emerald-300">+91 9123456789</p>
+              <p id="detailPartyCity" class="hidden text-[11px] text-slate-300 truncate"></p>
             </div>
           </div>
 
@@ -380,9 +339,9 @@
               type="button"
               onclick="copyPartyStatement()"
               class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-2 rounded-xl border border-white/15 transition cursor-pointer"
-              title="Copy Statement"
+              title="Copy Summary"
             >
-              📋 Copy
+              Copy
             </button>
             <button
               type="button"
@@ -390,96 +349,219 @@
               class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-2 rounded-xl shadow transition cursor-pointer"
               title="Send WhatsApp Reminder"
             >
-              💬 Remind
+              Remind
             </button>
           </div>
         </div>
 
-        <!-- Net Balance Strip inside Passbook -->
-        <div class="mt-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-          <span id="detailBalanceLabel" class="text-xs font-medium text-slate-200">Net Balance</span>
-          <span id="detailBalanceAmount" class="text-base font-extrabold text-white">₹0</span>
+        <!-- Status Banner Directly Below Header -->
+        <div id="detailStatusBanner" class="mt-3 bg-white rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-sm">
+          <span id="detailBalanceLabel" class="text-xs font-extrabold text-slate-700">Settled</span>
+          <span id="detailBalanceAmount" class="text-base font-extrabold text-slate-900">₹0</span>
         </div>
       </header>
 
-      <!-- Passbook Chat-Style Transaction Stream -->
+      <!-- Transaction History Stream -->
       <div id="passbookStream" class="flex-1 p-4 space-y-3 overflow-y-auto pb-28"></div>
 
-      <!-- Bottom Action Buttons: Maine Diya (Green) / Mujhe Mila (Red) -->
+      <!-- Fixed Bottom Action Buttons (Swapped: Left = You Got ₹ Green | Right = You Gave ₹ Red) -->
       <div id="merchantEntryActions" class="sticky bottom-0 bg-white border-t border-slate-200 p-3.5 grid grid-cols-2 gap-3 shadow-lg z-20">
-        <button
-          type="button"
-          onclick="openTransactionModal('GAVE')"
-          class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer flex flex-col items-center"
-        >
-          <span>Maine Diya ₹</span>
-          <span class="text-[10px] font-normal text-emerald-100">(Udhar Diya)</span>
-        </button>
-
+        <!-- Left Button: Green (#16A34A) -->
         <button
           type="button"
           onclick="openTransactionModal('GOT')"
-          class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-rose-600/20 transition cursor-pointer flex flex-col items-center"
+          class="bg-[#16A34A] hover:bg-green-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-green-600/20 transition cursor-pointer flex flex-col items-center"
         >
-          <span>Mujhe Mila ₹</span>
-          <span class="text-[10px] font-normal text-rose-100">(Payment Jama)</span>
+          <span>You Got ₹</span>
+          <span class="text-[10px] font-normal text-green-100">Payment Received</span>
+        </button>
+
+        <!-- Right Button: Red (#DC2626) -->
+        <button
+          type="button"
+          onclick="openTransactionModal('GAVE')"
+          class="bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-red-600/20 transition cursor-pointer flex flex-col items-center"
+        >
+          <span>You Gave ₹</span>
+          <span class="text-[10px] font-normal text-red-100">Credit Given</span>
         </button>
       </div>
 
+      <!-- Read-only footer for Auto-Synced view -->
       <div id="readOnlySyncedFooter" class="hidden sticky bottom-0 bg-sky-950 text-sky-100 border-t border-sky-800 px-4 py-3 text-center text-xs">
-        🔒 Yeh hisaab <b id="readOnlyMerchantName">Merchant</b> ke number se automatic sync hua hai (Verified View).
+        Verified auto-synced ledger from <b id="readOnlyMerchantName">Merchant</b>.
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- MODAL 1: ADD NEW CUSTOMER                                           -->
+    <!-- 4. PRIVATE DAILY EXPENSE TRACKER SCREEN                             -->
     <!-- =================================================================== -->
-    <div id="addCustomerModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 class="text-base font-extrabold text-slate-900">+ Naya Customer Add Karein</h3>
-          <button type="button" onclick="closeAddCustomerModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+    <div id="expenseScreen" class="hidden flex-1 flex flex-col bg-slate-100 min-h-screen">
+      <header class="fintech-header text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-20 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="closeExpenseTrackerScreen()"
+              class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition cursor-pointer"
+              title="Back to Dashboard"
+            >
+              ←
+            </button>
+            <div>
+              <h2 class="text-base font-extrabold text-white">Daily Expense</h2>
+              <p class="text-[11px] text-emerald-300">Private Personal Tracker</p>
+            </div>
+          </div>
+
+          <!-- Month Selector -->
+          <input
+            type="month"
+            id="expenseMonthPicker"
+            onchange="renderExpenseTracker()"
+            class="bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white outline-none"
+          />
         </div>
 
-        <!-- Pick Directly from Phone Contacts -->
+        <!-- Filter Toggle: This Week / This Month -->
+        <div class="bg-white/10 p-1 rounded-xl grid grid-cols-2 gap-1">
+          <button
+            type="button"
+            id="expenseFilterWeekBtn"
+            onclick="setExpensePeriod('WEEK')"
+            class="py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer"
+          >
+            This Week
+          </button>
+          <button
+            type="button"
+            id="expenseFilterMonthBtn"
+            onclick="setExpensePeriod('MONTH')"
+            class="py-2 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer"
+          >
+            This Month
+          </button>
+        </div>
+
+        <!-- Summary Strip -->
+        <div class="bg-white rounded-2xl p-3.5 text-slate-900 shadow-xl grid grid-cols-3 divide-x divide-slate-200 text-center">
+          <div class="pr-2">
+            <span class="text-[10px] font-bold text-slate-500 uppercase block">Total Income</span>
+            <p id="expenseSummaryIncome" class="text-sm sm:text-base font-extrabold text-[#16A34A] mt-0.5">₹0</p>
+          </div>
+          <div class="px-2">
+            <span class="text-[10px] font-bold text-slate-500 uppercase block">Total Expense</span>
+            <p id="expenseSummarySpent" class="text-sm sm:text-base font-extrabold text-[#DC2626] mt-0.5">₹0</p>
+          </div>
+          <div class="pl-2">
+            <span class="text-[10px] font-bold text-slate-500 uppercase block">Remaining</span>
+            <p id="expenseSummaryRemaining" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">₹0</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Expense / Income Entries List -->
+      <div id="expenseEntriesList" class="flex-1 p-4 space-y-2.5 overflow-y-auto pb-28"></div>
+
+      <!-- Fixed Bottom Buttons -->
+      <div class="sticky bottom-0 bg-white border-t border-slate-200 p-3.5 grid grid-cols-2 gap-3 shadow-lg z-20">
         <button
           type="button"
+          onclick="openExpenseEntryModal('EXPENSE')"
+          class="bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-red-600/20 transition cursor-pointer"
+        >
+          + Add Expense
+        </button>
+        <button
+          type="button"
+          onclick="openExpenseEntryModal('INCOME')"
+          class="bg-[#16A34A] hover:bg-green-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-green-600/20 transition cursor-pointer"
+        >
+          + Add Income
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: ADD / EDIT CUSTOMER (WITH PHOTO & PHONE CONTACT PICKER)    -->
+    <!-- =================================================================== -->
+    <div id="customerModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 id="customerModalTitle" class="text-base font-extrabold text-slate-900">+ Add Customer</h3>
+          <button type="button" onclick="closeCustomerModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+        </div>
+
+        <!-- Phone Contact Picker Button -->
+        <button
+          type="button"
+          id="pickContactBtn"
           onclick="pickFromPhoneContacts()"
           class="w-full flex items-center justify-center gap-2 bg-sky-50 hover:bg-sky-100 active:scale-[0.99] border border-sky-200 text-sky-800 font-extrabold text-xs py-3 px-4 rounded-xl transition cursor-pointer"
         >
-          <span>📒 Phone Contacts Se Chunein (Auto-Fill)</span>
+          <span>📒 Select from Phone Contacts (Auto-Fill)</span>
         </button>
 
         <div id="contactPickerNote" class="hidden text-[11px] bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-3 py-2 leading-relaxed"></div>
 
-        <form onsubmit="handleAddCustomer(event)" class="space-y-3.5">
+        <form onsubmit="handleSaveCustomer(event)" class="space-y-3.5">
+          <!-- Customer Profile Picture Upload -->
+          <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xl flex items-center justify-center shrink-0 overflow-hidden border border-emerald-200">
+              <img id="custPhotoPreview" src="" alt="Customer" class="hidden w-full h-full object-cover" />
+              <span id="custPhotoInitial">C</span>
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <p class="text-xs font-bold text-slate-800">Customer Profile Picture</p>
+              <div class="flex flex-wrap gap-2">
+                <label for="custPhotoInput" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer transition">
+                  Upload Photo
+                </label>
+                <button
+                  type="button"
+                  id="removeCustPhotoBtn"
+                  onclick="removeCustomerPhoto()"
+                  class="hidden bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition"
+                >
+                  Remove
+                </button>
+              </div>
+              <input type="file" id="custPhotoInput" accept="image/*" class="hidden" onchange="handleCustomerPhotoSelect(event)" />
+            </div>
+          </div>
+
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Customer ka Naam <span class="text-rose-500">*</span></label>
-            <input type="text" id="newCustName" required placeholder="e.g., Rahul Sharma" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Customer Name <span class="text-rose-500">*</span></label>
+            <input type="text" id="custNameInput" oninput="updateCustomerPhotoPreviewUI()" required placeholder="e.g., Rahul Sharma" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">10-Digit Mobile Number <span class="text-rose-500">*</span></label>
-            <input type="tel" id="newCustPhone" maxlength="10" inputmode="numeric" required placeholder="9123456789" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm font-mono text-slate-900 outline-none" />
+            <input type="tel" id="custPhoneInput" maxlength="10" inputmode="numeric" required placeholder="9123456789" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm font-mono text-slate-900 outline-none" />
             <p class="text-[11px] text-emerald-700 mt-1">
-              💡 Jab customer is number se login karega, usko apna hisaab automatic dikhega!
+              Used for automatic Firebase cloud sync. Hidden from dashboard cards for screenshot privacy.
             </p>
           </div>
 
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">City / Note <span class="text-slate-400 font-normal">(Optional)</span></label>
+            <input type="text" id="custCityInput" placeholder="e.g., Main Market" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 outline-none" />
+          </div>
+
           <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
-            Save Customer & Open Khata
+            Save Customer
           </button>
         </form>
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- MODAL 2: ADD TRANSACTION (MAINE DIYA / MUJHE MILA)                  -->
+    <!-- MODAL 2: ADD LEDGER TRANSACTION (YOU GOT / YOU GAVE)                -->
     <!-- =================================================================== -->
     <div id="transactionModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 id="txModalTitle" class="text-base font-extrabold text-emerald-600">Maine Diya (Udhar)</h3>
+          <h3 id="txModalTitle" class="text-base font-extrabold text-[#16A34A]">You Got ₹ (Payment Received)</h3>
           <button type="button" onclick="closeTransactionModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
         </div>
 
@@ -498,11 +580,11 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Details / Samaan ka Naam (Optional)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Details / Description (Optional)</label>
             <input
               type="text"
               id="txNoteInput"
-              placeholder="e.g., Ration saman, Cash diya, Online UPI..."
+              placeholder="e.g., Groceries, Cash received, UPI..."
               class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none"
             />
           </div>
@@ -520,7 +602,7 @@
           <button
             type="submit"
             id="txSubmitBtn"
-            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer"
+            class="w-full bg-[#16A34A] hover:bg-green-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer"
           >
             Save Entry
           </button>
@@ -529,62 +611,16 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MODAL 3: FIREBASE CLOUD SYNC SETTINGS                               -->
-    <!-- =================================================================== -->
-    <div id="firebaseModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 class="text-base font-extrabold text-slate-900">☁️ Multi-Device Cloud Sync Setup</h3>
-          <button type="button" onclick="closeFirebaseModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
-        </div>
-
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Ek hi phone mein test karne ke liye kisi setup ki zaroorat nahi hai. Lekin <b>do alag-alag phones</b> ke beech real-time sync ke liye apna free <b>Firebase Realtime Database URL</b> yahan dalein:
-        </p>
-
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Realtime Database URL</label>
-            <input
-              type="url"
-              id="firebaseUrlInput"
-              placeholder="https://your-project-default-rtdb.firebaseio.com"
-              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-900 outline-none"
-            />
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onclick="saveFirebaseConfig()"
-              class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 px-3 rounded-xl transition cursor-pointer"
-            >
-              Connect Cloud Sync
-            </button>
-            <button
-              type="button"
-              onclick="disconnectFirebaseConfig()"
-              class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-3 px-3 rounded-xl transition cursor-pointer"
-            >
-              Use Local Sync
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- =================================================================== -->
-    <!-- MODAL 4: EDIT PERSONAL DETAILS                                      -->
+    <!-- MODAL 3: EDIT PERSONAL DETAILS & PROFILE PHOTO                      -->
     <!-- =================================================================== -->
     <div id="editProfileModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 class="text-base font-extrabold text-slate-900">👤 Personal Details Edit Karein</h3>
+          <h3 class="text-base font-extrabold text-slate-900">Edit Personal Details</h3>
           <button type="button" onclick="closeEditProfileModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
         </div>
 
         <form onsubmit="handleUpdateProfile(event)" class="space-y-3.5">
-          <!-- Profile Photo Upload & Preview -->
           <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 font-extrabold text-2xl flex items-center justify-center shrink-0 overflow-hidden border-2 border-emerald-500/30 shadow-xs">
               <img id="editProfilePhotoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
@@ -594,7 +630,7 @@
               <p class="text-xs font-bold text-slate-800">Profile Photo</p>
               <div class="flex flex-wrap gap-2">
                 <label for="editProfilePhotoInput" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer transition">
-                  📷 Photo Chunein
+                  Choose Photo
                 </label>
                 <button
                   type="button"
@@ -610,14 +646,13 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Aapka Naam / Dukaan ka Naam <span class="text-rose-500">*</span></label>
-            <input type="text" id="editProfileNameInput" required placeholder="Apna naam dalein" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Display Name / Shop Name <span class="text-rose-500">*</span></label>
+            <input type="text" id="editProfileNameInput" oninput="updateEditPhotoPreviewUI()" required placeholder="Enter your name" class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Registered Mobile Number</label>
             <input type="text" id="editProfilePhoneInput" disabled class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-mono text-slate-500 cursor-not-allowed" />
-            <p class="text-[11px] text-slate-400 mt-1">Number badalne ke liye Profile Logo se Logout karke naye number se login karein.</p>
           </div>
 
           <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
@@ -627,163 +662,246 @@
       </div>
     </div>
 
+    <!-- =================================================================== -->
+    <!-- MODAL 4: ADD DAILY EXPENSE / INCOME ENTRY                           -->
+    <!-- =================================================================== -->
+    <div id="expenseEntryModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 id="expenseModalTitle" class="text-base font-extrabold text-[#DC2626]">+ Add Expense</h3>
+          <button type="button" onclick="closeExpenseEntryModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold cursor-pointer">✕</button>
+        </div>
+
+        <form onsubmit="handleSaveExpenseEntry(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Amount (₹) <span class="text-rose-500">*</span></label>
+            <input
+              type="number"
+              id="expenseAmountInput"
+              min="1"
+              step="any"
+              required
+              placeholder="0"
+              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-4 py-3.5 text-2xl font-extrabold text-slate-900 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Category / Note <span class="text-rose-500">*</span></label>
+            <input
+              type="text"
+              id="expenseNoteInput"
+              required
+              placeholder="e.g., Food, Fuel, Salary, Daily Sales..."
+              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Date</label>
+            <input
+              type="date"
+              id="expenseDateInput"
+              required
+              class="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="expenseSubmitBtn"
+            class="w-full bg-[#DC2626] hover:bg-red-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer"
+          >
+            Save Expense
+          </button>
+        </form>
+      </div>
+    </div>
+
   </div>
 
   <script>
     // =========================================================================
-    // STORAGE KEYS & GLOBAL STATE
+    // STORAGE KEYS, HARDCODED FIREBASE REALTIME DATABASE & APP STATE
     // =========================================================================
-    const LEDGER_STORAGE_KEY = 'rs_khatabook_global_ledger_v1';
-    const SESSION_STORAGE_KEY = 'rs_khatabook_active_session_v1';
-    const PROFILES_STORAGE_KEY = 'rs_khatabook_user_profiles_v1';
-    const FIREBASE_URL_KEY = 'rs_khatabook_firebase_url_v1';
+    const SESSION_STORAGE_KEY = 'rs_khatabook_session_v2';
+    const PROFILES_STORAGE_KEY = 'rs_khatabook_profiles_v2';
+    const LEDGER_STORAGE_KEY = 'rs_khatabook_ledger_v2';
+    const EXPENSES_STORAGE_KEY = 'rs_khatabook_expenses_v2';
+    const FIREBASE_DB_URL = 'https://rs-khata-book-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-    let currentUser = null; // { phone: '9876543210', name: 'User 3210', photo: '' }
-    let pendingProfilePhotoData = '';
-    let activeHomeTab = 'myCustomers'; // 'myCustomers' | 'autoSynced'
-    let activeDetailContext = null; // { mode: 'MERCHANT' | 'AUTO_SYNCED', partyPhone, partyName }
-    let activeTxType = 'GAVE'; // 'GAVE' (Green - Maine Diya) | 'GOT' (Red - Mujhe Mila)
+    let currentUser = null; // { phone, name, photo }
+    let activeHomeTab = 'myCustomers';
+    let activeDetailContext = null; // { mode: 'MERCHANT' | 'AUTO_SYNCED', partyPhone, partyName, partyCity, partyPhoto }
+    let activeTxType = 'GOT'; // 'GOT' (You Got) | 'GAVE' (You Gave)
+    let editingCustomerPhone = null; // null = adding new customer, string = editing existing customer
+    let pendingCustomerPhotoDataUrl = '';
+    let pendingProfilePhotoDataUrl = '';
+
+    // Expense Tracker State
+    let activeExpensePeriod = 'WEEK'; // 'WEEK' | 'MONTH'
+    let activeExpenseType = 'EXPENSE'; // 'EXPENSE' | 'INCOME'
+    let cloudPollTimer = null;
 
     // =========================================================================
-    // LEDGER STORAGE & AUTO-SYNC ENGINE (LOCAL + OPTIONAL FIREBASE REALTIME DB)
+    // IMAGE COMPRESSION HELPER (BASE64 AVATARS)
     // =========================================================================
-    function getFirebaseUrl() {
-      const raw = localStorage.getItem(FIREBASE_URL_KEY) || '';
-      return raw.trim().replace(/\/+$/, '');
+    function compressImageFile(file, callback) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const size = 180;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
+    // =========================================================================
+    // LEDGER PERSISTENCE & LIVE FIREBASE CLOUD SYNC
+    // =========================================================================
     function getLocalLedger() {
       try {
-        const data = JSON.parse(localStorage.getItem(LEDGER_STORAGE_KEY));
-        if (data && Array.isArray(data.parties) && Array.isArray(data.transactions)) {
-          return data;
-        }
-      } catch (e) {}
-      return { parties: [], transactions: [] };
-    }
-
-    function saveLocalLedger(ledgerObj) {
-      localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(ledgerObj));
-    }
-
-    async function loadSyncedLedger() {
-      const fbUrl = getFirebaseUrl();
-      if (!fbUrl) {
-        return getLocalLedger();
+        const parsed = JSON.parse(localStorage.getItem(LEDGER_STORAGE_KEY));
+        return {
+          parties: Array.isArray(parsed?.parties) ? parsed.parties : [],
+          transactions: Array.isArray(parsed?.transactions) ? parsed.transactions : []
+        };
+      } catch (e) {
+        return { parties: [], transactions: [] };
       }
+    }
+
+    function saveLocalLedger(ledger) {
+      localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(ledger));
+    }
+
+    function getLocalExpenses(phone) {
       try {
-        const res = await fetch(`${fbUrl}/rs_khatabook_ledger.json`);
+        const all = JSON.parse(localStorage.getItem(EXPENSES_STORAGE_KEY)) || {};
+        return Array.isArray(all[phone]) ? all[phone] : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalExpenses(phone, list) {
+      try {
+        const all = JSON.parse(localStorage.getItem(EXPENSES_STORAGE_KEY)) || {};
+        all[phone] = list;
+        localStorage.setItem(EXPENSES_STORAGE_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    async function syncFromCloud() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        // 1. Sync shared ledger
+        const res = await fetch(`${FIREBASE_DB_URL}/rs_khatabook_ledger.json`);
         if (res.ok) {
-          const remote = await res.json();
-          if (remote) {
-            const normalized = {
-              parties: Array.isArray(remote.parties) ? remote.parties : Object.values(remote.parties || {}),
-              transactions: Array.isArray(remote.transactions) ? remote.transactions : Object.values(remote.transactions || {})
+          const cloudData = await res.json();
+          if (cloudData && typeof cloudData === 'object') {
+            const local = getLocalLedger();
+            const mergedPartiesMap = new Map();
+            local.parties.forEach(p => mergedPartiesMap.set(`${p.merchantPhone}_${p.customerPhone}`, p));
+            (cloudData.parties || []).forEach(p => {
+              if (p && p.merchantPhone && p.customerPhone) {
+                const key = `${p.merchantPhone}_${p.customerPhone}`;
+                const existing = mergedPartiesMap.get(key);
+                mergedPartiesMap.set(key, {
+                  ...existing,
+                  ...p,
+                  customerPhoto: p.customerPhoto || existing?.customerPhoto || ''
+                });
+              }
+            });
+
+            const mergedTxMap = new Map();
+            local.transactions.forEach(t => mergedTxMap.set(t.id, t));
+            (cloudData.transactions || []).forEach(t => {
+              if (t && t.id) mergedTxMap.set(t.id, t);
+            });
+
+            const mergedLedger = {
+              parties: Array.from(mergedPartiesMap.values()),
+              transactions: Array.from(mergedTxMap.values())
             };
-            saveLocalLedger(normalized);
-            return normalized;
+            saveLocalLedger(mergedLedger);
+          }
+        }
+
+        // 2. Sync private daily expenses for logged-in user
+        if (currentUser && currentUser.phone) {
+          const expRes = await fetch(`${FIREBASE_DB_URL}/rs_khatabook_private_expenses/${currentUser.phone}.json`);
+          if (expRes.ok) {
+            const cloudExp = await expRes.json();
+            if (Array.isArray(cloudExp)) {
+              const localExp = getLocalExpenses(currentUser.phone);
+              const expMap = new Map();
+              localExp.forEach(item => expMap.set(item.id, item));
+              cloudExp.forEach(item => {
+                if (item && item.id) expMap.set(item.id, item);
+              });
+              saveLocalExpenses(currentUser.phone, Array.from(expMap.values()));
+            }
+          }
+        }
+
+        if (currentUser) {
+          if (!document.getElementById('expenseScreen').classList.contains('hidden')) {
+            renderExpenseTracker();
+          } else if (activeDetailContext) {
+            renderPassbookStream();
+          } else {
+            renderDashboard();
           }
         }
       } catch (err) {
-        // Fallback smoothly to local ledger if offline
+        // Offline fallback handled automatically via localStorage
       }
-      return getLocalLedger();
     }
 
-    async function persistSyncedLedger(ledgerObj) {
-      saveLocalLedger(ledgerObj);
-      const fbUrl = getFirebaseUrl();
-      if (!fbUrl) return;
+    async function persistSyncedLedger(ledger) {
+      saveLocalLedger(ledger);
+      if (!FIREBASE_DB_URL) return;
       try {
-        await fetch(`${fbUrl}/rs_khatabook_ledger.json`, {
+        await fetch(`${FIREBASE_DB_URL}/rs_khatabook_ledger.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(ledgerObj)
+          body: JSON.stringify(ledger)
         });
-      } catch (err) {
-        showToast('Offline saved: Cloud sync baad mein update hoga.', 'info');
-      }
+      } catch (e) {}
     }
 
-    // Seed initial realistic demo ledger so user can test Merchant <-> Customer auto-sync immediately
-    function seedDemoDataIfEmpty() {
-      const existing = getLocalLedger();
-      if (existing.parties.length > 0 || existing.transactions.length > 0) return;
-
-      const today = new Date().toISOString().split('T')[0];
-      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-
-      const demoLedger = {
-        parties: [
-          {
-            id: 'P-1001',
-            merchantPhone: '9876543210',
-            merchantName: 'Raju Kirana Store',
-            customerPhone: '9123456789',
-            customerName: 'Amit Verma',
-            createdAt: Date.now() - 172800000
-          }
-        ],
-        transactions: [
-          {
-            id: 'TX-101',
-            merchantPhone: '9876543210',
-            merchantName: 'Raju Kirana Store',
-            customerPhone: '9123456789',
-            customerName: 'Amit Verma',
-            type: 'GAVE',
-            amount: 1500,
-            note: 'Monthly Ration & Samaan Udhar',
-            date: yesterday,
-            timestamp: Date.now() - 90000000
-          },
-          {
-            id: 'TX-102',
-            merchantPhone: '9876543210',
-            merchantName: 'Raju Kirana Store',
-            customerPhone: '9123456789',
-            customerName: 'Amit Verma',
-            type: 'GOT',
-            amount: 500,
-            note: 'Cash Jama Kiya',
-            date: today,
-            timestamp: Date.now() - 3600000
-          }
-        ]
-      };
-      saveLocalLedger(demoLedger);
+    async function persistPrivateExpenses(phone, list) {
+      saveLocalExpenses(phone, list);
+      if (!FIREBASE_DB_URL || !phone) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/rs_khatabook_private_expenses/${phone}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(list)
+        });
+      } catch (e) {}
     }
 
     // =========================================================================
-    // LOGIN & SESSION MANAGEMENT (ONLY MOBILE NUMBER REQUIRED)
+    // PROFILE STORAGE & NUMBER-ONLY LOGIN
     // =========================================================================
     function sanitizePhone(raw) {
       const digits = String(raw || '').replace(/\D/g, '');
-      return digits.length >= 10 ? digits.slice(-10) : digits;
-    }
-
-    function handleLoginSubmit(event) {
-      event.preventDefault();
-      const phone = sanitizePhone(document.getElementById('loginPhoneInput').value);
-      const errBox = document.getElementById('loginErrorBox');
-
-      if (phone.length !== 10) {
-        errBox.innerText = 'Kripya sahi 10-digit mobile number dalein.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      errBox.classList.add('hidden');
-      // Check if user already has a saved profile or display name in ledger
-      const savedProfiles = getSavedUserProfiles();
-      const savedProfile = savedProfiles[phone];
-      const ledger = getLocalLedger();
-      const existingMerchant = ledger.parties.find(p => p.merchantPhone === phone && p.merchantName);
-      const existingCustomer = ledger.parties.find(p => p.customerPhone === phone && p.customerName);
-      const resolvedName = savedProfile?.name || existingMerchant?.merchantName || existingCustomer?.customerName || `User ${phone.slice(-4)}`;
-      const resolvedPhoto = savedProfile?.photo || '';
-
-      completeLogin(phone, resolvedName, resolvedPhoto);
+      return digits.length > 10 ? digits.slice(-10) : digits;
     }
 
     function getSavedUserProfiles() {
@@ -794,109 +912,105 @@
       }
     }
 
-    function saveUserProfileRecord(phone, name, photo) {
+    function saveUserProfile(phone, name, photo = '') {
       const profiles = getSavedUserProfiles();
-      profiles[phone] = { name, photo: photo || '' };
+      const existing = profiles[phone] || {};
+      profiles[phone] = {
+        name: name || existing.name || 'Raju',
+        photo: photo !== undefined ? photo : (existing.photo || '')
+      };
       localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profiles));
+      return profiles[phone];
     }
 
-    function applyUserAvatarUI(name, photo) {
-      const initial = (name || 'U').charAt(0).toUpperCase();
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      const errBox = document.getElementById('loginErrorBox');
+      errBox.classList.add('hidden');
 
-      const headerImg = document.getElementById('headerAvatarImg');
-      const headerTxt = document.getElementById('headerAvatar');
-      if (photo) {
-        headerImg.src = photo;
-        headerImg.classList.remove('hidden');
-        headerTxt.classList.add('hidden');
-      } else {
-        headerImg.src = '';
-        headerImg.classList.add('hidden');
-        headerTxt.innerText = initial;
-        headerTxt.classList.remove('hidden');
+      const phone = sanitizePhone(document.getElementById('loginPhoneInput').value);
+      if (phone.length !== 10) {
+        errBox.innerText = 'Please enter a valid 10-digit mobile number.';
+        errBox.classList.remove('hidden');
+        return;
       }
 
-      const menuImg = document.getElementById('menuAvatarImg');
-      const menuTxt = document.getElementById('menuAvatarInitial');
-      if (menuImg && menuTxt) {
-        if (photo) {
-          menuImg.src = photo;
-          menuImg.classList.remove('hidden');
-          menuTxt.classList.add('hidden');
-        } else {
-          menuImg.src = '';
-          menuImg.classList.add('hidden');
-          menuTxt.innerText = initial;
-          menuTxt.classList.remove('hidden');
-        }
-      }
-    }
-
-    function quickDemoLogin(phone, name) {
       const savedProfile = getSavedUserProfiles()[phone];
-      completeLogin(phone, savedProfile?.name || name, savedProfile?.photo || '');
+      const displayName = savedProfile?.name || 'Raju';
+      const displayPhoto = savedProfile?.photo || '';
+      await completeLogin(phone, displayName, displayPhoto);
     }
 
     async function completeLogin(phone, name, photo = '') {
-      currentUser = { phone, name, photo };
+      const saved = saveUserProfile(phone, name, photo);
+      currentUser = { phone, name: saved.name, photo: saved.photo };
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
+
+      updateUserHeaderUI();
 
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('detailScreen').classList.add('hidden');
+      document.getElementById('expenseScreen').classList.add('hidden');
       document.getElementById('dashboardScreen').classList.remove('hidden');
 
-      document.getElementById('headerUserName').innerText = name;
-      document.getElementById('headerUserPhone').innerText = `+91 ${phone}`;
-      applyUserAvatarUI(name, photo);
-      document.getElementById('autoSyncPhoneLabel').innerText = `+91 ${phone}`;
-
-      updateSyncBadgeUI();
-      await loadSyncedLedger();
+      await syncFromCloud();
       renderDashboard();
+
+      clearInterval(cloudPollTimer);
+      cloudPollTimer = setInterval(() => syncFromCloud(), 8000);
+    }
+
+    function updateUserHeaderUI() {
+      if (!currentUser) return;
+      const initial = (currentUser.name || 'R').charAt(0).toUpperCase();
+
+      document.getElementById('headerUserName').innerText = currentUser.name;
+      document.getElementById('headerUserPhone').innerText = `+91 ${currentUser.phone}`;
+
+      document.getElementById('menuUserName').innerText = currentUser.name;
+      document.getElementById('menuUserPhone').innerText = `+91 ${currentUser.phone}`;
+
+      const hImg = document.getElementById('headerAvatarImg');
+      const hInit = document.getElementById('headerAvatar');
+      const mImg = document.getElementById('menuAvatarImg');
+      const mInit = document.getElementById('menuAvatarInitial');
+
+      hInit.innerText = initial;
+      mInit.innerText = initial;
+
+      if (currentUser.photo) {
+        hImg.src = currentUser.photo;
+        hImg.classList.remove('hidden');
+        hInit.classList.add('hidden');
+
+        mImg.src = currentUser.photo;
+        mImg.classList.remove('hidden');
+        mInit.classList.add('hidden');
+      } else {
+        hImg.classList.add('hidden');
+        hInit.classList.remove('hidden');
+
+        mImg.classList.add('hidden');
+        mInit.classList.remove('hidden');
+      }
     }
 
     function logoutUser() {
+      clearInterval(cloudPollTimer);
       currentUser = null;
       activeDetailContext = null;
       localStorage.removeItem(SESSION_STORAGE_KEY);
       document.getElementById('dashboardScreen').classList.add('hidden');
       document.getElementById('detailScreen').classList.add('hidden');
+      document.getElementById('expenseScreen').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
-      document.getElementById('loginPhoneInput').value = '';
-    }
-
-    function updateSyncBadgeUI() {
-      const fbUrl = getFirebaseUrl();
-      const dot = document.getElementById('syncIndicatorDot');
-      const text = document.getElementById('syncIndicatorText');
-      if (!dot || !text) return;
-
-      if (fbUrl) {
-        dot.className = 'w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-900 absolute -bottom-0.5 -right-0.5 animate-pulse';
-        text.innerText = 'Cloud Live';
-        text.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800';
-      } else {
-        dot.className = 'w-3 h-3 rounded-full bg-amber-400 border-2 border-slate-900 absolute -bottom-0.5 -right-0.5';
-        text.innerText = 'Local Sync';
-        text.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
-      }
     }
 
     // =========================================================================
-    // PROFILE LOGO MENU & PERSONAL DETAILS HANDLERS
+    // PROFILE MENU & PERSONAL DETAILS EDITOR
     // =========================================================================
     function toggleProfileMenu() {
-      const menu = document.getElementById('profileDropdownMenu');
-      if (!menu) return;
-      if (menu.classList.contains('hidden')) {
-        if (currentUser) {
-          document.getElementById('menuUserName').innerText = currentUser.name;
-          document.getElementById('menuUserPhone').innerText = `+91 ${currentUser.phone}`;
-        }
-        menu.classList.remove('hidden');
-      } else {
-        menu.classList.add('hidden');
-      }
+      document.getElementById('profileDropdownMenu').classList.toggle('hidden');
     }
 
     function closeProfileMenu() {
@@ -904,14 +1018,22 @@
       if (menu) menu.classList.add('hidden');
     }
 
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('profileDropdownMenu');
+      const trigger = document.getElementById('headerProfileTrigger');
+      if (!menu || menu.classList.contains('hidden')) return;
+      if (!menu.contains(e.target) && (!trigger || !trigger.contains(e.target))) {
+        closeProfileMenu();
+      }
+    });
+
     function openEditProfileModal() {
-      closeProfileMenu();
       if (!currentUser) return;
-      pendingProfilePhotoData = currentUser.photo || '';
+      closeProfileMenu();
+      pendingProfilePhotoDataUrl = currentUser.photo || '';
       document.getElementById('editProfileNameInput').value = currentUser.name;
       document.getElementById('editProfilePhoneInput').value = `+91 ${currentUser.phone}`;
-      document.getElementById('editProfilePhotoInput').value = '';
-      updateEditPhotoPreviewUI(currentUser.name, pendingProfilePhotoData);
+      updateEditPhotoPreviewUI();
       document.getElementById('editProfileModal').classList.remove('hidden');
     }
 
@@ -919,60 +1041,38 @@
       document.getElementById('editProfileModal').classList.add('hidden');
     }
 
-    function updateEditPhotoPreviewUI(name, photoData) {
-      const previewImg = document.getElementById('editProfilePhotoPreview');
-      const initialSpan = document.getElementById('editProfilePhotoInitial');
-      const removeBtn = document.getElementById('removeProfilePhotoBtn');
-      const initial = (name || 'U').charAt(0).toUpperCase();
+    function updateEditPhotoPreviewUI() {
+      const imgEl = document.getElementById('editProfilePhotoPreview');
+      const initEl = document.getElementById('editProfilePhotoInitial');
+      const remBtn = document.getElementById('removeProfilePhotoBtn');
+      const initial = (document.getElementById('editProfileNameInput').value || currentUser?.name || 'R').charAt(0).toUpperCase();
+      initEl.innerText = initial;
 
-      if (photoData) {
-        previewImg.src = photoData;
-        previewImg.classList.remove('hidden');
-        initialSpan.classList.add('hidden');
-        removeBtn.classList.remove('hidden');
+      if (pendingProfilePhotoDataUrl) {
+        imgEl.src = pendingProfilePhotoDataUrl;
+        imgEl.classList.remove('hidden');
+        initEl.classList.add('hidden');
+        remBtn.classList.remove('hidden');
       } else {
-        previewImg.src = '';
-        previewImg.classList.add('hidden');
-        initialSpan.innerText = initial;
-        initialSpan.classList.remove('hidden');
-        removeBtn.classList.add('hidden');
+        imgEl.classList.add('hidden');
+        initEl.classList.remove('hidden');
+        remBtn.classList.add('hidden');
       }
     }
 
     function handleProfilePhotoSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          // Compress & crop to 240x240 square so localStorage stays fast & lightweight
-          const canvas = document.createElement('canvas');
-          const size = 240;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-
-          pendingProfilePhotoData = canvas.toDataURL('image/jpeg', 0.82);
-          const currentInputName = document.getElementById('editProfileNameInput').value.trim() || currentUser?.name || 'U';
-          updateEditPhotoPreviewUI(currentInputName, pendingProfilePhotoData);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+      compressImageFile(file, (dataUrl) => {
+        pendingProfilePhotoDataUrl = dataUrl;
+        updateEditPhotoPreviewUI();
+      });
     }
 
     function removeSelectedProfilePhoto() {
-      pendingProfilePhotoData = '';
+      pendingProfilePhotoDataUrl = '';
       document.getElementById('editProfilePhotoInput').value = '';
-      const currentInputName = document.getElementById('editProfileNameInput').value.trim() || currentUser?.name || 'U';
-      updateEditPhotoPreviewUI(currentInputName, '');
+      updateEditPhotoPreviewUI();
     }
 
     async function handleUpdateProfile(event) {
@@ -981,124 +1081,152 @@
       const newName = document.getElementById('editProfileNameInput').value.trim();
       if (!newName) return;
 
-      currentUser.name = newName;
-      currentUser.photo = pendingProfilePhotoData;
+      const updated = saveUserProfile(currentUser.phone, newName, pendingProfilePhotoDataUrl);
+      currentUser.name = updated.name;
+      currentUser.photo = updated.photo;
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
-      saveUserProfileRecord(currentUser.phone, newName, pendingProfilePhotoData);
 
-      // Also update merchantName in synced ledger so auto-synced customers see updated name
       const ledger = getLocalLedger();
-      let updated = false;
-      ledger.parties.forEach((p) => {
-        if (p.merchantPhone === currentUser.phone) {
+      let changed = false;
+      ledger.parties.forEach(p => {
+        if (p.merchantPhone === currentUser.phone && p.merchantName !== newName) {
           p.merchantName = newName;
-          updated = true;
+          changed = true;
         }
       });
-      ledger.transactions.forEach((tx) => {
-        if (tx.merchantPhone === currentUser.phone) {
-          tx.merchantName = newName;
-          updated = true;
+      ledger.transactions.forEach(t => {
+        if (t.merchantPhone === currentUser.phone && t.merchantName !== newName) {
+          t.merchantName = newName;
+          changed = true;
         }
       });
-      if (updated) {
-        await persistSyncedLedger(ledger);
-      }
+      if (changed) await persistSyncedLedger(ledger);
 
-      document.getElementById('headerUserName').innerText = newName;
-      applyUserAvatarUI(newName, pendingProfilePhotoData);
-      document.getElementById('menuUserName').innerText = newName;
-
+      updateUserHeaderUI();
       closeEditProfileModal();
-      showToast('Profile photo aur details save ho gayi hain!', 'success');
+      renderDashboard();
+      showToast('Personal details updated!', 'success');
     }
 
-    // Close profile menu when clicking outside
-    document.addEventListener('click', (e) => {
-      const menu = document.getElementById('profileDropdownMenu');
-      const trigger = document.getElementById('headerProfileTrigger');
-      const nameArea = document.getElementById('headerUserName')?.parentElement?.parentElement;
-      if (menu && !menu.classList.contains('hidden')) {
-        if (!menu.contains(e.target) && !trigger?.contains(e.target) && !nameArea?.contains(e.target)) {
-          closeProfileMenu();
-        }
-      }
-    });
-
     // =========================================================================
-    // DASHBOARD RENDERING (SUMMARY + MERE CUSTOMERS + AUTO-SYNCED)
+    // TABS & TOUCH SWIPE NAVIGATION
     // =========================================================================
     function switchHomeTab(tab) {
       activeHomeTab = tab;
-      const btnA = document.getElementById('tabMyCustomersBtn');
-      const btnB = document.getElementById('tabAutoSyncedBtn');
-      const viewA = document.getElementById('viewMyCustomers');
-      const viewB = document.getElementById('viewAutoSynced');
+      const btnMy = document.getElementById('tabMyCustomersBtn');
+      const btnAuto = document.getElementById('tabAutoSyncedBtn');
+      const viewMy = document.getElementById('viewMyCustomers');
+      const viewAuto = document.getElementById('viewAutoSynced');
 
       if (tab === 'myCustomers') {
-        btnA.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
-        btnB.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
-        viewA.classList.remove('hidden');
-        viewB.classList.add('hidden');
+        btnMy.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
+        btnAuto.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
+        viewMy.classList.remove('hidden');
+        viewAuto.classList.add('hidden');
       } else {
-        btnB.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
-        btnA.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
-        viewB.classList.remove('hidden');
-        viewA.classList.add('hidden');
+        btnAuto.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5';
+        btnMy.className = 'py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5';
+        viewAuto.classList.remove('hidden');
+        viewMy.classList.add('hidden');
       }
     }
 
+    // Smooth touch swipe left/right on the main tab content area
+    (function initSwipeNavigation() {
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const swipeArea = document.getElementById('homeSwipeContainer');
+        if (!swipeArea) return;
+
+        swipeArea.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        swipeArea.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+
+          // Horizontal swipe threshold (55px) and mostly horizontal
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && activeHomeTab === 'myCustomers') {
+              switchHomeTab('autoSynced');
+            } else if (dx > 0 && activeHomeTab === 'autoSynced') {
+              switchHomeTab('myCustomers');
+            }
+          }
+        }, { passive: true });
+      });
+    })();
+
+    // =========================================================================
+    // DASHBOARD RENDERING
+    // Color Logic:
+    // - "YOU WILL GIVE" / "TO GIVE" = Red (#DC2626)
+    // - "YOU WILL GET" / "TO GET" = Green (#16A34A)
+    // - Privacy: NO phone numbers displayed on customer cards
+    // =========================================================================
     function renderDashboard() {
       if (!currentUser) return;
       const ledger = getLocalLedger();
       const myPhone = currentUser.phone;
       const searchQ = (document.getElementById('customerSearchInput')?.value || '').trim().toLowerCase();
 
-      // 1. Build "Mere Customers" list (where currentUser is Merchant)
-      const myCustomerMap = new Map();
+      // 1. Build "My Customers" list
+      const customerMap = new Map();
       ledger.parties
         .filter(p => p.merchantPhone === myPhone)
         .forEach(p => {
-          myCustomerMap.set(p.customerPhone, {
+          customerMap.set(p.customerPhone, {
             phone: p.customerPhone,
             name: p.customerName,
+            city: p.customerCity || '',
+            photo: p.customerPhoto || '',
             gave: 0,
             got: 0,
-            lastTxDate: ''
+            lastTs: p.createdAt || 0
           });
         });
 
       ledger.transactions
         .filter(tx => tx.merchantPhone === myPhone)
         .forEach(tx => {
-          if (!myCustomerMap.has(tx.customerPhone)) {
-            myCustomerMap.set(tx.customerPhone, {
+          if (!customerMap.has(tx.customerPhone)) {
+            customerMap.set(tx.customerPhone, {
               phone: tx.customerPhone,
-              name: tx.customerName || `Customer ${tx.customerPhone.slice(-4)}`,
+              name: tx.customerName || 'Customer',
+              city: '',
+              photo: '',
               gave: 0,
               got: 0,
-              lastTxDate: tx.date
+              lastTs: tx.timestamp || 0
             });
           }
-          const rec = myCustomerMap.get(tx.customerPhone);
-          if (tx.type === 'GAVE') rec.gave += Number(tx.amount) || 0;
-          if (tx.type === 'GOT') rec.got += Number(tx.amount) || 0;
-          rec.lastTxDate = tx.date;
+          const entry = customerMap.get(tx.customerPhone);
+          const amt = Number(tx.amount) || 0;
+          if (tx.type === 'GAVE') entry.gave += amt;
+          else entry.got += amt;
+          if ((tx.timestamp || 0) > entry.lastTs) entry.lastTs = tx.timestamp;
         });
 
-      const myCustomersArr = Array.from(myCustomerMap.values());
+      const myCustomersArr = Array.from(customerMap.values()).sort((a, b) => b.lastTs - a.lastTs);
 
-      // 2. Build "Mera Udhar (Auto-Synced)" list (where currentUser is Customer)
+      // 2. Build "My Credit (Auto)" list
       const autoMerchantMap = new Map();
       ledger.parties
         .filter(p => p.customerPhone === myPhone && p.merchantPhone !== myPhone)
         .forEach(p => {
           autoMerchantMap.set(p.merchantPhone, {
             phone: p.merchantPhone,
-            name: p.merchantName || `Merchant ${p.merchantPhone.slice(-4)}`,
+            name: p.merchantName || 'Merchant',
             merchantGave: 0,
             merchantGot: 0,
-            lastTxDate: ''
+            lastTs: p.createdAt || 0
           });
         });
 
@@ -1108,117 +1236,102 @@
           if (!autoMerchantMap.has(tx.merchantPhone)) {
             autoMerchantMap.set(tx.merchantPhone, {
               phone: tx.merchantPhone,
-              name: tx.merchantName || `Merchant ${tx.merchantPhone.slice(-4)}`,
+              name: tx.merchantName || 'Merchant',
               merchantGave: 0,
               merchantGot: 0,
-              lastTxDate: tx.date
+              lastTs: tx.timestamp || 0
             });
           }
-          const rec = autoMerchantMap.get(tx.merchantPhone);
-          if (tx.type === 'GAVE') rec.merchantGave += Number(tx.amount) || 0;
-          if (tx.type === 'GOT') rec.merchantGot += Number(tx.amount) || 0;
-          rec.lastTxDate = tx.date;
+          const entry = autoMerchantMap.get(tx.merchantPhone);
+          const amt = Number(tx.amount) || 0;
+          if (tx.type === 'GAVE') entry.merchantGave += amt;
+          else entry.merchantGot += amt;
+          if ((tx.timestamp || 0) > entry.lastTs) entry.lastTs = tx.timestamp;
         });
 
-      const autoSyncedArr = Array.from(autoMerchantMap.values());
+      const autoSyncedArr = Array.from(autoMerchantMap.values()).sort((a, b) => b.lastTs - a.lastTs);
 
-      // 3. Calculate Overall Summary Totals (Dena Hai = Green, Lena Hai = Red)
-      let totalDenaHai = 0; // Green
-      let totalLenaHai = 0; // Red
+      // 3. Summary Cards Calculation
+      let totalYouWillGet = 0;  // Green (#16A34A)
+      let totalYouWillGive = 0; // Red (#DC2626)
 
       myCustomersArr.forEach(c => {
-        const net = c.gave - c.got;
-        if (net > 0) totalDenaHai += net;
-        else if (net < 0) totalLenaHai += Math.abs(net);
+        const net = c.gave - c.got; // Positive = You gave more than you got => You Will Get
+        if (net > 0) totalYouWillGet += net;
+        else if (net < 0) totalYouWillGive += Math.abs(net);
       });
 
       autoSyncedArr.forEach(m => {
-        const dueToMerchant = m.merchantGave - m.merchantGot;
-        if (dueToMerchant > 0) totalDenaHai += dueToMerchant;
-        else if (dueToMerchant < 0) totalLenaHai += Math.abs(dueToMerchant);
+        const netForMe = m.merchantGot - m.merchantGave; // Positive = Merchant owes me (You Will Get), Negative = I owe merchant (You Will Give)
+        if (netForMe > 0) totalYouWillGet += netForMe;
+        else if (netForMe < 0) totalYouWillGive += Math.abs(netForMe);
       });
 
-      document.getElementById('summaryDenaHai').innerText = `₹${totalDenaHai.toLocaleString('en-IN')}`;
-      document.getElementById('summaryLenaHai').innerText = `₹${totalLenaHai.toLocaleString('en-IN')}`;
-
-      const netOverall = totalDenaHai - totalLenaHai;
-      const netEl = document.getElementById('summaryNetBalance');
-      if (netOverall > 0) {
-        netEl.innerText = `₹${netOverall.toLocaleString('en-IN')} (Dena Hai)`;
-        netEl.className = 'font-extrabold text-emerald-600';
-      } else if (netOverall < 0) {
-        netEl.innerText = `₹${Math.abs(netOverall).toLocaleString('en-IN')} (Lena Hai)`;
-        netEl.className = 'font-extrabold text-rose-600';
-      } else {
-        netEl.innerText = '₹0 (All Settled)';
-        netEl.className = 'font-extrabold text-slate-600';
-      }
+      document.getElementById('summaryYouWillGive').innerText = `₹${totalYouWillGive.toLocaleString('en-IN')}`;
+      document.getElementById('summaryYouWillGet').innerText = `₹${totalYouWillGet.toLocaleString('en-IN')}`;
 
       document.getElementById('myCustomersCountBadge').innerText = myCustomersArr.length;
       document.getElementById('autoSyncedCountBadge').innerText = autoSyncedArr.length;
 
-      // 4. Render Tab A: Mere Customers
+      // 4. Render Tab 1: My Customers (Name & Avatar ONLY — No phone number on card)
       const filteredCustomers = myCustomersArr.filter(c =>
-        !searchQ || c.name.toLowerCase().includes(searchQ) || c.phone.includes(searchQ)
+        !searchQ || c.name.toLowerCase().includes(searchQ) || (c.city && c.city.toLowerCase().includes(searchQ))
       );
 
       const myListEl = document.getElementById('myCustomersList');
       if (!filteredCustomers.length) {
         myListEl.innerHTML = `
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-2">
-            <p class="text-sm font-bold text-slate-700">Koi customer nahi mila</p>
-            <p class="text-xs text-slate-400">Naya customer add karne ke liye <b>+ Add Customer</b> button dabayein.</p>
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-1.5">
+            <p class="text-sm font-bold text-slate-700">No customers found</p>
+            <p class="text-xs text-slate-400">Tap <b>+ Add Customer</b> to start tracking your ledger.</p>
           </div>
         `;
       } else {
         myListEl.innerHTML = filteredCustomers.map(c => {
-          const net = c.gave - c.got;
-          const amountColor = net > 0 ? 'text-emerald-600' : net < 0 ? 'text-rose-600' : 'text-slate-400';
-          const statusSub = net > 0 ? 'Dena Hai' : net < 0 ? 'Lena Hai' : 'Settled';
+          const net = c.gave - c.got; // Positive = TO GET (Green #16A34A) | Negative = TO GIVE (Red #DC2626)
+          const amountColor = net > 0 ? 'text-[#16A34A]' : net < 0 ? 'text-[#DC2626]' : 'text-slate-400';
+          const statusSub = net > 0 ? 'TO GET' : net < 0 ? 'TO GIVE' : 'SETTLED';
           const displayAmt = Math.abs(net).toLocaleString('en-IN');
+
+          const avatarHtml = c.photo
+            ? `<img src="${c.photo}" alt="${escapeAttr(c.name)}" class="w-11 h-11 rounded-full object-cover shrink-0 border border-slate-200" />`
+            : `<div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-base flex items-center justify-center shrink-0">${escapeHtml(c.name.charAt(0).toUpperCase())}</div>`;
 
           return `
             <div
-              onclick="openDetailScreen('MERCHANT', '${c.phone}', '${escapeAttr(c.name)}')"
+              onclick="openDetailScreen('MERCHANT', '${c.phone}', '${escapeAttr(c.name)}', '${escapeAttr(c.city)}')"
               class="bg-white hover:bg-slate-50 active:scale-[0.99] border border-slate-200/90 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition cursor-pointer"
             >
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-base flex items-center justify-center shrink-0">
-                  ${escapeHtml(c.name.charAt(0).toUpperCase())}
-                </div>
+                ${avatarHtml}
                 <div class="min-w-0">
                   <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(c.name)}</h3>
-                  <p class="text-xs font-mono text-slate-500">+91 ${c.phone}</p>
+                  ${c.city ? `<p class="text-xs text-slate-400 truncate">${escapeHtml(c.city)}</p>` : ''}
                 </div>
               </div>
               <div class="text-right shrink-0">
                 <p class="text-base font-extrabold ${amountColor}">₹${displayAmt}</p>
-                <span class="text-[10px] font-bold uppercase tracking-wide ${amountColor}">${statusSub}</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide ${amountColor}">${statusSub}</span>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // 5. Render Tab B: Auto-Synced (Mera Udhar)
+      // 5. Render Tab 2: My Credit (Auto) — Completely clean/blank when empty
       const autoListEl = document.getElementById('autoSyncedList');
       if (!autoSyncedArr.length) {
-        autoListEl.innerHTML = `
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-2">
-            <p class="text-sm font-bold text-slate-700">Abhi koi Auto-Synced khata nahi hai</p>
-            <p class="text-xs text-slate-400">Jab koi dukaandar aapka number (${myPhone}) add karega, toh uska hisaab yahan apne aap aa jayega.</p>
-          </div>
-        `;
+        autoListEl.innerHTML = '';
       } else {
         autoListEl.innerHTML = autoSyncedArr.map(m => {
-          const due = m.merchantGave - m.merchantGot;
-          const amountColor = due > 0 ? 'text-emerald-600' : due < 0 ? 'text-rose-600' : 'text-slate-400';
-          const statusSub = due > 0 ? 'Dena Hai' : due < 0 ? 'Advance / Lena Hai' : 'Settled';
-          const displayAmt = Math.abs(due).toLocaleString('en-IN');
+          const netForMe = m.merchantGot - m.merchantGave; // Positive = TO GET (Green) | Negative = TO GIVE (Red)
+          const amountColor = netForMe > 0 ? 'text-[#16A34A]' : netForMe < 0 ? 'text-[#DC2626]' : 'text-slate-400';
+          const statusSub = netForMe > 0 ? 'TO GET' : netForMe < 0 ? 'TO GIVE' : 'SETTLED';
+          const displayAmt = Math.abs(netForMe).toLocaleString('en-IN');
 
           return `
             <div
-              onclick="openDetailScreen('AUTO_SYNCED', '${m.phone}', '${escapeAttr(m.name)}')"
+              onclick="openDetailScreen('AUTO_SYNCED', '${m.phone}', '${escapeAttr(m.name)}', '')"
               class="bg-white hover:bg-sky-50/40 active:scale-[0.99] border border-sky-200 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition cursor-pointer"
             >
               <div class="flex items-center gap-3 min-w-0">
@@ -1228,14 +1341,13 @@
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
                     <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(m.name)}</h3>
-                    <span class="text-[9px] font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded">SYNCED</span>
+                    <span class="text-[9px] font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded">AUTO</span>
                   </div>
-                  <p class="text-xs font-mono text-slate-500">+91 ${m.phone}</p>
                 </div>
               </div>
               <div class="text-right shrink-0">
                 <p class="text-base font-extrabold ${amountColor}">₹${displayAmt}</p>
-                <span class="text-[10px] font-bold uppercase tracking-wide ${amountColor}">${statusSub}</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide ${amountColor}">${statusSub}</span>
               </div>
             </div>
           `;
@@ -1244,25 +1356,86 @@
     }
 
     // =========================================================================
-    // ADD CUSTOMER MODAL HANDLERS
+    // ADD / EDIT CUSTOMER MODAL (WITH PHOTO UPLOAD & PHONE CONTACT PICKER)
     // =========================================================================
     function openAddCustomerModal() {
-      document.getElementById('newCustName').value = '';
-      document.getElementById('newCustPhone').value = '';
+      editingCustomerPhone = null;
+      pendingCustomerPhotoDataUrl = '';
+      document.getElementById('customerModalTitle').innerText = '+ Add Customer';
+      document.getElementById('pickContactBtn').classList.remove('hidden');
+      document.getElementById('custNameInput').value = '';
+      document.getElementById('custPhoneInput').value = '';
+      document.getElementById('custPhoneInput').disabled = false;
+      document.getElementById('custCityInput').value = '';
+      document.getElementById('custPhotoInput').value = '';
       const noteEl = document.getElementById('contactPickerNote');
       if (noteEl) noteEl.classList.add('hidden');
-      document.getElementById('addCustomerModal').classList.remove('hidden');
+      updateCustomerPhotoPreviewUI();
+      document.getElementById('customerModal').classList.remove('hidden');
     }
 
-    function closeAddCustomerModal() {
-      document.getElementById('addCustomerModal').classList.add('hidden');
+    function openEditCustomerModal() {
+      if (!currentUser || !activeDetailContext || activeDetailContext.mode !== 'MERCHANT') return;
+      const ledger = getLocalLedger();
+      const party = ledger.parties.find(
+        p => p.merchantPhone === currentUser.phone && p.customerPhone === activeDetailContext.partyPhone
+      );
+
+      editingCustomerPhone = activeDetailContext.partyPhone;
+      pendingCustomerPhotoDataUrl = party?.customerPhoto || '';
+      document.getElementById('customerModalTitle').innerText = 'Edit Customer Details';
+      document.getElementById('pickContactBtn').classList.add('hidden');
+      document.getElementById('custNameInput').value = party?.customerName || activeDetailContext.partyName;
+      document.getElementById('custPhoneInput').value = activeDetailContext.partyPhone;
+      document.getElementById('custPhoneInput').disabled = true;
+      document.getElementById('custCityInput').value = party?.customerCity || activeDetailContext.partyCity || '';
+      document.getElementById('custPhotoInput').value = '';
+      updateCustomerPhotoPreviewUI();
+      document.getElementById('customerModal').classList.remove('hidden');
+    }
+
+    function closeCustomerModal() {
+      document.getElementById('customerModal').classList.add('hidden');
+    }
+
+    function updateCustomerPhotoPreviewUI() {
+      const imgEl = document.getElementById('custPhotoPreview');
+      const initEl = document.getElementById('custPhotoInitial');
+      const remBtn = document.getElementById('removeCustPhotoBtn');
+      const nameVal = document.getElementById('custNameInput').value.trim();
+      initEl.innerText = (nameVal || 'C').charAt(0).toUpperCase();
+
+      if (pendingCustomerPhotoDataUrl) {
+        imgEl.src = pendingCustomerPhotoDataUrl;
+        imgEl.classList.remove('hidden');
+        initEl.classList.add('hidden');
+        remBtn.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        initEl.classList.remove('hidden');
+        remBtn.classList.add('hidden');
+      }
+    }
+
+    function handleCustomerPhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUrl) => {
+        pendingCustomerPhotoDataUrl = dataUrl;
+        updateCustomerPhotoPreviewUI();
+      });
+    }
+
+    function removeCustomerPhoto() {
+      pendingCustomerPhotoDataUrl = '';
+      document.getElementById('custPhotoInput').value = '';
+      updateCustomerPhotoPreviewUI();
     }
 
     async function pickFromPhoneContacts() {
       const noteEl = document.getElementById('contactPickerNote');
       noteEl.classList.add('hidden');
 
-      // Check Web Contact Picker API support (Supported in Android Chrome / Mobile Browsers)
       if ('contacts' in navigator && 'ContactsManager' in window) {
         try {
           const contacts = await navigator.contacts.select(['name', 'tel'], { multiple: false });
@@ -1272,38 +1445,36 @@
             const rawTel = (picked.tel && picked.tel[0]) ? picked.tel[0] : '';
             const cleanPhone = sanitizePhone(rawTel);
 
-            if (pickedName) {
-              document.getElementById('newCustName').value = pickedName;
-            }
-            if (cleanPhone) {
-              document.getElementById('newCustPhone').value = cleanPhone;
-            }
+            if (pickedName) document.getElementById('custNameInput').value = pickedName;
+            if (cleanPhone) document.getElementById('custPhoneInput').value = cleanPhone;
+            updateCustomerPhotoPreviewUI();
 
             if (pickedName || cleanPhone) {
-              showToast('Contact se details auto-fill ho gayi hain!', 'success');
+              showToast('Contact selected!', 'success');
             }
           }
         } catch (err) {
           if (err && err.name !== 'AbortError') {
-            noteEl.innerText = 'Contact access nahi mil paya. Kripya naam aur number neeche manually dalein.';
+            noteEl.innerText = 'Unable to access contacts. Please enter the name and number manually below.';
             noteEl.classList.remove('hidden');
           }
         }
       } else {
-        noteEl.innerText = 'Is browser/preview mein direct Contact Book access available nahi hai (Android Chrome ya GitHub web link par chalane par Contact Book seedha khulegi). Abhi neeche naam aur number type karein.';
+        noteEl.innerText = 'Direct Contact Picker requires Chrome on Android. Please enter the customer name and number manually below.';
         noteEl.classList.remove('hidden');
       }
     }
 
-    async function handleAddCustomer(event) {
+    async function handleSaveCustomer(event) {
       event.preventDefault();
       if (!currentUser) return;
 
-      const name = document.getElementById('newCustName').value.trim();
-      const phone = sanitizePhone(document.getElementById('newCustPhone').value);
+      const name = document.getElementById('custNameInput').value.trim();
+      const phone = editingCustomerPhone || sanitizePhone(document.getElementById('custPhoneInput').value);
+      const city = document.getElementById('custCityInput').value.trim();
 
       if (!name || phone.length !== 10) {
-        showToast('Sahi naam aur 10-digit mobile number dalein.', 'error');
+        showToast('Please enter a valid name and 10-digit mobile number.', 'error');
         return;
       }
 
@@ -1314,6 +1485,8 @@
 
       if (existing) {
         existing.customerName = name;
+        existing.customerCity = city;
+        existing.customerPhoto = pendingCustomerPhotoDataUrl;
       } else {
         ledger.parties.push({
           id: 'P-' + Date.now(),
@@ -1321,28 +1494,68 @@
           merchantName: currentUser.name,
           customerPhone: phone,
           customerName: name,
+          customerCity: city,
+          customerPhoto: pendingCustomerPhotoDataUrl,
           createdAt: Date.now()
         });
       }
 
+      // Sync updated customer name across transactions
+      ledger.transactions.forEach(tx => {
+        if (tx.merchantPhone === currentUser.phone && tx.customerPhone === phone) {
+          tx.customerName = name;
+        }
+      });
+
       await persistSyncedLedger(ledger);
-      closeAddCustomerModal();
+      closeCustomerModal();
       renderDashboard();
-      openDetailScreen('MERCHANT', phone, name);
-      showToast(`${name} (+91 ${phone}) khata mein add ho gaye!`, 'success');
+
+      if (editingCustomerPhone && activeDetailContext) {
+        openDetailScreen('MERCHANT', phone, name, city);
+        showToast('Customer profile updated!', 'success');
+      } else {
+        openDetailScreen('MERCHANT', phone, name, city);
+        showToast(`${name} added to ledger!`, 'success');
+      }
     }
 
     // =========================================================================
-    // CUSTOMER PASSBOOK / DETAIL SCREEN & TRANSACTIONS
+    // CUSTOMER PASSBOOK SCREEN & TRANSACTIONS
     // =========================================================================
-    function openDetailScreen(mode, partyPhone, partyName) {
-      activeDetailContext = { mode, partyPhone, partyName };
+    function openDetailScreen(mode, partyPhone, partyName, partyCity = '') {
+      const ledger = getLocalLedger();
+      const partyRecord = mode === 'MERCHANT'
+        ? ledger.parties.find(p => p.merchantPhone === currentUser.phone && p.customerPhone === partyPhone)
+        : null;
+      const partyPhoto = partyRecord?.customerPhoto || '';
+
+      activeDetailContext = { mode, partyPhone, partyName, partyCity, partyPhoto };
 
       document.getElementById('dashboardScreen').classList.add('hidden');
       document.getElementById('detailScreen').classList.remove('hidden');
 
       document.getElementById('detailPartyName').innerText = partyName;
-      document.getElementById('detailPartyPhone').innerText = `+91 ${partyPhone}`;
+
+      const avatarImg = document.getElementById('detailPartyAvatarImg');
+      const avatarInit = document.getElementById('detailPartyAvatarInitial');
+      avatarInit.innerText = (partyName || 'C').charAt(0).toUpperCase();
+      if (partyPhoto) {
+        avatarImg.src = partyPhoto;
+        avatarImg.classList.remove('hidden');
+        avatarInit.classList.add('hidden');
+      } else {
+        avatarImg.classList.add('hidden');
+        avatarInit.classList.remove('hidden');
+      }
+
+      const cityEl = document.getElementById('detailPartyCity');
+      if (partyCity) {
+        cityEl.innerText = partyCity;
+        cityEl.classList.remove('hidden');
+      } else {
+        cityEl.classList.add('hidden');
+      }
 
       const syncBadge = document.getElementById('detailSyncBadge');
       const merchantActions = document.getElementById('merchantEntryActions');
@@ -1378,48 +1591,53 @@
         .filter(tx => {
           if (mode === 'MERCHANT') {
             return tx.merchantPhone === currentUser.phone && tx.customerPhone === partyPhone;
-          } else {
-            return tx.merchantPhone === partyPhone && tx.customerPhone === currentUser.phone;
           }
+          return tx.merchantPhone === partyPhone && tx.customerPhone === currentUser.phone;
         })
         .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
-      let runningBalance = 0;
+      let runningBalance = 0; // Positive = You Will Get (Green), Negative = You Will Give (Red)
       const streamEl = document.getElementById('passbookStream');
 
       if (!txs.length) {
         streamEl.innerHTML = `
           <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500 mt-6">
-            Abhi tak koi entry nahi hai. Neeche <b>Maine Diya ₹</b> ya <b>Mujhe Mila ₹</b> button se pehli entry karein.
+            No transactions yet. Use <b>You Got ₹</b> or <b>You Gave ₹</b> below to record an entry.
           </div>
         `;
       } else {
         streamEl.innerHTML = txs.map(tx => {
           const amt = Number(tx.amount) || 0;
-          if (tx.type === 'GAVE') runningBalance += amt;
-          else runningBalance -= amt;
+          if (mode === 'MERCHANT') {
+            if (tx.type === 'GAVE') runningBalance += amt; // You Gave => You Will Get (+)
+            else runningBalance -= amt; // You Got => reduces balance (-)
+          } else {
+            // Auto-Synced view from customer's perspective
+            if (tx.type === 'GAVE') runningBalance -= amt;
+            else runningBalance += amt;
+          }
 
-          const isRightBubble = tx.type === 'GAVE';
-          const badgeText = tx.type === 'GAVE'
-            ? (mode === 'MERCHANT' ? 'Maine Diya (Udhar)' : `${activeDetailContext.partyName} ne Diya`)
-            : (mode === 'MERCHANT' ? 'Mujhe Mila (Jama)' : 'Maine Jama Kiya');
+          const isGave = tx.type === 'GAVE';
+          const badgeText = isGave
+            ? (mode === 'MERCHANT' ? 'YOU GAVE' : `${activeDetailContext.partyName.toUpperCase()} GAVE`)
+            : (mode === 'MERCHANT' ? 'YOU GOT' : 'YOU PAID');
 
-          // Green for GAVE (Maine Diya), Red for GOT (Mujhe Mila)
-          const amountColor = tx.type === 'GAVE' ? 'text-emerald-600' : 'text-rose-600';
-          const bubbleBorder = tx.type === 'GAVE' ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40';
+          // YOU GAVE = Red (#DC2626), YOU GOT = Green (#16A34A)
+          const amountColor = isGave ? 'text-[#DC2626]' : 'text-[#16A34A]';
+          const bubbleBorder = isGave ? 'border-red-200 bg-red-50/40' : 'border-green-200 bg-green-50/40';
 
           return `
-            <div class="flex ${isRightBubble ? 'justify-end' : 'justify-start'}">
+            <div class="flex ${isGave ? 'justify-end' : 'justify-start'}">
               <div class="max-w-[82%] bg-white border ${bubbleBorder} rounded-2xl p-3.5 shadow-xs space-y-1">
                 <div class="flex items-center justify-between gap-4">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(badgeText)}</span>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">${escapeHtml(badgeText)}</span>
                   <span class="text-[10px] font-mono text-slate-400">${escapeHtml(tx.date)}</span>
                 </div>
                 <p class="text-lg font-extrabold ${amountColor}">₹${amt.toLocaleString('en-IN')}</p>
                 ${tx.note ? `<p class="text-xs text-slate-700">${escapeHtml(tx.note)}</p>` : ''}
                 <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-3 text-[10px] text-slate-400">
                   <span>Bal: ₹${Math.abs(runningBalance).toLocaleString('en-IN')}</span>
-                  ${mode === 'MERCHANT' ? `<button type="button" onclick="deleteTransaction('${tx.id}')" class="text-rose-400 hover:text-rose-600 font-semibold cursor-pointer">Delete</button>` : ''}
+                  ${mode === 'MERCHANT' ? `<button type="button" onclick="deleteTransaction('${tx.id}')" class="text-rose-500 hover:text-rose-700 font-semibold cursor-pointer">Delete</button>` : ''}
                 </div>
               </div>
             </div>
@@ -1427,22 +1645,26 @@
         }).join('');
       }
 
-      // Update Header Net Balance Strip
+      // Status Banner Directly Below Header:
+      // "You Will Get" in Green (#16A34A) | "You Will Give" in Red (#DC2626)
       const balLabelEl = document.getElementById('detailBalanceLabel');
       const balAmtEl = document.getElementById('detailBalanceAmount');
 
       if (runningBalance > 0) {
-        balLabelEl.innerText = 'Dena Hai (Give)';
+        balLabelEl.innerText = 'You Will Get';
+        balLabelEl.className = 'text-xs font-extrabold text-[#16A34A] uppercase tracking-wide';
         balAmtEl.innerText = `₹${runningBalance.toLocaleString('en-IN')}`;
-        balAmtEl.className = 'text-base font-extrabold text-emerald-300';
+        balAmtEl.className = 'text-base font-extrabold text-[#16A34A]';
       } else if (runningBalance < 0) {
-        balLabelEl.innerText = 'Lena Hai (Get)';
+        balLabelEl.innerText = 'You Will Give';
+        balLabelEl.className = 'text-xs font-extrabold text-[#DC2626] uppercase tracking-wide';
         balAmtEl.innerText = `₹${Math.abs(runningBalance).toLocaleString('en-IN')}`;
-        balAmtEl.className = 'text-base font-extrabold text-rose-300';
+        balAmtEl.className = 'text-base font-extrabold text-[#DC2626]';
       } else {
-        balLabelEl.innerText = 'Hisab Barabar (Settled)';
+        balLabelEl.innerText = 'Settled';
+        balLabelEl.className = 'text-xs font-extrabold text-slate-500 uppercase tracking-wide';
         balAmtEl.innerText = '₹0';
-        balAmtEl.className = 'text-base font-extrabold text-white';
+        balAmtEl.className = 'text-base font-extrabold text-slate-700';
       }
     }
 
@@ -1451,14 +1673,14 @@
       const titleEl = document.getElementById('txModalTitle');
       const submitBtn = document.getElementById('txSubmitBtn');
 
-      if (type === 'GAVE') {
-        titleEl.innerText = 'Maine Diya ₹ (Udhar Diya)';
-        titleEl.className = 'text-base font-extrabold text-emerald-600';
-        submitBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
+      if (type === 'GOT') {
+        titleEl.innerText = 'You Got ₹ (Payment Received)';
+        titleEl.className = 'text-base font-extrabold text-[#16A34A]';
+        submitBtn.className = 'w-full bg-[#16A34A] hover:bg-green-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
       } else {
-        titleEl.innerText = 'Mujhe Mila ₹ (Payment Jama)';
-        titleEl.className = 'text-base font-extrabold text-rose-600';
-        submitBtn.className = 'w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
+        titleEl.innerText = 'You Gave ₹ (Credit Given)';
+        titleEl.className = 'text-base font-extrabold text-[#DC2626]';
+        submitBtn.className = 'w-full bg-[#DC2626] hover:bg-red-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
       }
 
       document.getElementById('txAmountInput').value = '';
@@ -1499,7 +1721,7 @@
       await persistSyncedLedger(ledger);
       closeTransactionModal();
       renderPassbookStream();
-      showToast(`₹${amount.toLocaleString('en-IN')} entry save & auto-sync ho gayi!`, 'success');
+      showToast(`₹${amount.toLocaleString('en-IN')} saved & synced!`, 'success');
     }
 
     async function deleteTransaction(txId) {
@@ -1507,7 +1729,7 @@
       ledger.transactions = ledger.transactions.filter(t => t.id !== txId);
       await persistSyncedLedger(ledger);
       renderPassbookStream();
-      showToast('Entry delete kar di gayi.', 'info');
+      showToast('Entry deleted.', 'info');
     }
 
     // =========================================================================
@@ -1518,30 +1740,42 @@
       const { mode, partyPhone, partyName } = activeDetailContext;
       const ledger = getLocalLedger();
 
-      const txs = ledger.transactions.filter(tx =>
-        mode === 'MERCHANT'
-          ? (tx.merchantPhone === currentUser.phone && tx.customerPhone === partyPhone)
-          : (tx.merchantPhone === partyPhone && tx.customerPhone === currentUser.phone)
-      );
+      const txs = ledger.transactions
+        .filter(tx =>
+          mode === 'MERCHANT'
+            ? (tx.merchantPhone === currentUser.phone && tx.customerPhone === partyPhone)
+            : (tx.merchantPhone === partyPhone && tx.customerPhone === currentUser.phone)
+        )
+        .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
       let bal = 0;
-      txs.forEach(t => {
-        if (t.type === 'GAVE') bal += Number(t.amount) || 0;
-        else bal -= Number(t.amount) || 0;
+      const lines = txs.map(t => {
+        const amt = Number(t.amount) || 0;
+        if (mode === 'MERCHANT') {
+          if (t.type === 'GAVE') bal += amt;
+          else bal -= amt;
+        } else {
+          if (t.type === 'GAVE') bal -= amt;
+          else bal += amt;
+        }
+        const label = t.type === 'GAVE' ? 'Gave' : 'Got';
+        return `• ${t.date}: ${label} ₹${amt.toLocaleString('en-IN')}${t.note ? ` (${t.note})` : ''}`;
       });
 
       const statusLine = bal > 0
-        ? `Net Balance: ₹${bal.toLocaleString('en-IN')} (Dena Hai)`
+        ? `Net Balance: ₹${bal.toLocaleString('en-IN')} (You Will Get)`
         : bal < 0
-          ? `Net Balance: ₹${Math.abs(bal).toLocaleString('en-IN')} (Lena Hai)`
+          ? `Net Balance: ₹${Math.abs(bal).toLocaleString('en-IN')} (You Will Give)`
           : `Net Balance: ₹0 (Settled)`;
 
       return [
-        `*RS KhataBook Statement*`,
-        `Party: ${partyName} (+91 ${partyPhone})`,
-        `Account: ${currentUser.name} (+91 ${currentUser.phone})`,
-        statusLine,
-        `Total Entries: ${txs.length}`
+        `*RS KhataBook — Ledger Statement*`,
+        `Party: ${partyName}`,
+        `From: ${currentUser.name}`,
+        `--------------------`,
+        ...lines,
+        `--------------------`,
+        statusLine
       ].join('\n');
     }
 
@@ -1554,7 +1788,7 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        showToast('Statement clipboard par copy ho gaya!', 'success');
+        showToast('Statement copied to clipboard!', 'success');
       } catch (e) {}
     }
 
@@ -1565,40 +1799,193 @@
     }
 
     // =========================================================================
-    // FIREBASE CLOUD SYNC SETTINGS MODAL
+    // 5. PRIVATE DAILY EXPENSE TRACKER (100% ENGLISH, PRIVATE TO USER)
     // =========================================================================
-    function openFirebaseModal() {
-      document.getElementById('firebaseUrlInput').value = getFirebaseUrl();
-      document.getElementById('firebaseModal').classList.remove('hidden');
-    }
+    function openExpenseTrackerScreen() {
+      closeProfileMenu();
+      document.getElementById('dashboardScreen').classList.add('hidden');
+      document.getElementById('detailScreen').classList.add('hidden');
+      document.getElementById('expenseScreen').classList.remove('hidden');
 
-    function closeFirebaseModal() {
-      document.getElementById('firebaseModal').classList.add('hidden');
-    }
-
-    async function saveFirebaseConfig() {
-      const url = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
-      if (!url.startsWith('https://')) {
-        showToast('Valid https:// Firebase Realtime Database URL dalein.', 'error');
-        return;
+      const monthPicker = document.getElementById('expenseMonthPicker');
+      if (!monthPicker.value) {
+        const now = new Date();
+        monthPicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       }
-      localStorage.setItem(FIREBASE_URL_KEY, url);
-      updateSyncBadgeUI();
-      closeFirebaseModal();
-      await loadSyncedLedger();
-      renderDashboard();
-      showToast('Firebase Live Cloud Sync connect ho gaya!', 'success');
+      renderExpenseTracker();
     }
 
-    function disconnectFirebaseConfig() {
-      localStorage.removeItem(FIREBASE_URL_KEY);
-      updateSyncBadgeUI();
-      closeFirebaseModal();
-      showToast('Local Sync mode active hai.', 'info');
+    function closeExpenseTrackerScreen() {
+      document.getElementById('expenseScreen').classList.add('hidden');
+      document.getElementById('dashboardScreen').classList.remove('hidden');
+      renderDashboard();
+    }
+
+    function setExpensePeriod(period) {
+      activeExpensePeriod = period;
+      const weekBtn = document.getElementById('expenseFilterWeekBtn');
+      const monthBtn = document.getElementById('expenseFilterMonthBtn');
+
+      if (period === 'WEEK') {
+        weekBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer';
+        monthBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
+      } else {
+        monthBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer';
+        weekBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
+      }
+      renderExpenseTracker();
+    }
+
+    function renderExpenseTracker() {
+      if (!currentUser) return;
+      const allItems = getLocalExpenses(currentUser.phone);
+      const selectedMonth = document.getElementById('expenseMonthPicker').value; // YYYY-MM
+
+      const now = new Date();
+      const startOfWeek = new Date(now);
+      startOfWeek.setDate(now.getDate() - now.getDay()); // Sunday
+      startOfWeek.setHours(0, 0, 0, 0);
+
+      const endOfWeek = new Date(startOfWeek);
+      endOfWeek.setDate(startOfWeek.getDate() + 6);
+      endOfWeek.setHours(23, 59, 59, 999);
+
+      const filtered = allItems.filter(item => {
+        if (!item.date) return false;
+        if (activeExpensePeriod === 'WEEK') {
+          const d = new Date(item.date + 'T12:00:00');
+          return d >= startOfWeek && d <= endOfWeek;
+        } else {
+          return item.date.startsWith(selectedMonth);
+        }
+      }).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      let totalIncome = 0;
+      let totalExpense = 0;
+
+      filtered.forEach(item => {
+        const amt = Number(item.amount) || 0;
+        if (item.type === 'INCOME') totalIncome += amt;
+        else totalExpense += amt;
+      });
+
+      const remaining = totalIncome - totalExpense;
+
+      document.getElementById('expenseSummaryIncome').innerText = `₹${totalIncome.toLocaleString('en-IN')}`;
+      document.getElementById('expenseSummarySpent').innerText = `₹${totalExpense.toLocaleString('en-IN')}`;
+
+      const remEl = document.getElementById('expenseSummaryRemaining');
+      remEl.innerText = `₹${remaining.toLocaleString('en-IN')}`;
+      remEl.className = remaining > 0
+        ? 'text-sm sm:text-base font-extrabold text-[#16A34A] mt-0.5'
+        : remaining < 0
+          ? 'text-sm sm:text-base font-extrabold text-[#DC2626] mt-0.5'
+          : 'text-sm sm:text-base font-extrabold text-slate-900 mt-0.5';
+
+      const listEl = document.getElementById('expenseEntriesList');
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-8 text-center space-y-1.5">
+            <p class="text-sm font-bold text-slate-700">No entries for this period</p>
+            <p class="text-xs text-slate-400">Tap <b>+ Add Expense</b> or <b>+ Add Income</b> below to record an entry.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = filtered.map(item => {
+          const isIncome = item.type === 'INCOME';
+          const amtColor = isIncome ? 'text-[#16A34A]' : 'text-[#DC2626]';
+          const badgeBg = isIncome ? 'bg-green-50 text-[#16A34A] border-green-200' : 'bg-red-50 text-[#DC2626] border-red-200';
+          const sign = isIncome ? '+' : '-';
+
+          return `
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border ${badgeBg}">
+                    ${isIncome ? 'INCOME' : 'EXPENSE'}
+                  </span>
+                  <span class="text-[11px] font-mono text-slate-400">${escapeHtml(item.date)}</span>
+                </div>
+                <p class="text-sm font-bold text-slate-900 truncate pt-0.5">${escapeHtml(item.note)}</p>
+              </div>
+              <div class="text-right shrink-0 space-y-1">
+                <p class="text-base font-extrabold ${amtColor}">${sign}₹${Number(item.amount).toLocaleString('en-IN')}</p>
+                <button
+                  type="button"
+                  onclick="deleteExpenseEntry('${item.id}')"
+                  class="text-[10px] font-bold text-slate-400 hover:text-[#DC2626] cursor-pointer"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openExpenseEntryModal(type) {
+      activeExpenseType = type;
+      const titleEl = document.getElementById('expenseModalTitle');
+      const submitBtn = document.getElementById('expenseSubmitBtn');
+
+      if (type === 'INCOME') {
+        titleEl.innerText = '+ Add Income';
+        titleEl.className = 'text-base font-extrabold text-[#16A34A]';
+        submitBtn.innerText = 'Save Income';
+        submitBtn.className = 'w-full bg-[#16A34A] hover:bg-green-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
+      } else {
+        titleEl.innerText = '+ Add Expense';
+        titleEl.className = 'text-base font-extrabold text-[#DC2626]';
+        submitBtn.innerText = 'Save Expense';
+        submitBtn.className = 'w-full bg-[#DC2626] hover:bg-red-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer';
+      }
+
+      document.getElementById('expenseAmountInput').value = '';
+      document.getElementById('expenseNoteInput').value = '';
+      document.getElementById('expenseDateInput').value = new Date().toISOString().split('T')[0];
+      document.getElementById('expenseEntryModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('expenseAmountInput').focus(), 100);
+    }
+
+    function closeExpenseEntryModal() {
+      document.getElementById('expenseEntryModal').classList.add('hidden');
+    }
+
+    async function handleSaveExpenseEntry(event) {
+      event.preventDefault();
+      if (!currentUser) return;
+
+      const amount = parseFloat(document.getElementById('expenseAmountInput').value);
+      const note = document.getElementById('expenseNoteInput').value.trim();
+      const date = document.getElementById('expenseDateInput').value;
+
+      if (!amount || amount <= 0 || !note) return;
+
+      const list = getLocalExpenses(currentUser.phone);
+      list.push({
+        id: 'EXP-' + Date.now(),
+        type: activeExpenseType,
+        amount: amount,
+        note: note,
+        date: date,
+        timestamp: Date.now()
+      });
+
+      await persistPrivateExpenses(currentUser.phone, list);
+      closeExpenseEntryModal();
+      renderExpenseTracker();
+    }
+
+    async function deleteExpenseEntry(entryId) {
+      if (!currentUser) return;
+      const updated = getLocalExpenses(currentUser.phone).filter(item => item.id !== entryId);
+      await persistPrivateExpenses(currentUser.phone, updated);
+      renderExpenseTracker();
     }
 
     // =========================================================================
-    // TOAST & STANDALONE HTML EXPORT (GITHUB PAGES / WEBINTOAPP APK)
+    // TOAST & SANITIZATION UTILITIES
     // =========================================================================
     function showToast(msg, type = 'success') {
       const toast = document.getElementById('appToast');
@@ -1622,26 +2009,7 @@
       clearTimeout(window._khataToastTimer);
       window._khataToastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 3800);
-    }
-
-    function exportStandaloneHtml() {
-      try {
-        closeProfileMenu();
-        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast('Complete index.html download ho gayi! Ab GitHub ya WebIntoApp par upload karein.', 'success');
-      } catch (e) {
-        showToast('Download error: ' + e.message, 'error');
-      }
+      }, 3400);
     }
 
     function escapeHtml(str) {
@@ -1660,14 +2028,13 @@
     // APP INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
-      seedDemoDataIfEmpty();
       try {
         const savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY));
         if (savedSession && savedSession.phone) {
           const savedProfile = getSavedUserProfiles()[savedSession.phone];
           await completeLogin(
             savedSession.phone,
-            savedSession.name || savedProfile?.name || `User ${savedSession.phone.slice(-4)}`,
+            savedSession.name || savedProfile?.name || 'Raju',
             savedSession.photo || savedProfile?.photo || ''
           );
         }
