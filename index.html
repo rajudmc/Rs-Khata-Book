@@ -22,18 +22,32 @@
       color: #0f172a;
       margin: 0;
       padding: 0;
-      min-height: 100vh;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
     }
     .app-shell {
       max-width: 480px;
       margin: 0 auto;
-      min-height: 100vh;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
       background-color: #f8fafc;
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
       position: relative;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
+      overflow: hidden;
+    }
+    .safe-bottom-bar {
+      flex-shrink: 0;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+    .scroll-region {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .fintech-header {
       background: linear-gradient(135deg, #091526 0%, #0f2942 52%, #065f46 100%);
@@ -54,7 +68,7 @@
     <!-- =================================================================== -->
     <!-- 1. CLEAN 100% ENGLISH LOGIN SCREEN                                  -->
     <!-- =================================================================== -->
-    <div id="loginScreen" class="flex-1 flex flex-col justify-center p-5 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white">
+    <div id="loginScreen" class="scroll-region flex flex-col justify-center p-5 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white">
       <div class="space-y-6">
         <!-- Brand Logo & Title -->
         <div class="text-center space-y-2.5">
@@ -110,11 +124,11 @@
     <!-- =================================================================== -->
     <!-- 2. MAIN DASHBOARD SCREEN                                            -->
     <!-- =================================================================== -->
-    <div id="dashboardScreen" class="hidden flex-1 flex flex-col">
+    <div id="dashboardScreen" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
 
       <!-- Top Header -->
-      <header class="fintech-header text-white px-4 pt-4 pb-6 rounded-b-3xl shadow-lg relative">
-        <div class="flex items-center justify-between gap-2 mb-4">
+      <header class="fintech-header text-white px-4 pt-3.5 pb-5 rounded-b-3xl shadow-lg relative shrink-0">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
           <div class="flex items-center gap-2.5 min-w-0">
             <!-- Clickable Profile Avatar -->
             <button
@@ -223,7 +237,7 @@
       <div id="appToast" class="hidden mx-4 mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border shadow-sm"></div>
 
       <!-- Dual-View Tabs Switcher -->
-      <div class="px-4 pt-4">
+      <div class="px-4 pt-3 shrink-0">
         <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
           <button
             type="button"
@@ -248,11 +262,11 @@
       </div>
 
       <!-- Swipeable Main Tab Content Container -->
-      <div id="homeSwipeContainer" class="flex-1 flex flex-col">
+      <div id="homeSwipeContainer" class="scroll-region flex flex-col">
 
         <!-- TAB 1: MY CUSTOMERS -->
-        <section id="viewMyCustomers" class="flex-1 flex flex-col px-4 pt-3 pb-24 space-y-3">
-          <div class="flex items-center gap-2">
+        <section id="viewMyCustomers" class="flex-1 flex flex-col px-4 pt-3 pb-6 space-y-3">
+          <div class="flex items-center gap-2 shrink-0">
             <div class="relative flex-1">
               <input
                 type="text"
@@ -278,17 +292,17 @@
         </section>
 
         <!-- TAB 2: MY CREDIT (AUTO) — Clean/Blank when empty -->
-        <section id="viewAutoSynced" class="hidden flex-1 flex-col px-4 pt-3 pb-24 space-y-3">
+        <section id="viewAutoSynced" class="hidden flex-1 flex flex-col px-4 pt-3 pb-6 space-y-3">
           <div id="autoSyncedList" class="space-y-2.5"></div>
         </section>
       </div>
 
-      <!-- Floating Bottom Action Button (+ Add Customer ONLY) -->
-      <div id="dashboardBottomBar" class="fixed bottom-4 left-0 right-0 max-w-[480px] mx-auto px-4 pointer-events-none z-20 flex justify-end">
+      <!-- Locked Bottom Action Bar (+ Add Customer ONLY) -->
+      <div id="dashboardBottomBar" class="safe-bottom-bar bg-slate-50/95 backdrop-blur-xs border-t border-slate-200/80 px-4 pt-2.5 flex justify-end z-20">
         <button
           type="button"
           onclick="openAddCustomerModal()"
-          class="pointer-events-auto bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-5 rounded-full shadow-xl shadow-emerald-700/30 transition cursor-pointer flex items-center gap-2"
+          class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3 px-5 rounded-full shadow-lg shadow-emerald-700/25 transition cursor-pointer flex items-center gap-2"
         >
           <span>+ Add Customer</span>
         </button>
@@ -298,8 +312,8 @@
     <!-- =================================================================== -->
     <!-- 3. CUSTOMER PASSBOOK SCREEN                                         -->
     <!-- =================================================================== -->
-    <div id="detailScreen" class="hidden flex-1 flex flex-col bg-slate-100 min-h-screen">
-      <header class="fintech-header text-white px-4 py-4 shadow-md sticky top-0 z-20">
+    <div id="detailScreen" class="hidden flex-1 min-h-0 flex flex-col bg-slate-100 overflow-hidden">
+      <header class="fintech-header text-white px-4 py-3.5 shadow-md shrink-0 z-20">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <button
@@ -362,15 +376,15 @@
       </header>
 
       <!-- Transaction History Stream -->
-      <div id="passbookStream" class="flex-1 p-4 space-y-3 overflow-y-auto pb-28"></div>
+      <div id="passbookStream" class="scroll-region p-4 space-y-3"></div>
 
       <!-- Fixed Bottom Action Buttons (Swapped: Left = You Got ₹ Green | Right = You Gave ₹ Red) -->
-      <div id="merchantEntryActions" class="sticky bottom-0 bg-white border-t border-slate-200 p-3.5 grid grid-cols-2 gap-3 shadow-lg z-20">
+      <div id="merchantEntryActions" class="safe-bottom-bar bg-white border-t border-slate-200 px-3.5 pt-3 grid grid-cols-2 gap-3 shadow-lg z-20">
         <!-- Left Button: Green (#16A34A) -->
         <button
           type="button"
           onclick="openTransactionModal('GOT')"
-          class="bg-[#16A34A] hover:bg-green-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-green-600/20 transition cursor-pointer flex flex-col items-center"
+          class="bg-[#16A34A] hover:bg-green-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-md shadow-green-600/20 transition cursor-pointer flex flex-col items-center"
         >
           <span>You Got ₹</span>
           <span class="text-[10px] font-normal text-green-100">Payment Received</span>
@@ -380,7 +394,7 @@
         <button
           type="button"
           onclick="openTransactionModal('GAVE')"
-          class="bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-red-600/20 transition cursor-pointer flex flex-col items-center"
+          class="bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-md shadow-red-600/20 transition cursor-pointer flex flex-col items-center"
         >
           <span>You Gave ₹</span>
           <span class="text-[10px] font-normal text-red-100">Credit Given</span>
@@ -388,7 +402,7 @@
       </div>
 
       <!-- Read-only footer for Auto-Synced view -->
-      <div id="readOnlySyncedFooter" class="hidden sticky bottom-0 bg-sky-950 text-sky-100 border-t border-sky-800 px-4 py-3 text-center text-xs">
+      <div id="readOnlySyncedFooter" class="hidden safe-bottom-bar bg-sky-950 text-sky-100 border-t border-sky-800 px-4 pt-3 text-center text-xs">
         Verified auto-synced ledger from <b id="readOnlyMerchantName">Merchant</b>.
       </div>
     </div>
@@ -396,30 +410,30 @@
     <!-- =================================================================== -->
     <!-- 4. PRIVATE DAILY EXPENSE TRACKER SCREEN                             -->
     <!-- =================================================================== -->
-    <div id="expenseScreen" class="hidden flex-1 flex flex-col bg-slate-100 min-h-screen">
-      <header class="fintech-header text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-20 space-y-3.5">
+    <div id="expenseScreen" class="hidden flex-1 min-h-0 flex flex-col bg-slate-100 overflow-hidden">
+      <header class="fintech-header text-white px-4 pt-3.5 pb-4 rounded-b-3xl shadow-lg shrink-0 z-20 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onclick="closeExpenseTrackerScreen()"
-              class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition cursor-pointer"
+              class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition cursor-pointer shrink-0"
               title="Back to Dashboard"
             >
               ←
             </button>
-            <div>
-              <h2 class="text-base font-extrabold text-white">Daily Expense</h2>
-              <p class="text-[11px] text-emerald-300">Private Personal Tracker</p>
+            <div class="min-w-0">
+              <h2 class="text-base font-extrabold text-white truncate">Daily Expense</h2>
+              <p class="text-[11px] text-emerald-300 truncate">Private Personal Tracker</p>
             </div>
           </div>
 
-          <!-- Month Selector -->
+          <!-- Month Selector (Full Year Visible without Clipping) -->
           <input
             type="month"
             id="expenseMonthPicker"
             onchange="renderExpenseTracker()"
-            class="bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white outline-none"
+            class="shrink-0 whitespace-nowrap bg-white/15 border border-white/25 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-white outline-none max-w-[148px]"
           />
         </div>
 
@@ -429,7 +443,7 @@
             type="button"
             id="expenseFilterWeekBtn"
             onclick="setExpensePeriod('WEEK')"
-            class="py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer"
+            class="py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-xs transition cursor-pointer"
           >
             This Week
           </button>
@@ -437,14 +451,14 @@
             type="button"
             id="expenseFilterMonthBtn"
             onclick="setExpensePeriod('MONTH')"
-            class="py-2 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer"
+            class="py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer"
           >
             This Month
           </button>
         </div>
 
         <!-- Summary Strip -->
-        <div class="bg-white rounded-2xl p-3.5 text-slate-900 shadow-xl grid grid-cols-3 divide-x divide-slate-200 text-center">
+        <div class="bg-white rounded-2xl p-3 text-slate-900 shadow-xl grid grid-cols-3 divide-x divide-slate-200 text-center">
           <div class="pr-2">
             <span class="text-[10px] font-bold text-slate-500 uppercase block">Total Income</span>
             <p id="expenseSummaryIncome" class="text-sm sm:text-base font-extrabold text-[#16A34A] mt-0.5">₹0</p>
@@ -461,21 +475,21 @@
       </header>
 
       <!-- Expense / Income Entries List -->
-      <div id="expenseEntriesList" class="flex-1 p-4 space-y-2.5 overflow-y-auto pb-28"></div>
+      <div id="expenseEntriesList" class="scroll-region p-4 space-y-2.5"></div>
 
-      <!-- Fixed Bottom Buttons -->
-      <div class="sticky bottom-0 bg-white border-t border-slate-200 p-3.5 grid grid-cols-2 gap-3 shadow-lg z-20">
+      <!-- Fixed Bottom Buttons (Always Visible Above Android Nav Bar) -->
+      <div class="safe-bottom-bar bg-white border-t border-slate-200 px-3.5 pt-3 grid grid-cols-2 gap-3 shadow-lg z-20">
         <button
           type="button"
           onclick="openExpenseEntryModal('EXPENSE')"
-          class="bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-red-600/20 transition cursor-pointer"
+          class="bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-md shadow-red-600/20 transition cursor-pointer"
         >
           + Add Expense
         </button>
         <button
           type="button"
           onclick="openExpenseEntryModal('INCOME')"
-          class="bg-[#16A34A] hover:bg-green-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md shadow-green-600/20 transition cursor-pointer"
+          class="bg-[#16A34A] hover:bg-green-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-md shadow-green-600/20 transition cursor-pointer"
         >
           + Add Income
         </button>
@@ -1646,20 +1660,20 @@
       }
 
       // Status Banner Directly Below Header:
-      // "You Will Get" in Green (#16A34A) | "You Will Give" in Red (#DC2626)
+      // "Lena Hai (Get)" in Red (#DC2626) | "You Will Give" in Green (#16A34A)
       const balLabelEl = document.getElementById('detailBalanceLabel');
       const balAmtEl = document.getElementById('detailBalanceAmount');
 
       if (runningBalance > 0) {
-        balLabelEl.innerText = 'You Will Get';
-        balLabelEl.className = 'text-xs font-extrabold text-[#16A34A] uppercase tracking-wide';
+        balLabelEl.innerText = 'Lena Hai (Get)';
+        balLabelEl.className = 'text-xs font-extrabold text-[#DC2626] uppercase tracking-wide';
         balAmtEl.innerText = `₹${runningBalance.toLocaleString('en-IN')}`;
-        balAmtEl.className = 'text-base font-extrabold text-[#16A34A]';
+        balAmtEl.className = 'text-base font-extrabold text-[#DC2626]';
       } else if (runningBalance < 0) {
         balLabelEl.innerText = 'You Will Give';
-        balLabelEl.className = 'text-xs font-extrabold text-[#DC2626] uppercase tracking-wide';
+        balLabelEl.className = 'text-xs font-extrabold text-[#16A34A] uppercase tracking-wide';
         balAmtEl.innerText = `₹${Math.abs(runningBalance).toLocaleString('en-IN')}`;
-        balAmtEl.className = 'text-base font-extrabold text-[#DC2626]';
+        balAmtEl.className = 'text-base font-extrabold text-[#16A34A]';
       } else {
         balLabelEl.innerText = 'Settled';
         balLabelEl.className = 'text-xs font-extrabold text-slate-500 uppercase tracking-wide';
